@@ -396,7 +396,7 @@
 //             )}
 //           />
 //         </div>
-       
+
 //         {/* NOTES */}
 //         <FormField
 //           control={form.control}
@@ -615,7 +615,7 @@
 //               </FormControl>
 
 //               <FormMessage />
-              
+
 //               {/* Display selected teeth */}
 //               {field.value.length > 0 && (
 //                 <div className="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
@@ -840,7 +840,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
   const navigate = useNavigate();
 
   /* ---------- STATE ---------- */
-  
+
   const [productLists, setProductLists] = useState<
     { list_id: number; list_name: string }[]
   >([]);
@@ -905,7 +905,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
   const handleToothSelectionChange = (selected: string[][]) => {
     // Always clear errors first
     form.clearErrors("tooth_numbers");
-    
+
     // Update the form value
     form.setValue("tooth_numbers", selected);
   };
@@ -936,6 +936,18 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
 
     if (values.image?.[0]) {
       formData.append("image", values.image[0]);
+    }
+
+    // 🔹 Include clinic_id (practice user ID from admin/tenantId)
+    const clinicId = localStorage.getItem("tenantId");
+    if (clinicId) {
+      formData.append("clinic_id", clinicId);
+    }
+
+    // 🔹 Include address_id (from admin/addressId)
+    const addressId = localStorage.getItem("addressId");
+    if (addressId) {
+      formData.append("address_id", addressId);
     }
 
     const createdOrder = await createOrder(formData);
@@ -1087,7 +1099,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
                 />
               </div>
               <FormMessage />
-              
+
               {/* Display selected teeth */}
               {field.value.length > 0 && (
                 <div className="mt-2 p-3 bg-blue-50 rounded-md border border-blue-200">

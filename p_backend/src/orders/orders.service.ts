@@ -20,7 +20,7 @@ export class OrdersService {
 
     @InjectRepository(ProductType)
     private readonly productTypeRepository: Repository<ProductType>,
-  ) {}
+  ) { }
 
   /* ---------- OLD FUNCTIONALITY (UNCHANGED) ---------- */
   async createOrder(
@@ -38,7 +38,7 @@ export class OrdersService {
       );
     }
 
-    /* 🔹 2. Create order with copied image */
+    /* 🔹 2. Create order with copied image and clinic/address IDs */
     const order = this.orderRepository.create({
       patient_id: createOrderDto.patient_id,
       product_list: createOrderDto.product_list,
@@ -54,6 +54,10 @@ export class OrdersService {
       // ✅ COPY IMAGE FROM PRODUCT TYPE
       image: productType.product_image,
       image_mime_type: 'image/png', // optional, can improve later
+
+      // ✅ ADD CLINIC AND ADDRESS IDs (from admin)
+      address_id: createOrderDto.address_id ?? null,
+      clinic_id: createOrderDto.clinic_id ?? null,
     });
 
     return this.orderRepository.save(order);

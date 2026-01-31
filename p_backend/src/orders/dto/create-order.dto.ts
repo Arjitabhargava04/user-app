@@ -99,4 +99,22 @@ export class CreateOrderDto {
   @IsNotEmpty()
   @MaxLength(255)
   product_type: string;
+
+  @ApiPropertyOptional({
+    description: 'Address ID from admin (shipping address)',
+    example: 1,
+  })
+  @IsOptional()
+  @IsInt()
+  @Type(() => Number)
+  address_id?: number;
+
+  @ApiPropertyOptional({
+    description: 'Clinic ID (practice user ID from admin)',
+    format: 'uuid',
+    example: '571eec53-459f-4cec-91d4-6ba03976d017',
+  })
+  @IsOptional()
+  @IsUUID()
+  clinic_id?: string;
 }

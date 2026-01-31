@@ -196,6 +196,10 @@ const Login: React.FC = () => {
       localStorage.setItem("practitionerType", data.practitionerType);
       // 🔹 Store tenantId for tenant isolation in API calls
       localStorage.setItem("tenantId", data.tenantId);
+      // 🔹 Store address_id if available (for orders)
+      if (data.addressId) {
+        localStorage.setItem("addressId", data.addressId);
+      }
 
       navigate("/dashboard");
     } catch (err: any) {

@@ -53,11 +53,16 @@ export class AuthService {
     }
 
     console.log('✅ Login successful, tenantId:', tenantId);
+
+    // 🔹 Get address_id from the first address found (if any)
+    const addressId = user.addresses && user.addresses.length > 0 ? user.addresses[0].address_id : null;
+
     return {
       accessToken: 'dummy-token',
       practitionerType: user.practitionerType,
       userId: user.id,
       tenantId: tenantId,
+      addressId: addressId,
     };
   }
 

@@ -204,6 +204,7 @@ export class UsersService {
     return this.userRepository
       .createQueryBuilder('user')
       .addSelect('user.password') // explicitly include password
+      .leftJoinAndSelect('user.addresses', 'addresses') // include addresses for login
       .where('user.email = :email', { email })
       .getOne();
   }
