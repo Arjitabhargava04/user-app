@@ -104,11 +104,22 @@ export class UsersService {
       }
 
       // 🔹 Add tenantId filter if provided (for tenant isolation)
+      // 🔹 Add tenantId filter if provided (for tenant isolation)
+      // Return users where tenantId matches OR id matches (for the Practice user themselves)
       if (tenantId) {
         if (Array.isArray(where)) {
-          where = where.map((w) => ({ ...w, tenantId }));
+          // If where is already array, we'd need to complex merge. 
+          // But currently logic guarantees 'where' works as object initially. 
+          // For safety, we map over it if it were array, but here we assume object structure based on lines 99-103.
+          where = where.map(w => [
+            { ...w, tenantId },
+            { ...w, id: tenantId }
+          ]).flat();
         } else {
-          where = { ...where, tenantId };
+          where = [
+            { ...where, tenantId },
+            { ...where, id: tenantId }
+          ];
         }
       }
 
