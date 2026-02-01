@@ -2,7 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User, PractitionerType } from './users/entities/user.entity';
+import { User, PractitionerType } from './entities/user.entity';
 import * as bcrypt from 'bcrypt';
 
 async function seed() {
