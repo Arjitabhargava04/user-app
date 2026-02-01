@@ -74,7 +74,8 @@ export default function Patients() {
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-semibold">Patients</h2>
         <Button
-          className="bg-red-800 hover:bg-red-900"
+          className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
+          style={{backgroundColor:"#ff5f30"}}
           onClick={() => setOpenAddPatient(true)}
         >
           Add Patient
@@ -99,8 +100,7 @@ export default function Patients() {
       <Sheet open={openDetails} onOpenChange={setOpenDetails}>
         <SheetContent side="right" className={RIGHT_SHEET_CLASS}>
           <div
-            className="border-b px-6 py-4"
-            style={{ backgroundColor: "#f1cdd3ad" }}
+         className="border-b px-6 py-4 " style={{backgroundColor:"#d2e9f2bd"}}
           >
             <h2 className="font-semibold">Patient Details</h2>
           </div>
@@ -114,8 +114,8 @@ export default function Patients() {
       <Sheet open={openAddPatient} onOpenChange={setOpenAddPatient}>
         <SheetContent side="right" className={RIGHT_SHEET_CLASS}>
           <div
-            className="border-b px-6 py-4"
-            style={{ backgroundColor: "#f1cdd3ad" }}
+            className="border-b px-6 py-4 "
+          style={{ backgroundColor: "#d2e9f2bd" }}
           >
             <h2 className="font-semibold">Add Patient</h2>
             <p className="text-sm text-muted-foreground">
@@ -132,8 +132,8 @@ export default function Patients() {
       <Sheet open={openAddProduct} onOpenChange={setOpenAddProduct}>
         <SheetContent side="right" className={RIGHT_SHEET_CLASS}>
           <div
-            className="border-b px-6 py-4"
-            style={{ backgroundColor: "#f1cdd3ad" }}
+            className="border-b px-6 py-4 "
+          style={{ backgroundColor: "#d2e9f2bd" }}
           >
             <h2 className="font-semibold">Create Order</h2>
             <p className="text-sm text-muted-foreground">

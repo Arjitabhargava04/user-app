@@ -82,7 +82,8 @@ export default function StaffPage() {
         <h2 className="text-2xl font-semibold text-black-500">Staff</h2>
 
         <Button
-          className="bg-red-800 text-white hover:bg-red-900"
+          className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
+          style={{backgroundColor:"#ff5f30"}}
           onClick={() => setOpen(true)}
         >
           Add Staff
@@ -112,15 +113,15 @@ export default function StaffPage() {
           sm:w-[700px]
           lg:w-[900px]
           sm:max-w-[700px]
-          lg:max-w-[900px]
+          lg:max-w-[750px]
           h-full
           overflow-hidden
           p-0
         "
         >
           <SheetHeader
-            className="px-6 py-4 border-b flex-shrink-0"
-            style={{ backgroundColor: "#f1cdd3ad" }}
+           className="border-b px-6 py-4 "
+          style={{ backgroundColor: "#d2e9f2bd" }}
           >
             <SheetTitle className="text-black-500 font-bold">
               Staff Details
@@ -141,15 +142,15 @@ export default function StaffPage() {
            sm:w-[700px]
            lg:w-[900px]
            sm:max-w-[700px]
-           lg:max-w-[900px]
+           lg:max-w-[750px]
            h-full
            overflow-hidden
            p-0
          "
         >
           <div
-            className="border-b px-6 py-4 bg-red-50"
-            style={{ backgroundColor: "#f1cdd3ad" }}
+             className="border-b px-6 py-4 "
+          style={{ backgroundColor: "#d2e9f2bd" }}
           >
             <h2 className="text-lg font-semibold">Invite Staff</h2>
             <p className="text-sm text-muted-foreground">

@@ -76,6 +76,12 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
   const states = useStates(country);
   const cities = useCities(country, state);
 
+  const inputClass =
+    "h-9 text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0";
+
+  const selectTriggerClass =
+    "h-9 shadow-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0";
+
   async function onSubmit(values: Patient) {
     setIsSubmitting(true);
     setError(null);
@@ -134,6 +140,8 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
     <Form {...form}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {/* ---------- NAME ---------- */}
+        <h3 className="text-sm font-bold">Personal Information</h3>
+
         <div className="grid grid-cols-3 gap-4">
           <FormField
             control={control}
@@ -145,7 +153,11 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                   First Name <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter" {...field} />
+                  <Input
+                    placeholder="Enter"
+                    {...field}
+                    className={inputClass}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -159,7 +171,11 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               <FormItem>
                 <FormLabel>Middle Name</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter" {...field} />
+                  <Input
+                    placeholder="Enter"
+                    {...field}
+                    className={inputClass}
+                  />
                 </FormControl>
               </FormItem>
             )}
@@ -175,7 +191,11 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                   Last Name <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter" {...field} />
+                  <Input
+                    placeholder="Enter"
+                    {...field}
+                    className={inputClass}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -184,7 +204,8 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
         </div>
 
         {/* ---------- CONTACT ---------- */}
-        <div className="grid grid-cols-1 gap-4">
+
+        <div className="grid grid-cols-2 gap-4">
           <FormField
             control={control}
             name="email"
@@ -199,14 +220,16 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter email " {...field} />
+                  <Input
+                    placeholder="Enter email "
+                    {...field}
+                    className={inputClass}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-        </div>
-        <div className="grid grid-cols-2 gap-4">
           <FormField
             control={control}
             name="contact"
@@ -217,61 +240,63 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                   Contact Number <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter last name" {...field} />
+                  <Input
+                    placeholder="Enter last name"
+                    {...field}
+                    className={inputClass}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
+          <div className="grid grid-cols-2 gap-4">
+            <FormField
+              control={control}
+              name="dob"
+              rules={{ required: "Date of birth is required" }}
+              render={({ field }) => (
+                <FormItem className="flex flex-col">
+                  <FormLabel>
+                    Date of Birth <span className="text-red-500">*</span>
+                  </FormLabel>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "w-78 justify-start text-left font-normal shadow-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0",
+                            !field.value && "text-muted-foreground",
+                          )}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {field.value
+                            ? format(field.value, "PPP")
+                            : "Pick a date"}
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={field.value ?? undefined}
+                        onSelect={field.onChange}
+                        fromYear={1900}
+                        toYear={new Date().getFullYear()}
+                        disabled={(date) =>
+                          date > new Date() || date < new Date("1900-01-01")
+                        }
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
 
-           <FormField
-            control={control}
-            name="dob"
-            rules={{ required: "Date of birth is required" }}
-            render={({ field }) => (
-              <FormItem className="flex flex-col">
-                <FormLabel>
-                  Date of Birth <span className="text-red-500">*</span>
-                </FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full justify-start text-left font-normal",
-                          !field.value && "text-muted-foreground",
-                        )}
-                      >
-                        <CalendarIcon className="mr-2 h-4 w-4" />
-                        {field.value
-                          ? format(field.value, "PPP")
-                          : "Pick a date"}
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={field.value ?? undefined}
-                      onSelect={field.onChange}
-                      fromYear={1900}
-                      toYear={new Date().getFullYear()}
-                      disabled={(date) =>
-                        date > new Date() || date < new Date("1900-01-01")
-                      }
-                    />
-                  </PopoverContent>
-                </Popover>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-
-        {/* ---------- DOB + GENDER ---------- */}
-        <div className="grid grid-cols-2 gap-4">
-         
+          {/* ---------- DOB + GENDER ---------- */}
 
           <FormField
             control={control}
@@ -282,7 +307,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                 <FormLabel>Gender</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
-                    <SelectTrigger>
+                    <SelectTrigger className={selectTriggerClass}>
                       <SelectValue placeholder="Select gender" />
                     </SelectTrigger>
                   </FormControl>
@@ -302,8 +327,10 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
         </div>
 
         {/* ---------- ADDRESS ---------- */}
-    
+
         <div className="space-y-4">
+          <h3 className="text-sm font-bold">Addresses</h3>
+
           {/* STREET + COUNTRY */}
           <div className="grid grid-cols-4 gap-4">
             {/* STREET */}
@@ -314,7 +341,11 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                 <FormItem className="col-span-2">
                   <FormLabel>Street</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter" {...field} />
+                    <Input
+                      placeholder="Enter"
+                      {...field}
+                      className={inputClass}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -339,7 +370,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                     }}
                   >
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className={selectTriggerClass}>
                         <SelectValue placeholder="Select country" />
                       </SelectTrigger>
                     </FormControl>
@@ -365,7 +396,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
           </div>
 
           {/* STATE + CITY + ZIP */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {/* STATE */}
             <FormField
               control={control}
@@ -383,7 +414,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                     disabled={!country}
                   >
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className={selectTriggerClass}>
                         <SelectValue placeholder="Select state" />
                       </SelectTrigger>
                     </FormControl>
@@ -418,7 +449,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                     disabled={!state}
                   >
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className={selectTriggerClass}>
                         <SelectValue placeholder="Select city" />
                       </SelectTrigger>
                     </FormControl>
@@ -448,7 +479,11 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                 <FormItem>
                   <FormLabel>Zip Code</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter" {...field} />
+                    <Input
+                      placeholder="Enter"
+                      {...field}
+                      className={inputClass}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -468,7 +503,8 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
         <div className="flex justify-end gap-3 pt-4">
           <Button
             type="submit"
-            className="bg-red-800 hover:bg-red-900"
+            className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
+            style={{ backgroundColor: "#ff5f30" }}
             disabled={isSubmitting}
           >
             {isSubmitting ? "Creating..." : "Add Patient"}

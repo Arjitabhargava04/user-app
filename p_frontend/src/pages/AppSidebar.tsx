@@ -5,22 +5,40 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarTrigger,
+  useSidebar,
 } from "../components/ui/sidebar";
 
 import { LayoutDashboardIcon, Users2Icon, Stethoscope } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { cn } from "../lib/utils";
 
+function HamburgerTrigger() {
+  const { toggleSidebar } = useSidebar();
+ 
+  return (
+    <button
+      onClick={toggleSidebar}
+      className="flex flex-col gap-0.5 p-0.5"
+      aria-label="Toggle sidebar"
+    >
+      <span className="h-[2px] w-4 rounded-full bg-gray-500" />
+      <span className="h-[2px] w-4 rounded-full bg-gray-500" />
+      <span className="h-[2px] w-4 rounded-full bg-gray-500" />
+    </button>
+  );
+}
+ 
+
+
 export default function AppSidebar() {
   return (
     <Sidebar
       collapsible="icon"
       variant="inset"
-      className="top-14 h-[calc(100vh-3.5rem)] overflow-y-auto border-r border-gray-300 dark:border-gray-600"
+      className="top-14 h-[calc(100vh-3.5rem)] overflow-y-auto border-r border-gray-600 dark:border-gray-800"
     >
       <SidebarHeader className="flex px-2 group-data-[state=expanded]:justify-end">
-        <SidebarTrigger />
+        <HamburgerTrigger />
       </SidebarHeader>
 
       <SidebarContent>

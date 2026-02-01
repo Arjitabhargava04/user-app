@@ -28,7 +28,8 @@ export function StaffTable({ staff, onView }: Props) {
         background: "#fff",
         borderRadius: "12px",
         overflow: "hidden",
-        boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
+        border: "1px solid #b4b4b4",
+         minHeight: "800px",
       }}
     >
       <Table
@@ -136,22 +137,32 @@ export function StaffTable({ staff, onView }: Props) {
 
           {staff.map((s) => (
             <TableRow key={s.id}>
-              <TableCell>
+              <TableCell className="border-b border-gray-200">
                 {s.firstName} {s.lastName}
               </TableCell>
-              <TableCell>{s.email}</TableCell>
-              <TableCell>{s.phoneNumber}</TableCell>
-              <TableCell>
+
+              <TableCell className="border-b border-gray-200">
+                {s.email}
+              </TableCell>
+
+              <TableCell className="border-b border-gray-200">
+                {s.phoneNumber}
+              </TableCell>
+
+              <TableCell className="border-b border-gray-200">
                 {s.address?.country ||
                   (s.addresses && s.addresses[0]?.country) ||
                   "-"}
               </TableCell>
-              <TableCell className="capitalize">
-                {s.practitionerType === "Admin" || s.practitionerType === "Practice"
+
+              <TableCell className="border-b border-gray-200 capitalize">
+                {s.practitionerType === "Admin" ||
+                s.practitionerType === "Practice"
                   ? "Admin"
                   : "Staff Member"}
               </TableCell>
-              <TableCell>
+
+              <TableCell className="border-b border-gray-200">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">

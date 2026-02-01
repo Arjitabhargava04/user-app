@@ -65,6 +65,12 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
   const states = useStates(country);
   const cities = useCities(country, state);
 
+  const inputClass =
+    "h-9 text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0";
+
+  const selectTriggerClass =
+    "h-9 shadow-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0";
+
   async function onSubmit(values: Staff) {
     setIsSubmitting(true);
     setError(null);
@@ -116,6 +122,8 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
     <Form {...form}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {/* ---------- NAME ---------- */}
+        <h3 className="text-sm font-bold">Personal Information</h3>
+
         <div className="grid grid-cols-3 gap-4">
           <FormField
             control={control}
@@ -127,7 +135,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                   First Name <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter" {...field} />
+                  <Input placeholder="Enter" {...field} className={inputClass} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -141,7 +149,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
               <FormItem>
                 <FormLabel>Middle Name</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter" {...field} />
+                  <Input placeholder="Enter" {...field} className={inputClass} />
                 </FormControl>
               </FormItem>
             )}
@@ -157,7 +165,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                   Last Name <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter" {...field} />
+                  <Input placeholder="Enter" {...field} className={inputClass}/>
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -166,7 +174,8 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
         </div>
 
         {/* ---------- CONTACT ---------- */}
-        <div className="grid grid-cols-1 gap-4">
+
+        <div className="grid grid-cols-2 gap-4">
           <FormField
             control={control}
             name="email"
@@ -181,14 +190,12 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter email" {...field} />
+                  <Input placeholder="Enter email" {...field} className={inputClass}/>
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-          </div>
-          <div className="grid grid-cols-2 gap-4">
           <FormField
             control={control}
             name="phoneNumber"
@@ -199,7 +206,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                   Phone Number <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter phone number" {...field} />
+                  <Input placeholder="Enter phone number" {...field} className={inputClass}/>
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -215,7 +222,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                 <FormLabel>Gender</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
-                    <SelectTrigger>
+                    <SelectTrigger className={selectTriggerClass}>
                       <SelectValue placeholder="Select gender" />
                     </SelectTrigger>
                   </FormControl>
@@ -235,9 +242,9 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
         </div>
 
         {/* ---------- GENDER + SPECIALIZATION + PRACTITIONER TYPE ---------- */}
-        <div className="grid grid-cols-2 gap-4">
-          
+        <h3 className="text-sm font-bold">Professional Information</h3>
 
+        <div className="grid grid-cols-2 gap-4">
           <FormField
             control={control}
             name="specialization"
@@ -246,7 +253,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                 <FormLabel>Specialization</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
-                    <SelectTrigger>
+                    <SelectTrigger className={selectTriggerClass}>
                       <SelectValue placeholder="Select specialization" />
                     </SelectTrigger>
                   </FormControl>
@@ -302,7 +309,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                 <FormLabel>Role</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
-                    <SelectTrigger>
+                    <SelectTrigger className={selectTriggerClass}>
                       <SelectValue placeholder="Select role" />
                     </SelectTrigger>
                   </FormControl>
@@ -325,6 +332,8 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
         </div>
 
         {/* ---------- ADDRESS ---------- */}
+        <h3 className="text-sm font-bold">Addresses</h3>
+
         <div className="space-y-4">
           {/* STREET + COUNTRY */}
           <div className="grid grid-cols-4 gap-4">
@@ -335,7 +344,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                 <FormItem className="col-span-2">
                   <FormLabel>Street</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter" {...field} />
+                    <Input placeholder="Enter" {...field} className={inputClass} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -358,7 +367,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                     }}
                   >
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className={selectTriggerClass}>
                         <SelectValue placeholder="Select country" />
                       </SelectTrigger>
                     </FormControl>
@@ -382,7 +391,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
           </div>
 
           {/* STATE + CITY + ZIP */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             <FormField
               control={control}
               name="address.state"
@@ -399,7 +408,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                     disabled={!country}
                   >
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className={selectTriggerClass}>
                         <SelectValue placeholder="Select state" />
                       </SelectTrigger>
                     </FormControl>
@@ -432,7 +441,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                     disabled={!state}
                   >
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className={selectTriggerClass}>
                         <SelectValue placeholder="Select city" />
                       </SelectTrigger>
                     </FormControl>
@@ -460,7 +469,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
                 <FormItem>
                   <FormLabel>Zip Code</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter" {...field} />
+                    <Input placeholder="Enter" {...field} className={inputClass}/>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -480,7 +489,8 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
         <div className="flex justify-end gap-3 pt-4">
           <Button
             type="submit"
-            className="bg-red-800 hover:bg-red-900"
+            className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
+            style={{ backgroundColor: "#ff5f30" }}
             disabled={isSubmitting}
           >
             {isSubmitting ? "Creating..." : "Add Staff"}

@@ -29,11 +29,11 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
     <Sheet open={!!order} onOpenChange={onClose}>
       <SheetContent
         side="right"
-        className="w-full sm:w-[700px] lg:w-[900px] sm:max-w-[700px] lg:max-w-[900px] h-full p-0 flex flex-col"
+        className="w-full sm:w-[700px] lg:w-[900px] sm:max-w-[700px] lg:max-w-[750px] h-full p-0 flex flex-col"
       >
         <SheetHeader
-          className="px-6 py-4 border-b flex-shrink-0"
-          style={{ backgroundColor: "#f1cdd3ad" }}
+          className="border-b px-6 py-4 "
+          style={{ backgroundColor: "#d2e9f2bd" }}
         >
           <SheetTitle className="text-black-500 font-bold">
             Order Details
@@ -42,30 +42,30 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
         {order && (
           <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
             {/* Order Information */}
-            <div className="bg-gradient-to-br from-red-50 to-white rounded-xl p-6 border border-red-100 shadow-sm">
+            <div className="bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 border border-blue-100 shadow-sm">
               <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-red-800" />
+                <FileText className="w-5 h-5 text-blue-500" />
                 Order Information
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <DetailCard
-                  icon={<Hash className="w-4 h-4 text-red-700" />}
+                  icon={<Hash className="w-4 h-4 text-blue-400" />}
                   label="Order ID"
                   value={order.order_id}
                 />
                 <DetailCard
-                  icon={<Layers className="w-4 h-4 text-red-700" />}
+                  icon={<Layers className="w-4 h-4 text-blue-400" />}
                   label="Product Type"
                   value={order.product_list}
                 />
                 <DetailCard
-                  icon={<Palette className="w-4 h-4 text-red-700" />}
+                  icon={<Palette className="w-4 h-4 text-blue-400" />}
                   label="Shade"
                   value={order.shade}
                 />
                 <DetailCard
-                  icon={<Layers className="w-4 h-4 text-red-700" />}
+                  icon={<Layers className="w-4 h-4 text-blue-400" />}
                   label="Tooth Numbers"
                   value={
                     Array.isArray(order.tooth_numbers)
@@ -74,17 +74,17 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
                   }
                 />
                 <DetailCard
-                  icon={<AlertCircle className="w-4 h-4 text-red-700" />}
+                  icon={<AlertCircle className="w-4 h-4 text-blue-400" />}
                   label="Priority"
                   value={order.priority}
                 />
                 <DetailCard
-                  icon={<CheckCircle className="w-4 h-4 text-red-700" />}
+                  icon={<CheckCircle className="w-4 h-4 text-blue-400" />}
                   label="Status"
                   value={order.status}
                 />
                 <DetailCard
-                  icon={<Calendar className="w-4 h-4 text-red-700" />}
+                  icon={<Calendar className="w-4 h-4 text-blue-400" />}
                   label="Order Date"
                   value={order.order_date.slice(0,10)}
                 />
@@ -93,16 +93,16 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
             {/* Image Section */}
             {/* Image Section */}
             {/* {order.image && ( */}
-            <div className="bg-gradient-to-br from-red-50 to-white rounded-xl p-6 border border-red-100 shadow-sm">
+            <div className="bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 border border-blue-100 shadow-sm">
               <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                <ImageIcon className="w-5 h-5 text-red-800" />
+                <ImageIcon className="w-5 h-5 text-blue-500" />
                 Reference Image
               </h3>
 
               <img
                 src={`data:image/;base64,${order.image}`}
                 alt="Order reference"
-                className="w-24 h-24 object-contain rounded border cursor-pointer"
+                className="w-50 h-40  rounded border cursor-pointer"
               />
             </div>
             {/* )} */}
@@ -113,7 +113,7 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
   );
 }
 
-/* ---------- Shared Detail Card (same as PatientDetails) ---------- */
+/* ---------- Shablue Detail Card (same as PatientDetails) ---------- */
 function DetailCard({
   icon,
   label,
@@ -124,7 +124,7 @@ function DetailCard({
   value: string;
 }) {
   return (
-    <div className="bg-white rounded-lg p-4 border border-gray-100 hover:border-red-200 hover:shadow-md transition-all duration-200">
+    <div className="bg-white rounded-lg p-4 border border-gray-100 hover:border-blue-200 hover:shadow-md transition-all duration-200">
       <div className="flex items-start gap-3">
         <div className="mt-0.5">{icon}</div>
         <div className="flex-1 min-w-0">

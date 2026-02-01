@@ -124,7 +124,8 @@ export default function ProductListPage() {
           background: "#fff",
           borderRadius: "12px",
           overflow: "hidden",
-          boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
+        border: "1px solid #b4b4b4",
+        minHeight:"800px",
         }}
       >
         <Table className="w-full text-sm text-left">

@@ -4,7 +4,7 @@ const config: Config = {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: { extend: {
      fontFamily: {
-        ubuntu: ['Ubuntu', 'sans-serif'],
+        sans: ["Roboto", "ui-sans-serif", "system-ui"],
       },  
   } },
   plugins: [],

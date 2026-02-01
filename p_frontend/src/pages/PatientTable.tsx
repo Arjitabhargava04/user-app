@@ -19,15 +19,11 @@ import { useNavigate } from "react-router-dom";
 
 type Props = {
   patients: Patient[];
-  onView: (patient: Patient) => void;        // View Patient Details (Sheet)
-  onAddProduct: (patient: Patient) => void;  // Create Order (Sheet)
+  onView: (patient: Patient) => void; // View Patient Details (Sheet)
+  onAddProduct: (patient: Patient) => void; // Create Order (Sheet)
 };
 
-export function PatientTable({
-  patients,
-  onView,
-  onAddProduct,
-}: Props) {
+export function PatientTable({ patients, onView, onAddProduct }: Props) {
   const navigate = useNavigate();
 
   return (
@@ -36,55 +32,74 @@ export function PatientTable({
         background: "#fff",
         borderRadius: "12px",
         overflow: "hidden",
-        boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
+        border: "1px solid #b4b4b4",
+        minHeight: "800px",
       }}
     >
-      <Table className="w-full text-sm"
-      style={{
+      <Table
+        className="w-full text-sm"
+        style={{
           width: "100%",
           fontSize: "14px",
           borderCollapse: "separate",
           borderSpacing: 0,
-        }}>
-        <TableHeader >
+        }}
+      >
+        <TableHeader>
           <TableRow
             style={{
               background: "var(--table-header)",
               borderBottom: "1px solid #e5e7eb",
             }}
           >
-            <TableHead style={{
+            <TableHead
+              style={{
                 padding: "14px 16px",
                 textAlign: "left",
                 fontWeight: 700,
                 color: "#374151",
                 fontSize: "13px",
                 borderBottom: "1px solid #e5e7eb",
-              }}>Name</TableHead>
-            <TableHead style={{
+              }}
+            >
+              Name
+            </TableHead>
+            <TableHead
+              style={{
                 padding: "14px 16px",
                 textAlign: "left",
                 fontWeight: 700,
                 color: "#374151",
                 fontSize: "13px",
                 borderBottom: "1px solid #e5e7eb",
-              }}>Email</TableHead>
-            <TableHead style={{
+              }}
+            >
+              Email
+            </TableHead>
+            <TableHead
+              style={{
                 padding: "14px 16px",
                 textAlign: "left",
                 fontWeight: 700,
                 color: "#374151",
                 fontSize: "13px",
                 borderBottom: "1px solid #e5e7eb",
-              }}>Contact</TableHead>
-            <TableHead style={{
+              }}
+            >
+              Contact
+            </TableHead>
+            <TableHead
+              style={{
                 padding: "14px 16px",
                 textAlign: "left",
                 fontWeight: 700,
                 color: "#374151",
                 fontSize: "13px",
                 borderBottom: "1px solid #e5e7eb",
-              }}>Actions</TableHead>
+              }}
+            >
+              Actions
+            </TableHead>
           </TableRow>
         </TableHeader>
 
@@ -102,17 +117,21 @@ export function PatientTable({
 
           {patients.map((p) => (
             <TableRow key={p.id}>
-              <TableCell className="px-4 py-3">
+              <TableCell className="px-4 py-3 border-b border-gray-300">
                 {p.firstName} {p.lastName}
               </TableCell>
-              <TableCell className="px-4 py-3">{p.email}</TableCell>
-              <TableCell className="px-4 py-3">{p.contact}</TableCell>
+              <TableCell className="px-4 py-3 border-b border-gray-300">
+                {p.email}
+              </TableCell>
+              <TableCell className="px-4 py-3 border-b border-gray-300">
+                {p.contact}
+              </TableCell>
 
-              <TableCell className="px-4 py-3">
+              <TableCell className="px-4 py-3 border-b border-gray-300">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">
-                      <MoreVertical className="h-4 w-4" />
+                      <MoreVertical className="h-4 w-4 " />
                     </Button>
                   </DropdownMenuTrigger>
 
@@ -135,9 +154,7 @@ export function PatientTable({
 
                     {/* VIEW PRODUCT DETAILS */}
                     <DropdownMenuItem
-                      onClick={() =>
-                        navigate(`/patients/${p.id}/products`)
-                      }
+                      onClick={() => navigate(`/patients/${p.id}/products`)}
                       className="cursor-pointer"
                     >
                       View Products List
