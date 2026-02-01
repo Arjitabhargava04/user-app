@@ -118,4 +118,16 @@ export class OrdersService {
         })),
       );
   }
+
+  async getProductImage(listName: string, typeName: string) {
+    const result = await this.productTypeRepository
+      .createQueryBuilder('pt')
+      .innerJoin('product_list', 'pl', 'pl.list_id = pt.list_id')
+      .where('pl.list_name = :listName', { listName })
+      .andWhere('pt.product_name = :typeName', { typeName })
+      .select(['pt.product_image'])
+      .getOne();
+
+    return result?.product_image ? result.product_image.toString('base64') : null;
+  }
 }

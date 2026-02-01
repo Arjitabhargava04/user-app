@@ -18,7 +18,7 @@ import { PatientOrdersQueryDto } from '../dtos/orders/patient-orders-query.dto';
 
 @Controller('orders')
 export class OrdersController {
-  constructor(private readonly ordersService: OrdersService) {}
+  constructor(private readonly ordersService: OrdersService) { }
 
   /* ---------- CREATE ORDER ---------- */
   @Post()
@@ -67,6 +67,31 @@ export class OrdersController {
       status: HttpStatus.OK,
       message: 'Product types fetched successfully',
       data: productTypes,
+    };
+  }
+
+  /* ---------- PRODUCT IMAGE ---------- */
+  @Get('product-image')
+  async getProductImage(
+    @Query('listName') listName: string,
+    @Query('typeName') typeName: string,
+  ) {
+    if (!listName || !typeName) {
+      return {
+        success: false,
+        status: HttpStatus.BAD_REQUEST,
+        message: 'listName and typeName are required',
+        data: null,
+      };
+    }
+
+    const image = await this.ordersService.getProductImage(listName, typeName);
+
+    return {
+      success: true,
+      status: HttpStatus.OK,
+      message: image ? 'Image fetched successfully' : 'Image not found',
+      data: image, // Base64 string
     };
   }
 
