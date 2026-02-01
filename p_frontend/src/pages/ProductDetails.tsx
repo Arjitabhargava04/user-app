@@ -56,8 +56,13 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
                 />
                 <DetailCard
                   icon={<Layers className="w-4 h-4 text-red-700" />}
-                  label="Product Type"
+                  label="Product"
                   value={order.product_list}
+                />
+                <DetailCard
+                  icon={<Layers className="w-4 h-4 text-red-700" />}
+                  label="Type"
+                  value={order.product_type}
                 />
                 <DetailCard
                   icon={<Palette className="w-4 h-4 text-red-700" />}
@@ -86,7 +91,7 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
                 <DetailCard
                   icon={<Calendar className="w-4 h-4 text-red-700" />}
                   label="Order Date"
-                  value={order.order_date.slice(0,10)}
+                  value={order.order_date.slice(0, 10)}
                 />
               </div>
             </div>

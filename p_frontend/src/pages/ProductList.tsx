@@ -136,8 +136,8 @@ export default function ProductListPage() {
               }}
             >
               {[
-                "Order ID",
-                "Case Type",
+                "Product",
+                "Type",
                 "Priority",
                 "Status",
                 "Order Date",
@@ -191,8 +191,8 @@ export default function ProductListPage() {
             ) : (
               orders.map((o) => (
                 <TableRow key={o.order_id}>
-                  <TableCell>{o.order_id}</TableCell>
                   <TableCell>{o.product_list}</TableCell>
+                  <TableCell>{o.product_type}</TableCell>
                   <TableCell>{getPriorityBadge(o.priority)}</TableCell>
                   <TableCell>{getStatusBadge(o.status)}</TableCell>
                   <TableCell>{o.order_date.slice(0, 10)}</TableCell>
