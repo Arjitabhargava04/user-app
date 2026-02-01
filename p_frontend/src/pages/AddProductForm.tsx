@@ -868,7 +868,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
 
   /* ---------- FETCH PRODUCT LIST ---------- */
   useEffect(() => {
-    fetch("http://localhost:3000/orders/product-list")
+    fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/orders/product-list`)
       .then((res) => res.json())
       .then((res) => {
         if (Array.isArray(res?.data)) setProductLists(res.data);
@@ -886,7 +886,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
     }
 
     fetch(
-      `http://localhost:3000/orders/product-type?listName=${encodeURIComponent(
+      `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/orders/product-type?listName=${encodeURIComponent(
         selectedProductList,
       )}`,
     )
