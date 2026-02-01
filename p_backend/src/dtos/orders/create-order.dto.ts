@@ -1,4 +1,5 @@
 import { IsString, IsOptional, IsEnum, IsUUID, IsNumber, IsDateString, IsArray } from 'class-validator';
+import { Transform } from 'class-transformer';
 import { OrderPriority } from '../../enums/order-priority.enum';
 import { OrderStatus } from '../../enums/order-status.enum';
 
@@ -21,8 +22,14 @@ export class CreateOrderDto {
     product_type: string;
 
     @IsString()
+    @IsOptional()
     shade: string;
 
+    @Transform(({ value }) => {
+        if (typeof value === 'string') return [Number(value)];
+        if (Array.isArray(value)) return value.map(Number);
+        return value;
+    })
     @IsArray()
     tooth_numbers: number[];
 

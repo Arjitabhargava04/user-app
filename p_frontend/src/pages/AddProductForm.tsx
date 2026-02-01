@@ -1063,11 +1063,10 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
         <FormField
           control={form.control}
           name="shade"
-          rules={{ required: "Required" }}
           render={({ field }) => (
             <FormItem>
               <FormLabel>
-                Shade <span className="text-red-500">*</span>
+                Shade
               </FormLabel>
               <FormControl>
                 <Input {...field} />

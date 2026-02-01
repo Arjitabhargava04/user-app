@@ -20,11 +20,11 @@ export class Order {
   @Column({ type: 'uuid' })
   patient_id: string;
 
-  @Column({type:'int', nullable:true})
+  @Column({ type: 'int', nullable: true })
   address_id: number | null;  //new
 
 
-  @Column({ type:'uuid', nullable:true})
+  @Column({ type: 'uuid', nullable: true })
   clinic_id: string | null;  //new
 
 
@@ -34,7 +34,7 @@ export class Order {
   @Column({ type: 'varchar', length: 255 })
   product_type: string;
 
-  @Column({ type: 'varchar', length: 10 })
+  @Column({ type: 'varchar', length: 10, nullable: true })
   shade: string;
 
   @Column({ type: 'int', array: true })

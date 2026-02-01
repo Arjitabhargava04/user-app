@@ -363,23 +363,23 @@ const TeethSelector = ({
 
           if (isSelected) {
             return;
-           } else {
+          } else {
             pathElements.forEach((p) =>
               p.animate({ fill: colors.hoverFill }, 200, "linear"),
             );
           }
         },
-() => {
-  if (isDragging) return;
+        () => {
+          if (isDragging) return;
 
-  const isSelected = flattenedSelectionRef.current.has(label);
-  if (isSelected) return; // 👈 ADD THIS
+          const isSelected = flattenedSelectionRef.current.has(label);
+          if (isSelected) return; // 👈 ADD THIS
 
-  pathElements.forEach((p) =>
-    p.animate({ fill: getToothFill(label) }, 200),
-  );
-}
-,
+          pathElements.forEach((p) =>
+            p.animate({ fill: getToothFill(label) }, 200),
+          );
+        }
+        ,
       );
 
       return toothData;
@@ -415,6 +415,8 @@ const TeethSelector = ({
       return results;
     }
 
+    let isMoved = false;
+
     const handleMouseDown = (e: MouseEvent) => {
       let targetEl = e.target as HTMLElement;
       while (targetEl) {
@@ -423,6 +425,7 @@ const TeethSelector = ({
       }
 
       isDragging = true;
+      isMoved = false;
       draggedTeeth.clear();
       container.style.userSelect = "none";
 
@@ -431,6 +434,21 @@ const TeethSelector = ({
 
       if (teethHit.length) {
         const hitLabel = teethHit[0].label;
+
+        // If clicking on already selected tooth, let Click handler handle deselect (unless dragging starts later)
+        // But for consistency, we start drag tracking.
+        // The original logic returned early if already selected. 
+        // We should allow drag to continue even if started on selected? 
+        // No, current logic prevents new selection if starting on selected.
+        // We'll keep it but ensure isDragging is set correctly.
+
+        if (flattenedSelectionRef.current.has(hitLabel)) {
+          // If we return here, drag logic stops. Click handler works. 
+          // But isDragging might be true? logic below sets isDragging=false if we return?
+          // Original code:
+          // if (flattenedSelectionRef.current.has(hitLabel)) { isDragging = false; return; }
+          // We keep this behavior for now.
+        }
 
         if (flattenedSelectionRef.current.has(hitLabel)) {
           isDragging = false;
@@ -446,10 +464,13 @@ const TeethSelector = ({
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!isDragging) return;
+      isMoved = true; // Mark as moved
       setDeleteIconPosition(null);
       setHoveredGroup(null);
 
       const mouse = getMouseSVGCoords(e);
+      // ... rest of logic
+
       const teethHit = teethUnderMouse(mouse);
       if (!teethHit.length) return;
 
@@ -484,8 +505,29 @@ const TeethSelector = ({
       }
     };
 
-    const handleMouseUp = () => {
+    const handleMouseUp = (e: MouseEvent) => {
       if (!isDragging) return;
+      if (!isMoved) {
+        // Handle explicit click logic here instead of relying on propagation
+        const mouse = getMouseSVGCoords(e);
+        const teethHit = teethUnderMouse(mouse);
+        if (teethHit.length > 0) {
+          const label = teethHit[0].label;
+          // Toggle logic manually
+          if (flattenedSelectionRef.current.has(label)) {
+            handleDeleteGroup(toothToGroupMapRef.current.get(label) || [label]);
+          } else {
+            // Add single tooth
+            const newGroups = [...selectedGroups, [label]];
+            setSelectedGroups(newGroups);
+            onSelectionChange?.(newGroups);
+          }
+        }
+
+        isDragging = false;
+        container.style.userSelect = "auto";
+        return;
+      }
 
       const draggedArray = Array.from(draggedTeeth);
       const hasOverlap = draggedArray.some((label) =>
@@ -634,5 +676,5 @@ const TeethSelector = ({
   );
 };
 
-export default TeethSelector; 
+export default TeethSelector;
 
