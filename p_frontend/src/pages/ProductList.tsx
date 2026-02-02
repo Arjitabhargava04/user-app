@@ -57,9 +57,9 @@ const getStatusBadge = (status: string) => {
           COMPLETED
         </Badge>
       );
-    case "IN PROGRESS":
+    case "REJECTED":
       return (
-        <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">
+        <Badge className="bg-red-100 text-red-700 hover:bg-red-100">
           IN PROGRESS
         </Badge>
       );
@@ -69,6 +69,13 @@ const getStatusBadge = (status: string) => {
           PENDING
         </Badge>
       );
+      case "ACCEPTED":
+        return(
+                  <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">
+                     ACCEPTED
+        </Badge>
+
+        );
     default:
       return <Badge variant="outline">{status}</Badge>;
   }
