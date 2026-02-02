@@ -9,11 +9,13 @@ import {
   ParseUUIDPipe,
   NotFoundException,
   UseInterceptors,
+  Patch,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 
 import { OrdersService } from '../services/orders.service';
 import { CreateOrderDto } from '../dtos/orders/create-order.dto';
+import { UpdateOrderDto } from '../dtos/orders/update-order.dto';
 import { PatientOrdersQueryDto } from '../dtos/orders/patient-orders-query.dto';
 
 @Controller('orders')
@@ -30,6 +32,23 @@ export class OrdersController {
       success: true,
       status: HttpStatus.CREATED,
       message: 'Order created successfully',
+      data: order,
+    };
+  }
+
+  /* ---------- UPDATE ORDER ---------- */
+  @Patch(':orderId')
+  @UseInterceptors(FileInterceptor('image'))
+  async updateOrder(
+    @Param('orderId', new ParseUUIDPipe()) orderId: string,
+    @Body() updateOrderDto: UpdateOrderDto,
+  ) {
+    const order = await this.ordersService.updateOrder(orderId, updateOrderDto);
+
+    return {
+      success: true,
+      status: HttpStatus.OK,
+      message: 'Order updated successfully',
       data: order,
     };
   }

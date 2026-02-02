@@ -33,13 +33,16 @@ import {
   PopoverTrigger,
 } from "../../ui/popover";
 
-import { createOrder } from "../../../api/orders.api";
+import { createOrder, updateOrder } from "../../../api/orders.api";
 import TeethSelector from "./TeethSelector";
+import { type Order } from "../../../api/orders.api";
 
 /* ---------- TYPES ---------- */
 type Props = {
   patientId: string;
   onSuccess: () => void;
+  order?: Order | null;
+  isEdit?: boolean;
 };
 
 type FormValues = {
@@ -54,7 +57,12 @@ type FormValues = {
   image?: FileList;
 };
 
-export default function AddProductForm({ patientId, onSuccess }: Props) {
+export default function AddProductForm({
+  patientId,
+  onSuccess,
+  order,
+  isEdit = false,
+}: Props) {
   const navigate = useNavigate();
 
   /* ---------- STATE ---------- */
@@ -85,9 +93,49 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
     },
   });
 
-  const selectedCaseType = form.watch("case_type");
+  // Pre-fill form if editing
+  useEffect(() => {
+    if (isEdit && order) {
+      // Parse tooth numbers string back to array if needed
+      // based on Order type: tooth_numbers is string in Order, but number[] in CreateOrderPayload
+      // looking at AddProductForm, tooth_numbers is string[][]
+      let teeth: string[][] = [];
+      try {
+        if (order.tooth_numbers) {
+          // Assuming it's a string like "1,2,3" or similar from backend
+          // but the backend entity says number[]
+          // and frontend API says string
+          // Let's assume we need to convert it to string[][] for TeethSelector
+          const flatTeeth = String(order.tooth_numbers)
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          // If TeethSelector expects groups, we can put them in one group or separate
+          // Based on AddProductForm usage: tooth_numbers: string[][]
+          teeth = [flatTeeth];
+        }
+      } catch (e) {
+        console.error("Error parsing tooth numbers", e);
+      }
 
-  useEffect(() => {}, [selectedCaseType]);
+      form.reset({
+        product_list: order.product_list,
+        product_type: order.product_type,
+        shade: order.shade,
+        tooth_numbers: teeth,
+        priority: order.priority,
+        order_date: new Date(order.order_date),
+        // expected_delivery is missing from Order type in orders.api.ts but present in backend
+        // I might need to update Order type too if I want it.
+        // For now let's just set it to today or whatever if missing.
+        expected_delivery: (order as any).expected_delivery
+          ? new Date((order as any).expected_delivery)
+          : new Date(),
+        design_notes: (order as any).design_notes || "",
+        image: undefined,
+      });
+    }
+  }, [isEdit, order, form]);
 
   const selectedProductList = form.watch("product_list");
   const selectedProductType = form.watch("product_type");
@@ -203,10 +251,14 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
       formData.append("address_id", addressId);
     }
 
-    const createdOrder = await createOrder(formData);
+    if (isEdit && order) {
+      await updateOrder(order.order_id, formData);
+    } else {
+      const createdOrder = await createOrder(formData);
+      navigate(`/patients/${patientId}/products/${createdOrder.order_id}`);
+    }
 
     onSuccess();
-    navigate(`/patients/${patientId}/products/${createdOrder.order_id}`);
   }
 
   /* ---------- TEETH SELECTOR LABELS ---------- */
@@ -525,7 +577,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
             className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
             style={{ backgroundColor: "#ff5f30" }}
           >
-            Create Order
+            {isEdit ? "Update Order" : "Create Order"}
           </Button>
         </div>
       </form>

@@ -47,8 +47,8 @@ const chartConfig = {
 
 export function ChartPieLabel() {
   return (
-    <Card className="flex flex-col h-full min-h-[300px] overflow-hidden">
-      <CardHeader className="items-center pb-1">
+    <Card className="h-full min-h-[300px] overflow-hidden">
+      <CardHeader className="pb-1">
         <CardTitle>Order Status</CardTitle>
         <CardDescription>January 2026</CardDescription>
       </CardHeader>
@@ -65,8 +65,8 @@ export function ChartPieLabel() {
         </ChartContainer>
       </CardContent>
 
-      <CardFooter className="flex-col gap-1 text-sm pt-2">
-        <div className="flex items-center gap-2 font-medium">
+      <CardFooter className="flex-col items-start gap-1 text-sm pt-2">
+        <div className="flex gap-2 font-medium">
           Trending up by 5.2% <TrendingUp className="h-4 w-4" />
         </div>
         <div className="text-muted-foreground">
