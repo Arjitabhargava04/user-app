@@ -2,10 +2,22 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
-import { PatientsModule } from './patients/patients.module';
-import { UsersModule } from './users/users.module';
-import { OrdersModule } from './orders/orders.module';
-import { AuthModule } from './auth/auth.module';
+import { UsersController } from './controllers/users.controller';
+import { OrdersController } from './controllers/orders.controller';
+import { PatientsController } from './controllers/patients.controller';
+import { AuthController } from './controllers/auth.controller';
+
+import { UsersService } from './services/users.service';
+import { OrdersService } from './services/orders.service';
+import { PatientsService } from './services/patients.service';
+import { AuthService } from './services/auth.service';
+
+import { User } from './entities/user.entity';
+import { Order } from './entities/order.entity';
+import { Patient } from './entities/patient.entity';
+import { Address } from './entities/address.entity';
+import { ProductList } from './entities/product-list.entity';
+import { ProductType } from './entities/product-type.entity';
 
 @Module({
   imports: [
@@ -52,10 +64,27 @@ import { AuthModule } from './auth/auth.module';
       },
     }),
 
-    PatientsModule,
-    UsersModule,
-    OrdersModule,
-    AuthModule,
+    // Register Repositories
+    TypeOrmModule.forFeature([
+      User,
+      Order,
+      Patient,
+      Address,
+      ProductList,
+      ProductType,
+    ]),
+  ],
+  controllers: [
+    UsersController,
+    OrdersController,
+    PatientsController,
+    AuthController,
+  ],
+  providers: [
+    UsersService,
+    OrdersService,
+    PatientsService,
+    AuthService,
   ],
 })
-export class AppModule {}
+export class AppModule { }

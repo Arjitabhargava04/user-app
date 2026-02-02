@@ -10,6 +10,7 @@ export type Order = {
   priority: string;
   status: string;
   order_date: string;
+  product_type: string;
   image: string;
 };
 

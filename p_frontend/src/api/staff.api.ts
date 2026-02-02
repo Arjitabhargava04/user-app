@@ -15,10 +15,10 @@ export async function createStaff(staff: CreateStaffPayload) {
 }
 
 export async function getStaff() {
-  // 🔹 Filter by tenantId and practitionerType for tenant isolation
+  // 🔹 Filter by tenantId (practitionerType filter removed to show all types)
   const tenantId = localStorage.getItem("tenantId");
   const params = new URLSearchParams();
-  params.set("practitionerType", "Team Member");
+  // params.set("practitionerType", "Team Member"); // REMOVED to show Admin/Practice too
   if (tenantId) {
     params.set("tenantId", tenantId);
   }

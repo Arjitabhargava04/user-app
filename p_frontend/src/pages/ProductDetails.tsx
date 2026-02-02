@@ -55,12 +55,17 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
                   value={order.order_id}
                 />
                 <DetailCard
-                  icon={<Layers className="w-4 h-4 text-blue-400" />}
-                  label="Product Type"
+                  icon={<Layers className="w-4 h-4 text-red-700" />}
+                  label="Product"
                   value={order.product_list}
                 />
                 <DetailCard
-                  icon={<Palette className="w-4 h-4 text-blue-400" />}
+                  icon={<Layers className="w-4 h-4 text-red-700" />}
+                  label="Type"
+                  value={order.product_type}
+                />
+                <DetailCard
+                  icon={<Palette className="w-4 h-4 text-red-700" />}
                   label="Shade"
                   value={order.shade}
                 />
@@ -86,7 +91,7 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
                 <DetailCard
                   icon={<Calendar className="w-4 h-4 text-blue-400" />}
                   label="Order Date"
-                  value={order.order_date.slice(0,10)}
+                  value={order.order_date.slice(0, 10)}
                 />
               </div>
             </div>

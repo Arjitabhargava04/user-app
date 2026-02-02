@@ -177,7 +177,7 @@ const Login: React.FC = () => {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:3000/auth/login", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -196,6 +196,10 @@ const Login: React.FC = () => {
       localStorage.setItem("practitionerType", data.practitionerType);
       // 🔹 Store tenantId for tenant isolation in API calls
       localStorage.setItem("tenantId", data.tenantId);
+      // 🔹 Store address_id if available (for orders)
+      if (data.addressId) {
+        localStorage.setItem("addressId", data.addressId);
+      }
 
       navigate("/dashboard");
     } catch (err: any) {
@@ -208,7 +212,7 @@ const Login: React.FC = () => {
     setError("");
     setMessage("");
 
-    const res = await fetch("http://localhost:3000/auth/forgot-password", {
+    const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/forgot-password`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email }),
@@ -240,7 +244,7 @@ const Login: React.FC = () => {
       return;
     }
 
-    const res = await fetch("http://localhost:3000/auth/reset-password", {
+    const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/reset-password`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
