@@ -63,27 +63,38 @@ export class OrdersService {
     return this.orderRepository.save(order);
   }
 
-  async getOrdersByPatientId(patientId: string, page = 1, limit = 10) {
-    const [orders, total] = await this.orderRepository.findAndCount({
-      where: { patient_id: patientId },
-      order: { created_at: 'DESC' },
-      skip: (page - 1) * limit,
-      take: limit,
-    });
+async getOrdersByPatientId(patientId: string, page = 1, limit = 10) {
+  const skip = (page - 1) * limit;
 
-    return {
-      data: orders.map((o) => ({
-        ...o,
-        image: o.image ? o.image.toString('base64') : null,
-      })),
-      meta: {
-        total,
-        page,
-        limit,
-        totalPages: Math.ceil(total / limit),
-      },
-    };
-  }
+  const [orders, total] = await this.orderRepository
+    .createQueryBuilder('order')
+    .where('order.patient_id = :patientId', { patientId })
+    .orderBy(
+      `CASE 
+        WHEN order.status = 'REJECTED' THEN 0
+        ELSE 1
+      END`,
+      'ASC',
+    )
+    .addOrderBy('order.created_at', 'DESC') // time-based ordering
+    .skip(skip)
+    .take(limit)
+    .getManyAndCount();
+
+  return {
+    data: orders.map((o) => ({
+      ...o,
+      image: o.image ? o.image.toString('base64') : null,
+    })),
+    meta: {
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
+}
+
 
   async getOrderById(orderId: string) {
     const order = await this.orderRepository.findOne({

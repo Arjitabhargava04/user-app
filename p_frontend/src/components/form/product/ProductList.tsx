@@ -60,7 +60,7 @@ const getStatusBadge = (status: string) => {
     case "REJECTED":
       return (
         <Badge className="bg-red-100 text-red-700 hover:bg-red-100">
-          IN PROGRESS
+          REJECTED
         </Badge>
       );
     case "PENDING":
@@ -143,6 +143,7 @@ export default function ProductListPage() {
               }}
             >
               {[
+                "S.No.",
                 "Product",
                 "Type",
                 "Priority",
@@ -169,7 +170,7 @@ export default function ProductListPage() {
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={6}>
+                <TableCell colSpan={7}>
                   <div className="space-y-4">
                     {Array.from({ length: 10 }).map((_, index) => (
                       <DefaultSkeleton key={index} />
@@ -180,7 +181,7 @@ export default function ProductListPage() {
             ) : error ? (
               <TableRow>
                 <TableCell
-                  colSpan={6}
+                  colSpan={7}
                   className="text-red-600 py-6 text-center"
                 >
                   {error}
@@ -189,15 +190,16 @@ export default function ProductListPage() {
             ) : orders.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={6}
+                  colSpan={7}
                   className="py-6 text-center text-gray-500"
                 >
                   No products found
                 </TableCell>
               </TableRow>
             ) : (
-              orders.map((o) => (
+              orders.map((o, index) => (
                 <TableRow key={o.order_id}>
+                  <TableCell className="font-medium">{index + 1001}.</TableCell>
                   <TableCell>{o.product_list}</TableCell>
                   <TableCell>{o.product_type}</TableCell>
                   <TableCell>{getPriorityBadge(o.priority)}</TableCell>

@@ -22,7 +22,7 @@ import {
 export const Dashboard = "A pie chart with a label";
 
 const chartData = [
-  { status: "IN PROGRESS", products: 60, fill: "var(--color-chrome)" },
+  { status: "REJECTED", products: 60, fill: "var(--color-chrome)" },
   { status: "PENDING", products: 30, fill: "var(--color-safari)" },
   { status: "COMPLETED", products: 87, fill: "var(--color-firefox)" },
 ];
@@ -32,7 +32,7 @@ const chartConfig = {
     label: "Products",
   },
   chrome: {
-    label: "IN PROGRESS",
+    label: "REJECTED",
     color: "var(--chart-1)",
   },
   safari: {
@@ -60,12 +60,7 @@ export function ChartPieLabel() {
         >
           <PieChart>
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <Pie
-              data={chartData}
-              dataKey="products"
-              nameKey="status"
-              label
-            />
+            <Pie data={chartData} dataKey="products" nameKey="status" label />
           </PieChart>
         </ChartContainer>
       </CardContent>
