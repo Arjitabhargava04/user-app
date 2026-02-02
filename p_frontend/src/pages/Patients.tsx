@@ -3,10 +3,10 @@ import { Sheet, SheetContent } from "../components/ui/sheet";
 
 import { Button } from "../components/ui/button";
 import type { Patient } from "../types/patientType";
-import { PatientTable } from "./PatientTable";
-import { PatientDetails } from "./PatientDetails";
-import PatientOnboardingForm from "./PatientOnboardingForm";
-import AddProductForm from "./AddProductForm";
+import { PatientTable } from "../components/form/patient/PatientTable";
+import { PatientDetails } from "../components/form/patient/PatientDetails";
+import PatientOnboardingForm from "../components/form/patient/PatientOnboardingForm";
+import AddProductForm from "../components/form/product/AddProductForm";
 import { getPatients } from "../api/patients.api";
 import DefaultSkeleton from "./DefaultSkeleton";
 

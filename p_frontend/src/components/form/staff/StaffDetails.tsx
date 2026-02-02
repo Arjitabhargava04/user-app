@@ -1,4 +1,4 @@
-import type { Staff } from "../../types/staffType";
+import type { Staff } from "../../../types/staffType";
 import { User, Mail, Phone, Briefcase, MapPin, Home } from "lucide-react";
 
 type Props = {

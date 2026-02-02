@@ -1,10 +1,10 @@
-import type { Order } from "../api/orders.api";
+import type { Order } from "../../../api/orders.api";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
-} from "../components/ui/sheet";
+} from "../../ui/sheet";
 import {
   FileText,
   Hash,

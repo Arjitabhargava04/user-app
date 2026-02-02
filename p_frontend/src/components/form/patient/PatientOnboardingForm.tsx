@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 
-import { Button } from "../components/ui/button";
+import { Button } from "../../ui/button";
 import {
   Form,
   FormControl,
@@ -12,31 +12,31 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "../components/ui/form";
-import { Input } from "../components/ui/input";
+} from "../../ui/form";
+import { Input } from "../../ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../components/ui/select";
-import { Calendar } from "../components/ui/calendar";
+} from "../../ui/select";
+import { Calendar } from "../../ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "../components/ui/popover";
-import { cn } from "../lib/utils";
+} from "../../ui/popover";
+import { cn } from "../../../lib/utils";
 
-import type { Patient } from "../types/patientType";
-import { createPatient, type CreatePatientPayload } from "../api/patients.api";
+import type { Patient } from "../../../types/patientType";
+import { createPatient, type CreatePatientPayload } from "../../../api/patients.api";
 import { useState } from "react";
 
 /* ---------- HOOKS ---------- */
-import { useCountries } from "../hooks/useCountries";
-import { useStates } from "../hooks/useStates";
-import { useCities } from "../hooks/useCities";
+import { useCountries } from "../../../hooks/useCountries";
+import { useStates } from "../../../hooks/useStates";
+import { useCities } from "../../../hooks/useCities";
 
 type Props = {
   onCreate: (patient: Patient) => void;

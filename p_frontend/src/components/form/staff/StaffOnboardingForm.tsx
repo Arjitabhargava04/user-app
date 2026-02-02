@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { Button } from "../../components/ui/button";
+import { Button } from "../../ui/button";
 import {
   Form,
   FormControl,
@@ -7,24 +7,24 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "../../components/ui/form";
-import { Input } from "../../components/ui/input";
+} from "../../ui/form";
+import { Input } from "../../ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../components/ui/select";
-import type { Staff } from "../../types/staffType";
-import { createStaff, type CreateStaffPayload } from "../../api/staff.api";
+} from "../../ui/select";
+import type { Staff } from "../../../types/staffType";
+import { createStaff , type CreateStaffPayload } from "../../../api/staff.api";
 import { useState } from "react";
-import { Specialization, PractitionerType } from "../../types/staffType";
+import { Specialization , PractitionerType } from "../../../types/staffType";
 
 /* ---------- HOOKS ---------- */
-import { useCountries } from "../../hooks/useCountries";
-import { useStates } from "../../hooks/useStates";
-import { useCities } from "../../hooks/useCities";
+import { useCountries } from "../../../hooks/useCountries";
+import { useStates } from "../../../hooks/useStates";
+import { useCities } from "../../../hooks/useCities";
 
 type Props = {
   onCreate: (staff: Staff) => void;

@@ -7,12 +7,12 @@ import {
   SheetTitle,
 } from "../../components/ui/sheet";
 
-import StaffOnboardingForm from "./StaffOnboardingForm";
+import StaffOnboardingForm from "../../components/form/staff/StaffOnboardingForm";
 
 import { Button } from "../../components/ui/button";
 import type { Staff } from "../../types/staffType";
-import { StaffTable } from "./StaffTable";
-import { StaffDetails } from "./StaffDetails";
+import { StaffTable } from "../../components/form/staff/StaffTable";
+import { StaffDetails } from "../../components/form/staff/StaffDetails";
 import { getStaff } from "../../api/staff.api";
 import DefaultSkeleton from "../DefaultSkeleton";
 

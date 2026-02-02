@@ -5,16 +5,16 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../components/ui/table";
-import type { Staff } from "../../types/staffType";
+} from "../../ui/table";
+import type { Staff } from "../../../types/staffType";
 import { MoreVertical } from "lucide-react";
-import { Button } from "../../components/ui/button";
+import { Button } from "../../ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "../../components/ui/dropdown-menu";
+} from "../../ui/dropdown-menu";
 
 type Props = {
   staff: Staff[];

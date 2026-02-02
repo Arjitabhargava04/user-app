@@ -1,13 +1,13 @@
 "use client";
 
-import { cn } from "../lib/utils";
+import { cn } from "../../../lib/utils";
 import { useForm } from "react-hook-form";
 import { format } from "date-fns";
 import { CalendarIcon, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
-import { Button } from "../components/ui/button";
+import { Button } from "../../ui/button";
 import {
   Form,
   FormControl,
@@ -15,9 +15,9 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "../components/ui/form";
-import { Input } from "../components/ui/input";
-import { Textarea } from "../components/ui/textarea";
+} from "../../ui/form";
+import { Input } from "../../ui/input";
+import { Textarea } from "../../ui/textarea";
 
 import {
   Select,
@@ -25,15 +25,15 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../components/ui/select";
-import { Calendar } from "../components/ui/calendar";
+} from "../../ui/select";
+import { Calendar } from "../../ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "../components/ui/popover";
+} from "../../ui/popover";
 
-import { createOrder } from "../api/orders.api";
+import { createOrder } from "../../../api/orders.api";
 import TeethSelector from "./TeethSelector";
 
 /* ---------- TYPES ---------- */

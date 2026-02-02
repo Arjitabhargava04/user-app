@@ -1,5 +1,5 @@
 import { format } from "date-fns";
-import type { Patient } from "../types/patientType";
+import type { Patient } from "../../../types/patientType";
 import { User, Mail, Phone, Calendar, MapPin, Home } from "lucide-react";
 
 type Props = {

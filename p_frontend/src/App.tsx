@@ -5,7 +5,7 @@ import AppSidebar from "./pages/AppSidebar";
 import Dashboard from "./pages/Dashboard";
 import PatientList from "./pages/Patients";
 import StaffPage from "./pages/staff/Staff";
-import ProductList from "./pages/ProductList";
+import ProductListPage from "./components/form/product/ProductList";
 import Login from "./pages/Login";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -13,7 +13,10 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const practitionerType = localStorage.getItem("practitionerType");
 
   // Allow both Practice and Team Member users
-  if (!token || (practitionerType !== "Practice" && practitionerType !== "Team Member")) {
+  if (
+    !token ||
+    (practitionerType !== "Practice" && practitionerType !== "Team Member")
+  ) {
     return <Navigate to="/login" replace />;
   }
 
@@ -49,13 +52,13 @@ export default function App() {
                           {/* Product List */}
                           <Route
                             path="patients/:patientId/products"
-                            element={<ProductList />}
+                            element={<ProductListPage />}
                           />
 
                           {/* Product Details */}
                           <Route
                             path="patients/:patientId/products/:orderId"
-                            element={<ProductList />}
+                            element={<ProductListPage />}
                           />
 
                           <Route path="staff" element={<StaffPage />} />

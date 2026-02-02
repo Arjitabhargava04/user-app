@@ -5,22 +5,22 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../components/ui/table";
+} from "../../ui/table";
 import { MoreVertical } from "lucide-react";
-import { Button } from "../components/ui/button";
+import { Button } from "../../ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "../components/ui/dropdown-menu";
-import { Badge } from "../components/ui/badge";
+} from "../../ui/dropdown-menu";
+import { Badge } from "../../ui/badge";
 import { useState, useEffect } from "react";
-import OrderDetailsDialog from "./ProductDetails";
-import { type Order } from "../api/orders.api";
+import OrderDetailsDialog from "../product/ProductDetails";
+import { type Order } from "../../../api/orders.api";
 import { useParams } from "react-router-dom";
-import { getOrdersByPatientId, getOrderById } from "../api/orders.api";
-import DefaultSkeleton from "./DefaultSkeleton";
+import { getOrdersByPatientId, getOrderById } from "../../../api/orders.api";
+import DefaultSkeleton from "../../../pages/DefaultSkeleton";
 
 /* ---------- Badge Helpers (same pattern as Patient) ---------- */
 const getPriorityBadge = (priority: string) => {
@@ -69,13 +69,12 @@ const getStatusBadge = (status: string) => {
           PENDING
         </Badge>
       );
-      case "ACCEPTED":
-        return(
-                  <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">
-                     ACCEPTED
+    case "ACCEPTED":
+      return (
+        <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">
+          ACCEPTED
         </Badge>
-
-        );
+      );
     default:
       return <Badge variant="outline">{status}</Badge>;
   }
@@ -131,8 +130,8 @@ export default function ProductListPage() {
           background: "#fff",
           borderRadius: "12px",
           overflow: "hidden",
-        border: "1px solid #b4b4b4",
-        minHeight:"800px",
+          border: "1px solid #b4b4b4",
+          minHeight: "800px",
         }}
       >
         <Table className="w-full text-sm text-left">
