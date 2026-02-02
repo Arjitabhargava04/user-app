@@ -88,65 +88,8 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
   const selectedCaseType = form.watch("case_type");
 
   useEffect(() => {
-    // Note: API expects listName and typeName. 
-    // In this simplified form, we might not have listName, or maybe case_type maps to product_type?
-    // Based on previous code, user has "case_type" (string input). 
-    // The previous prompt mentioned "chosing product list and product type", but this form seems to have single "Case Type" input?
-    // Wait, the USER's code shown in step 832 lines 424+ has `case_type` (text input) instead of `product_list` + `product_type` (selects).
-    // Ah, the user might have reverted or changed the form structure?
-    // Let me check the recent file content from step 858 again.
-    // Lines 1-423 are commented out. Lines 425+ seem to be the active code.
-    // In active code (line 531+), there is `case_type` input field. 
-    // But the user request said "after chosing product list and product type".
-    // This implies the user *expects* the dropdowns from the commented out section or similar logic.
-    // However, the active code (lines 475+) only has `case_type`.
-    // Re-reading user request: "while creating order after chosing product list and product type there should be an api call"
-    // Maybe the user Wants the dropdowns back? Or assumes they are there?
-    // BUT, the context from step 827 commit said "fixed listing of product list and detail page".
-    // Let's look at `AddProductForm.tsx` lines 424+ again. It has `case_type` input.
-    // Wait, if I look at lines 60-200 (commented out), there WERE dropdowns.
-    // Did the user inadvertently switch to an older version or a different form version?
-    // The Active Document cursor is at line 1.
-    // The file content shows a huge block commented out (1-423) and then a new component `AddProductForm` (425+).
-    // The new component uses `case_type` (text input).
-    // If the user wants "product list and product type", they probably want the functionality that supports that.
-    // However, I must work with the *current active code*.
-    // If the active code has `case_type`, I can't easily fetch based on "list and type".
-    // UNLESS I'm supposed to restore the dropdown version?
-    // The user's request implies the existence of "product list and product type".
-    // If the current code doesn't have it, I might need to clarify or assume the user wants the "Complex" form (lines 1-423) restored/uncommented?
-    // OR, I should implement the image fetch based on `case_type` alone?
-    // But the backend endpoint I made requires `listName` and `typeName`.
-
-    // Let's assume for a moment the user is correct and I should be seeing dropdowns.
-    // If the file has 425+ active, and it only has `case_type`, then there is a mismatch.
-    // HOWEVER, checking the `replace_file_content` failure in step 848... I tried to edit lines 246+ which are in the COMMENTED OUT section?
-    // No, wait. lines 1-423 are commented out in the *view*.
-    // Let's check if they are actually commented out in the file or if `view_file` representation is misleading.
-    // `view_file` shows `// "use client";` etc. Yes, it looks commented out.
-    // But the Bottom part (425+) is active.
-    // The User probably pasted a new version or refactored.
-    // But the User's request specifically mentions "product list and product type".
-    // If the user wants that, but the code has `case_type`, I have a problem.
-
-    // Let's look at the previous `AddProductForm` changes.
-    // In step 684, I edited lines 1063+.
-    // The file seems to have multiple versions of the component?
-    // Step 858 shows lines 1-800.
-    // It seems lines 1-422 are commented out code.
-    // Lines 425-800+ contain the active `AddProductForm` which uses `case_type` (Input), `shade` (Input), `tooth_numbers`.
-    // This active form DOES NOT have Product List / Product Type dropdowns.
-    // But the user request says: "after chosing product list and product type".
-    // This suggests the user *thinks* they are using the form with dropdowns, OR they want me to switch back to it?
-    // OR, I might be misinterpreting "product list and product type".
-    // But my backend implementation `getProductImage` takes `listName` and `typeName`.
-
-    // Strategy:
-    // I will check if there is *another* `AddProductForm` text in the file further down?
-    // Step 858 showed 1-800. The file has 1251 lines!
-    // Maybe the *Real* active component is further down?
-    // In step 684, I edited line 1063.
-    // Let's read lines 800-1251 to see if there is another component.
+    
+  
 
 
   }, [selectedCaseType]);
@@ -404,6 +347,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
         )}
 
         {/* SHADE */}
+         <div className="grid grid-cols-2 gap-4">
         <FormField
           control={form.control}
           name="shade"
@@ -413,7 +357,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
                 Shade
               </FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} className={inputClass}/>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -441,6 +385,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
             </FormItem>
           )}
         />
+       </div>
         {/* TOOTH NUMBERS - REPLACED WITH TEETH SELECTOR */}
         <FormField
           control={form.control}
