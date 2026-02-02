@@ -149,7 +149,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             rules={{ required: "First name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>
+                <FormLabel className="text-black dark:text-white">
                   First Name <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
@@ -187,7 +187,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             rules={{ required: "Last name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>
+                <FormLabel className="text-black dark:text-white">
                   Last Name <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
@@ -218,7 +218,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel className="text-black dark:text-white">Email</FormLabel>
                 <FormControl>
                   <Input
                     placeholder="Enter email "
@@ -236,7 +236,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             rules={{ required: "Contact is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>
+                <FormLabel className="text-black dark:text-white">
                   Contact Number <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
@@ -257,7 +257,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               rules={{ required: "Date of birth is required" }}
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>
+                  <FormLabel className="text-black dark:text-white">
                     Date of Birth <span className="text-red-500">*</span>
                   </FormLabel>
                   <Popover>
@@ -304,7 +304,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             rules={{ required: "Gender is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Gender</FormLabel>
+                <FormLabel className="text-black dark:text-white">Gender</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className={selectTriggerClass}>
@@ -359,7 +359,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               rules={{ required: "Country is required" }}
               render={({ field }) => (
                 <FormItem className="col-span-2">
-                  <FormLabel>Country</FormLabel>
+                  <FormLabel className="text-black dark:text-white">Country</FormLabel>
 
                   <Select
                     value={field.value}
@@ -404,7 +404,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               rules={{ required: "State is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>State</FormLabel>
+                  <FormLabel className="text-black dark:text-white">State</FormLabel>
                   <Select
                     value={field.value}
                     onValueChange={(value) => {
@@ -442,7 +442,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               rules={{ required: "City is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>City</FormLabel>
+                  <FormLabel className="text-black dark:text-white">City</FormLabel>
                   <Select
                     value={field.value}
                     onValueChange={field.onChange}
@@ -477,7 +477,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               rules={{ required: "Zip code is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Zip Code</FormLabel>
+                  <FormLabel className="text-black dark:text-white">Zip Code</FormLabel>
                   <FormControl>
                     <Input
                       placeholder="Enter"

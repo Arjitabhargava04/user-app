@@ -87,12 +87,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
 
   const selectedCaseType = form.watch("case_type");
 
-  useEffect(() => {
-    
-  
-
-
-  }, [selectedCaseType]);
+  useEffect(() => {}, [selectedCaseType]);
 
   const selectedProductList = form.watch("product_list");
   const selectedProductType = form.watch("product_type");
@@ -105,8 +100,8 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
 
     fetch(
       `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/orders/product-image?listName=${encodeURIComponent(
-        selectedProductList
-      )}&typeName=${encodeURIComponent(selectedProductType)}`
+        selectedProductList,
+      )}&typeName=${encodeURIComponent(selectedProductType)}`,
     )
       .then((res) => res.json())
       .then((res) => {
@@ -124,7 +119,9 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
 
   /* ---------- FETCH PRODUCT LIST ---------- */
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/orders/product-list`)
+    fetch(
+      `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/orders/product-list`,
+    )
       .then((res) => res.json())
       .then((res) => {
         if (Array.isArray(res?.data)) setProductLists(res.data);
@@ -244,7 +241,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
             rules={{ required: "Required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>
+                <FormLabel className="text-black dark:text-white">
                   Product List <span className="text-red-500">*</span>
                 </FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
@@ -278,7 +275,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
             rules={{ required: "Required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>
+                <FormLabel className="text-black dark:text-white">
                   Product Type <span className="text-red-500">*</span>
                 </FormLabel>
                 <Select
@@ -320,7 +317,6 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
           />
         </div>
 
-
         {/* PREVIEW IMAGE */}
         {/* PREVIEW IMAGE */}
         {previewImage && (
@@ -347,45 +343,43 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
         )}
 
         {/* SHADE */}
-         <div className="grid grid-cols-2 gap-4">
-        <FormField
-          control={form.control}
-          name="shade"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>
-                Shade
-              </FormLabel>
-              <FormControl>
-                <Input {...field} className={inputClass}/>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="priority"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Priority</FormLabel>
-              <Select value={field.value} onValueChange={field.onChange}>
+        <div className="grid grid-cols-2 gap-4">
+          <FormField
+            control={form.control}
+            name="shade"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Shade</FormLabel>
                 <FormControl>
-                  <SelectTrigger className={selectTriggerClass}>
-                    <SelectValue placeholder="Select priority" />
-                  </SelectTrigger>
+                  <Input {...field} className={inputClass} />
                 </FormControl>
-                <SelectContent>
-                  <SelectItem value="LOW">Low</SelectItem>
-                  <SelectItem value="MEDIUM">Medium</SelectItem>
-                  <SelectItem value="HIGH">High</SelectItem>
-                </SelectContent>
-              </Select>
-            </FormItem>
-          )}
-        />
-       </div>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="priority"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Priority</FormLabel>
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <FormControl>
+                    <SelectTrigger className={selectTriggerClass}>
+                      <SelectValue placeholder="Select priority" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="LOW">Low</SelectItem>
+                    <SelectItem value="MEDIUM">Medium</SelectItem>
+                    <SelectItem value="HIGH">High</SelectItem>
+                  </SelectContent>
+                </Select>
+              </FormItem>
+            )}
+          />
+        </div>
         {/* TOOTH NUMBERS - REPLACED WITH TEETH SELECTOR */}
         <FormField
           control={form.control}
@@ -395,7 +389,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
           }}
           render={({ field }) => (
             <FormItem>
-              <FormLabel>
+              <FormLabel className="text-black dark:text-white">
                 Tooth Selection <span className="text-red-500">*</span>
               </FormLabel>
               <div className="border rounded-md p-4 bg-gray-50 flex items-center justify-center">
@@ -468,7 +462,7 @@ export default function AddProductForm({ patientId, onSuccess }: Props) {
             rules={{ required: "Required" }}
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel>
+                <FormLabel className="text-black dark:text-white">
                   Expected Delivery <span className="text-red-500">*</span>
                 </FormLabel>
                 <Popover>
