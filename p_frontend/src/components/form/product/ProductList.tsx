@@ -9,6 +9,12 @@ import {
 import { MoreVertical } from "lucide-react";
 import { Button } from "../../ui/button";
 import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "../../ui/sheet";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -17,6 +23,7 @@ import {
 import { Badge } from "../../ui/badge";
 import { useState, useEffect } from "react";
 import OrderDetailsDialog from "../product/ProductDetails";
+import AddProductForm from "./AddProductForm";
 import { type Order } from "../../../api/orders.api";
 import { useParams } from "react-router-dom";
 import { getOrdersByPatientId, getOrderById } from "../../../api/orders.api";
@@ -27,7 +34,7 @@ const getPriorityBadge = (priority: string) => {
   switch (priority) {
     case "HIGH":
       return (
-        <Badge className="bg-red-200 text-red-700 hover:bg-red-100">HIGH</Badge>
+        <Badge className="bg-red-100 text-red-700 hover:bg-red-100">HIGH</Badge>
       );
 
     case "MEDIUM":
@@ -60,7 +67,7 @@ const getStatusBadge = (status: string) => {
     case "REJECTED":
       return (
         <Badge className="bg-red-100 text-red-700 hover:bg-red-100">
-          IN PROGRESS
+          REJECTED
         </Badge>
       );
     case "PENDING":
@@ -71,7 +78,7 @@ const getStatusBadge = (status: string) => {
       );
     case "ACCEPTED":
       return (
-        <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">
+        <Badge className="bg-green-100 text-green-700 hover:bg-green-100">
           ACCEPTED
         </Badge>
       );
@@ -83,6 +90,8 @@ const getStatusBadge = (status: string) => {
 /* ---------- Page ---------- */
 export default function ProductListPage() {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [reviewOrder, setReviewOrder] = useState<Order | null>(null);
+  const [isReviewOpen, setIsReviewOpen] = useState(false);
   const { patientId } = useParams<{ patientId: string }>();
 
   const [orders, setOrders] = useState<Order[]>([]);
@@ -143,6 +152,7 @@ export default function ProductListPage() {
               }}
             >
               {[
+                "S.No.",
                 "Product",
                 "Type",
                 "Priority",
@@ -169,7 +179,7 @@ export default function ProductListPage() {
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={6}>
+                <TableCell colSpan={7}>
                   <div className="space-y-4">
                     {Array.from({ length: 10 }).map((_, index) => (
                       <DefaultSkeleton key={index} />
@@ -180,7 +190,7 @@ export default function ProductListPage() {
             ) : error ? (
               <TableRow>
                 <TableCell
-                  colSpan={6}
+                  colSpan={7}
                   className="text-red-600 py-6 text-center"
                 >
                   {error}
@@ -189,15 +199,16 @@ export default function ProductListPage() {
             ) : orders.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={6}
+                  colSpan={7}
                   className="py-6 text-center text-gray-500"
                 >
                   No products found
                 </TableCell>
               </TableRow>
             ) : (
-              orders.map((o) => (
+              orders.map((o, index) => (
                 <TableRow key={o.order_id}>
+                  <TableCell className="font-medium">{index + 1001}.</TableCell>
                   <TableCell>{o.product_list}</TableCell>
                   <TableCell>{o.product_type}</TableCell>
                   <TableCell>{getPriorityBadge(o.priority)}</TableCell>
@@ -217,6 +228,17 @@ export default function ProductListPage() {
                         >
                           View Details
                         </DropdownMenuItem>
+                        {o.status === "REJECTED" && (
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setReviewOrder(o);
+                              setIsReviewOpen(true);
+                            }}
+                            className="text-blue-600 cursor-pointer font-medium"
+                          >
+                            Review Form
+                          </DropdownMenuItem>
+                        )}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -232,6 +254,36 @@ export default function ProductListPage() {
         order={selectedOrder}
         onClose={() => setSelectedOrder(null)}
       />
-    </div>
+
+      <Sheet open={isReviewOpen} onOpenChange={setIsReviewOpen}>
+        <SheetContent
+          side="right"
+          className="w-full sm:w-[700px] lg:w-[900px] sm:max-w-[700px] lg:max-w-[750px] h-full p-0 flex flex-col"
+        >
+          <SheetHeader
+            className="border-b px-6 py-4 "
+            style={{ backgroundColor: "#d2e9f2bd" }}
+          >
+            <SheetTitle className="text-black-500 font-bold">
+              Review Rejected Product
+            </SheetTitle>
+          </SheetHeader>
+          <div className="flex-1 overflow-y-auto px-6 py-6">
+            {reviewOrder && patientId && (
+              <AddProductForm
+                patientId={patientId}
+                isEdit={true}
+                order={reviewOrder}
+                onSuccess={() => {
+                  setIsReviewOpen(false);
+                  setReviewOrder(null);
+                  fetchOrders(patientId);
+                }}
+              />
+            )}
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div >
   );
 }

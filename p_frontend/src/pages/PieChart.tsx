@@ -22,7 +22,7 @@ import {
 export const Dashboard = "A pie chart with a label";
 
 const chartData = [
-  { status: "IN PROGRESS", products: 60, fill: "var(--color-chrome)" },
+  { status: "REJECTED", products: 60, fill: "var(--color-chrome)" },
   { status: "PENDING", products: 30, fill: "var(--color-safari)" },
   { status: "COMPLETED", products: 87, fill: "var(--color-firefox)" },
 ];
@@ -32,7 +32,7 @@ const chartConfig = {
     label: "Products",
   },
   chrome: {
-    label: "IN PROGRESS",
+    label: "REJECTED",
     color: "var(--chart-1)",
   },
   safari: {
@@ -47,8 +47,8 @@ const chartConfig = {
 
 export function ChartPieLabel() {
   return (
-    <Card className="flex flex-col h-full min-h-[300px] overflow-hidden">
-      <CardHeader className="items-center pb-1">
+    <Card className="h-full min-h-[300px] overflow-hidden">
+      <CardHeader className="pb-1">
         <CardTitle>Order Status</CardTitle>
         <CardDescription>January 2026</CardDescription>
       </CardHeader>
@@ -60,18 +60,13 @@ export function ChartPieLabel() {
         >
           <PieChart>
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <Pie
-              data={chartData}
-              dataKey="products"
-              nameKey="status"
-              label
-            />
+            <Pie data={chartData} dataKey="products" nameKey="status" label />
           </PieChart>
         </ChartContainer>
       </CardContent>
 
-      <CardFooter className="flex-col gap-1 text-sm pt-2">
-        <div className="flex items-center gap-2 font-medium">
+      <CardFooter className="flex-col items-start gap-1 text-sm pt-2">
+        <div className="flex gap-2 font-medium">
           Trending up by 5.2% <TrendingUp className="h-4 w-4" />
         </div>
         <div className="text-muted-foreground">
