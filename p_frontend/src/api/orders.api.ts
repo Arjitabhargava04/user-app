@@ -12,6 +12,8 @@ export type Order = {
   order_date: string;
   product_type: string;
   image: string;
+  expected_delivery?: string;
+  design_notes?: string;
 };
 
 /* ---------- Types (Create Order Payload) ---------- */
@@ -43,6 +45,16 @@ export async function getOrderById(orderId: string) {
 // ✅ ADD PRODUCT (CREATE ORDER)
 export async function createOrder(payload: FormData) {
   const response = await api.post("/orders", payload, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+  return response.data.data;
+}
+
+// ✅ UPDATE PRODUCT (UPDATE ORDER)
+export async function updateOrder(orderId: string, payload: FormData) {
+  const response = await api.patch(`/orders/${orderId}`, payload, {
     headers: {
       "Content-Type": "multipart/form-data",
     },

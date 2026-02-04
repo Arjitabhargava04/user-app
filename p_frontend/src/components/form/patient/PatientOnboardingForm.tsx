@@ -241,7 +241,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                 </FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="Enter last name"
+                    placeholder="Enter Contact Number"
                     {...field}
                     className={inputClass}
                   />

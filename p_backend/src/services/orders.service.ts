@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 
 import { Order } from '../entities/order.entity';
 import { CreateOrderDto } from '../dtos/orders/create-order.dto';
+import { UpdateOrderDto } from '../dtos/orders/update-order.dto';
 import { OrderStatus } from '../enums/order-status.enum';
 
 import { ProductList } from '../entities/product-list.entity';
@@ -63,13 +64,76 @@ export class OrdersService {
     return this.orderRepository.save(order);
   }
 
-  async getOrdersByPatientId(patientId: string, page = 1, limit = 10) {
-    const [orders, total] = await this.orderRepository.findAndCount({
-      where: { patient_id: patientId },
-      order: { created_at: 'DESC' },
-      skip: (page - 1) * limit,
-      take: limit,
+  /* ---------- UPDATE ORDER ---------- */
+  async updateOrder(
+    orderId: string,
+    updateOrderDto: UpdateOrderDto,
+  ): Promise<Order> {
+    const order = await this.orderRepository.findOne({
+      where: { order_id: orderId },
     });
+
+    if (!order) {
+      throw new Error(`Order not found with ID: ${orderId}`);
+    }
+
+    /* 🔹 1. If product_type change, update image */
+    if (
+      updateOrderDto.product_type &&
+      updateOrderDto.product_type !== order.product_type
+    ) {
+      const productType = await this.productTypeRepository.findOne({
+        where: { product_name: updateOrderDto.product_type },
+      });
+
+      if (productType && productType.product_image) {
+        order.image = productType.product_image;
+        order.product_type = updateOrderDto.product_type;
+      }
+    }
+
+    /* 🔹 2. Apply other updates */
+    if (updateOrderDto.product_list)
+      order.product_list = updateOrderDto.product_list;
+    if (updateOrderDto.shade) order.shade = updateOrderDto.shade;
+    if (updateOrderDto.tooth_numbers)
+      order.tooth_numbers = updateOrderDto.tooth_numbers;
+    if (updateOrderDto.priority) order.priority = updateOrderDto.priority;
+
+    // ✅ Always set status to PENDING on update
+    order.status = OrderStatus.PENDING;
+
+    if (updateOrderDto.order_date)
+      order.order_date = new Date(updateOrderDto.order_date);
+    if (updateOrderDto.expected_delivery)
+      order.expected_delivery = new Date(updateOrderDto.expected_delivery);
+    if (updateOrderDto.design_notes !== undefined)
+      order.design_notes = updateOrderDto.design_notes;
+
+    // Optional: clinic/address updates
+    if (updateOrderDto.clinic_id) order.clinic_id = updateOrderDto.clinic_id;
+    if (updateOrderDto.address_id) order.address_id = updateOrderDto.address_id;
+
+    return this.orderRepository.save(order);
+  }
+
+  async getOrdersByPatientId(patientId: string, page = 1, limit = 10) {
+    const skip = (page - 1) * limit;
+
+    const [orders, total] = await this.orderRepository
+      .createQueryBuilder('order')
+      .where('order.patient_id = :patientId', { patientId })
+      .orderBy(
+        `CASE 
+        WHEN order.status = 'REJECTED' THEN 0
+        ELSE 1
+      END`,
+        'ASC',
+      )
+      .addOrderBy('order.created_at', 'DESC') // time-based ordering
+      .skip(skip)
+      .take(limit)
+      .getManyAndCount();
 
     return {
       data: orders.map((o) => ({

@@ -2,6 +2,11 @@
 /dist
 /node_modules
 
+<<<<<<< HEAD
+=======
+.env
+
+>>>>>>> 6a8a6b7c8ce246fe94e89f567c39e1fe75f539c5
 # Logs
 logs
 *.log
