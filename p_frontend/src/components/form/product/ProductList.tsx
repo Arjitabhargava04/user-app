@@ -28,6 +28,8 @@ import { type Order } from "../../../api/orders.api";
 import { useParams } from "react-router-dom";
 import { getOrdersByPatientId, getOrderById } from "../../../api/orders.api";
 import DefaultSkeleton from "../../../pages/DefaultSkeleton";
+import axios from "axios";
+import type { ApiErrorResponse } from "../../../types/apiError";
 
 /* ---------- Badge Helpers (same pattern as Patient) ---------- */
 const getPriorityBadge = (priority: string) => {
@@ -114,11 +116,26 @@ export default function ProductListPage() {
 
       const data = await getOrdersByPatientId(id);
       setOrders(data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError(
-        err.response?.data?.message || err.message || "Failed to load products",
-      );
+
+      let errorMessage = "Failed to load products";
+
+      if (axios.isAxiosError<ApiErrorResponse>(err)) {
+        const message = err.response?.data?.message;
+
+        if (Array.isArray(message)) {
+          errorMessage = message.join(", ");
+        } else if (typeof message === "string") {
+          errorMessage = message;
+        } else if (err.message) {
+          errorMessage = err.message;
+        }
+      } else if (err instanceof Error) {
+        errorMessage = err.message;
+      }
+
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }

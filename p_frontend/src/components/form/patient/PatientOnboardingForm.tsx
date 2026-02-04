@@ -22,21 +22,23 @@ import {
   SelectValue,
 } from "../../ui/select";
 import { Calendar } from "../../ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "../../ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover";
 import { cn } from "../../../lib/utils";
 
 import type { Patient } from "../../../types/patientType";
-import { createPatient, type CreatePatientPayload } from "../../../api/patients.api";
+import {
+  createPatient,
+  type CreatePatientPayload,
+} from "../../../api/patients.api";
 import { useState } from "react";
 
 /* ---------- HOOKS ---------- */
 import { useCountries } from "../../../hooks/useCountries";
 import { useStates } from "../../../hooks/useStates";
 import { useCities } from "../../../hooks/useCities";
+
+import axios from "axios";
+import type { ApiErrorResponse } from "../../../types/apiError";
 
 type Props = {
   onCreate: (patient: Patient) => void;
@@ -119,17 +121,25 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             : savedPatient.address,
       };
 
-      // Call onCreate callback with the saved patient (includes id from backend)
       onCreate(patientWithDate);
       reset();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error creating patient:", err);
-      const errorMessage =
-        err.response?.data?.message ||
-        (Array.isArray(err.response?.data?.message)
-          ? err.response.data.message.join(", ")
-          : err.message) ||
-        "Failed to create patient. Please try again.";
+
+      let errorMessage = "Failed to create patient. Please try again.";
+
+      if (axios.isAxiosError<ApiErrorResponse>(err)) {
+        const message = err.response?.data?.message;
+
+        if (Array.isArray(message)) {
+          errorMessage = message.join(", ");
+        } else if (typeof message === "string") {
+          errorMessage = message;
+        }
+      } else if (err instanceof Error) {
+        errorMessage = err.message;
+      }
+
       setError(errorMessage);
     } finally {
       setIsSubmitting(false);
@@ -218,7 +228,9 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-black dark:text-white">Email</FormLabel>
+                <FormLabel className="text-black dark:text-white">
+                  Email
+                </FormLabel>
                 <FormControl>
                   <Input
                     placeholder="Enter email "
@@ -304,7 +316,9 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             rules={{ required: "Gender is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-black dark:text-white">Gender</FormLabel>
+                <FormLabel className="text-black dark:text-white">
+                  Gender
+                </FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className={selectTriggerClass}>
@@ -359,7 +373,9 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               rules={{ required: "Country is required" }}
               render={({ field }) => (
                 <FormItem className="col-span-2">
-                  <FormLabel className="text-black dark:text-white">Country</FormLabel>
+                  <FormLabel className="text-black dark:text-white">
+                    Country
+                  </FormLabel>
 
                   <Select
                     value={field.value}
@@ -404,7 +420,9 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               rules={{ required: "State is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-black dark:text-white">State</FormLabel>
+                  <FormLabel className="text-black dark:text-white">
+                    State
+                  </FormLabel>
                   <Select
                     value={field.value}
                     onValueChange={(value) => {
@@ -442,7 +460,9 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               rules={{ required: "City is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-black dark:text-white">City</FormLabel>
+                  <FormLabel className="text-black dark:text-white">
+                    City
+                  </FormLabel>
                   <Select
                     value={field.value}
                     onValueChange={field.onChange}
@@ -477,7 +497,9 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               rules={{ required: "Zip code is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-black dark:text-white">Zip Code</FormLabel>
+                  <FormLabel className="text-black dark:text-white">
+                    Zip Code
+                  </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="Enter"

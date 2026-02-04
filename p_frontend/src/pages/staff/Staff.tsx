@@ -8,27 +8,39 @@ import {
 } from "../../components/ui/sheet";
 
 import StaffOnboardingForm from "../../components/form/staff/StaffOnboardingForm";
-
 import { Button } from "../../components/ui/button";
 import type { Staff } from "../../types/staffType";
 import { StaffTable } from "../../components/form/staff/StaffTable";
 import { StaffDetails } from "../../components/form/staff/StaffDetails";
 import { getStaff } from "../../api/staff.api";
 import DefaultSkeleton from "../DefaultSkeleton";
+import axios from "axios";
+import type { ApiErrorResponse } from "../../types/apiError";
+
+
+// Helper to extract error messages
+const extractErrorMessage = (err: unknown, fallback: string) => {
+  if (axios.isAxiosError<ApiErrorResponse>(err)) {
+    const message = err.response?.data?.message;
+    if (Array.isArray(message)) return message.join(", ");
+    if (typeof message === "string") return message;
+    return err.message || fallback;
+  }
+  if (err instanceof Error) return err.message;
+  return fallback;
+};
 
 export default function StaffPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
   const [open, setOpen] = useState(Boolean(location.state?.openOnboarding));
-
   const [staff, setStaff] = useState<Staff[]>([]);
   const [selectedStaff, setSelectedStaff] = useState<Staff | null>(null);
   const [details, setDetails] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch staff from API on component mount
   useEffect(() => {
     fetchStaff();
   }, []);
@@ -38,21 +50,24 @@ export default function StaffPage() {
       setLoading(true);
       setError(null);
       const data = await getStaff();
-      // Handle addresses for frontend
-      const staffWithAddresses = data.map((staffMember: any) => ({
+
+      // Type-safe mapping
+      const staffWithAddresses: Staff[] = data.map((staffMember: Staff) => ({
         ...staffMember,
         address:
           staffMember.addresses && staffMember.addresses.length > 0
             ? staffMember.addresses[0]
             : staffMember.address,
       }));
+
       setStaff(staffWithAddresses);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error fetching staff:", err);
       setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Failed to load staff. Please refresh the page.",
+        extractErrorMessage(
+          err,
+          "Failed to load staff. Please refresh the page."
+        )
       );
     } finally {
       setLoading(false);
@@ -66,7 +81,6 @@ export default function StaffPage() {
   }, [location, navigate]);
 
   function handleCreateStaff(staffMember: Staff) {
-    // Add to local state
     setStaff((prev) => [staffMember, ...prev]);
     setOpen(false);
   }
@@ -80,10 +94,9 @@ export default function StaffPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-semibold text-black-500">Staff</h2>
-
         <Button
-          className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
-          style={{backgroundColor:"var(--brand-orange)"}}
+          className="h-9 rounded-md px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
+          style={{ backgroundColor: "#ff5f30" }}
           onClick={() => setOpen(true)}
         >
           Add Staff
@@ -97,14 +110,14 @@ export default function StaffPage() {
       )}
 
       {loading ? (
- <div className="space-y-4">
-  {Array.from({ length: 10 }).map((_, index) => (
-    <DefaultSkeleton key={index} />
-  ))}
-</div>
-) : (
-  <StaffTable staff={staff} onView={handleViewStaff} />
-)}
+        <div className="space-y-4">
+          {Array.from({ length: 10 }).map((_, index) => (
+            <DefaultSkeleton key={index} />
+          ))}
+        </div>
+      ) : (
+        <StaffTable staff={staff} onView={handleViewStaff} />
+      )}
 
       <Sheet open={details} onOpenChange={setDetails}>
         <SheetContent
@@ -120,8 +133,8 @@ export default function StaffPage() {
         "
         >
           <SheetHeader
-           className="border-b px-6 py-4 "
-          style={{ backgroundColor: "#d2e9f2bd" }}
+            className="border-b px-6 py-4"
+            style={{ backgroundColor: "#d2e9f2bd" }}
           >
             <SheetTitle className="text-black-500 font-bold">
               Staff Details
@@ -148,10 +161,7 @@ export default function StaffPage() {
            p-0
          "
         >
-          <div
-             className="border-b px-6 py-4 "
-          style={{ backgroundColor: "#d2e9f2bd" }}
-          >
+          <div className="border-b px-6 py-4" style={{ backgroundColor: "#d2e9f2bd" }}>
             <h2 className="text-lg font-semibold">Invite Staff</h2>
             <p className="text-sm text-muted-foreground">
               Fill the form and invite a new staff member
