@@ -2,14 +2,15 @@ import {
   Injectable,
   NotFoundException,
   ConflictException,
-  InternalServerErrorException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+
 import { Patient } from '../entities/patient.entity';
 import { Address } from '../entities/address.entity';
 import { CreatePatientDto } from '../dtos/patients/create-patient.dto';
 import { UpdatePatientDto } from '../dtos/patients/update-patient.dto';
+import { PatientResponseDto } from '../dtos/patients/patient-response.dto';
 
 @Injectable()
 export class PatientsService {
@@ -21,9 +22,31 @@ export class PatientsService {
     private readonly addressRepository: Repository<Address>,
   ) { }
 
-  // ================= CREATE PATIENT =================
-  async create(createPatientDto: CreatePatientDto): Promise<any> {
-    // 🔹 Check duplicate email
+  // ================= PRIVATE MAPPER =================
+  private mapPatientResponse(
+    patient: Patient,
+    addresses: Address[],
+  ): PatientResponseDto {
+    return {
+      id: patient.id,
+      firstName: patient.firstName,
+      middleName: patient.middleName,
+      lastName: patient.lastName,
+      email: patient.email,
+      contact: patient.contact,
+      dob: patient.dob,
+      gender: patient.gender,
+      tenantId: patient.tenantId,
+      createdAt: patient.createdAt,
+      updatedAt: patient.updatedAt,
+      addresses,
+    };
+  }
+
+  // ================= CREATE =================
+  async create(
+    createPatientDto: CreatePatientDto,
+  ): Promise<PatientResponseDto> {
     const existingPatient = await this.patientRepository.findOne({
       where: { email: createPatientDto.email },
     });
@@ -36,16 +59,14 @@ export class PatientsService {
 
     const { address, tenantId, ...patientData } = createPatientDto;
 
-    // 🔹 Save patient FIRST (include tenantId for tenant isolation)
     const patient = this.patientRepository.create({
       ...patientData,
       dob: new Date(createPatientDto.dob),
-      tenantId: tenantId || null,
+      tenantId: tenantId ?? null,
     });
 
     const savedPatient = await this.patientRepository.save(patient);
 
-    // 🔹 Try saving address (DO NOT FAIL PATIENT)
     let addresses: Address[] = [];
 
     if (address) {
@@ -63,31 +84,25 @@ export class PatientsService {
             entityType: 'patient',
           }),
         );
-      } catch (addressError) {
-        // IMPORTANT: log only, do NOT throw
-        console.error('ADDRESS SAVE FAILED:', addressError);
-      }
 
-      // Fetch saved address (if any)
-      addresses = await this.addressRepository.find({
-        where: {
-          userId: savedPatient.id,
-          entityType: 'patient',
-        },
-      });
+        addresses = await this.addressRepository.find({
+          where: {
+            userId: savedPatient.id,
+            entityType: 'patient',
+          },
+        });
+      } catch (error) {
+        console.error('ADDRESS SAVE FAILED:', error);
+      }
     }
 
-    // ✅ ALWAYS RETURN SUCCESS
-    return {
-      ...savedPatient,
-      addresses,
-    };
+    return this.mapPatientResponse(savedPatient, addresses);
   }
 
   // ================= FIND ALL =================
-  async findAll(tenantId?: string): Promise<any[]> {
-    // 🔹 Build where clause with optional tenant filter
-    const whereClause: any = {};
+  async findAll(tenantId?: string): Promise<PatientResponseDto[]> {
+    const whereClause: Partial<Patient> = {};
+
     if (tenantId) {
       whereClause.tenantId = tenantId;
     }
@@ -106,16 +121,13 @@ export class PatientsService {
           },
         });
 
-        return {
-          ...patient,
-          addresses,
-        };
+        return this.mapPatientResponse(patient, addresses);
       }),
     );
   }
 
   // ================= FIND ONE =================
-  async findOne(id: string): Promise<any> {
+  async findOne(id: string): Promise<PatientResponseDto> {
     const patient = await this.patientRepository.findOne({
       where: { id },
     });
@@ -131,14 +143,14 @@ export class PatientsService {
       },
     });
 
-    return {
-      ...patient,
-      addresses,
-    };
+    return this.mapPatientResponse(patient, addresses);
   }
 
   // ================= UPDATE =================
-  async update(id: string, updatePatientDto: UpdatePatientDto): Promise<any> {
+  async update(
+    id: string,
+    updatePatientDto: UpdatePatientDto,
+  ): Promise<PatientResponseDto> {
     const patient = await this.patientRepository.findOne({
       where: { id },
     });
@@ -162,11 +174,13 @@ export class PatientsService {
       }
     }
 
-    if (updatePatientDto.dob) {
-      (updatePatientDto as any).dob = new Date(updatePatientDto.dob);
+    const { dob, ...updateData } = updatePatientDto;
+
+    if (dob) {
+      patient.dob = new Date(dob);
     }
 
-    Object.assign(patient, updatePatientDto);
+    Object.assign(patient, updateData);
     const updatedPatient = await this.patientRepository.save(patient);
 
     const addresses = await this.addressRepository.find({
@@ -176,10 +190,7 @@ export class PatientsService {
       },
     });
 
-    return {
-      ...updatedPatient,
-      addresses,
-    };
+    return this.mapPatientResponse(updatedPatient, addresses);
   }
 
   // ================= DELETE =================

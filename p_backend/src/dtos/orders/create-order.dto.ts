@@ -51,5 +51,5 @@ export class CreateOrderDto {
     design_notes?: string;
 
     @IsOptional()
-    image?: any; // Handled via file upload typically
+    image?: Buffer | string; // Handled via file upload typically
 }

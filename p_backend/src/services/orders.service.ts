@@ -1,14 +1,23 @@
-import { Injectable } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
 import { Order } from '../entities/order.entity';
-import { CreateOrderDto } from '../dtos/orders/create-order.dto';
-import { UpdateOrderDto } from '../dtos/orders/update-order.dto';
-import { OrderStatus } from '../enums/order-status.enum';
-
 import { ProductList } from '../entities/product-list.entity';
 import { ProductType } from '../entities/product-type.entity';
+
+import { CreateOrderDto } from '../dtos/orders/create-order.dto';
+import { UpdateOrderDto } from '../dtos/orders/update-order.dto';
+import {
+  OrderResponse,
+  PaginatedOrderResponse,
+} from '../dtos/orders/order-response.dto';
+
+import { OrderStatus } from '../enums/order-status.enum';
 
 @Injectable()
 export class OrdersService {
@@ -21,25 +30,20 @@ export class OrdersService {
 
     @InjectRepository(ProductType)
     private readonly productTypeRepository: Repository<ProductType>,
-  ) { }
+  ) {}
 
-  /* ---------- OLD FUNCTIONALITY (UNCHANGED) ---------- */
-  async createOrder(
-    createOrderDto: CreateOrderDto,
-    // keep for backward compatibility
-  ): Promise<Order> {
-    /* 🔹 1. Find product type image */
+  /* ================= CREATE ORDER ================= */
+  async createOrder(createOrderDto: CreateOrderDto): Promise<Order> {
     const productType = await this.productTypeRepository.findOne({
       where: { product_name: createOrderDto.product_type },
     });
 
     if (!productType || !productType.product_image) {
-      throw new Error(
+      throw new BadRequestException(
         `Image not found for product type: ${createOrderDto.product_type}`,
       );
     }
 
-    /* 🔹 2. Create order with copied image and clinic/address IDs */
     const order = this.orderRepository.create({
       patient_id: createOrderDto.patient_id,
       product_list: createOrderDto.product_list,
@@ -52,19 +56,18 @@ export class OrdersService {
       expected_delivery: new Date(createOrderDto.expected_delivery),
       design_notes: createOrderDto.design_notes ?? null,
 
-      // ✅ COPY IMAGE FROM PRODUCT TYPE
+      // copy image
       image: productType.product_image,
-      image_mime_type: 'image/png', // optional, can improve later
+      image_mime_type: 'image/png',
 
-      // ✅ ADD CLINIC AND ADDRESS IDs (from admin)
-      address_id: createOrderDto.address_id ?? null,
       clinic_id: createOrderDto.clinic_id ?? null,
+      address_id: createOrderDto.address_id ?? null,
     });
 
     return this.orderRepository.save(order);
   }
 
-  /* ---------- UPDATE ORDER ---------- */
+  /* ================= UPDATE ORDER ================= */
   async updateOrder(
     orderId: string,
     updateOrderDto: UpdateOrderDto,
@@ -74,10 +77,10 @@ export class OrdersService {
     });
 
     if (!order) {
-      throw new Error(`Order not found with ID: ${orderId}`);
+      throw new NotFoundException(`Order not found with ID ${orderId}`);
     }
 
-    /* 🔹 1. If product_type change, update image */
+    // update product type & image
     if (
       updateOrderDto.product_type &&
       updateOrderDto.product_type !== order.product_type
@@ -86,22 +89,22 @@ export class OrdersService {
         where: { product_name: updateOrderDto.product_type },
       });
 
-      if (productType && productType.product_image) {
-        order.image = productType.product_image;
-        order.product_type = updateOrderDto.product_type;
+      if (!productType || !productType.product_image) {
+        throw new BadRequestException(
+          `Image not found for product type: ${updateOrderDto.product_type}`,
+        );
       }
+
+      order.product_type = updateOrderDto.product_type;
+      order.image = productType.product_image;
     }
 
-    /* 🔹 2. Apply other updates */
     if (updateOrderDto.product_list)
       order.product_list = updateOrderDto.product_list;
     if (updateOrderDto.shade) order.shade = updateOrderDto.shade;
     if (updateOrderDto.tooth_numbers)
       order.tooth_numbers = updateOrderDto.tooth_numbers;
     if (updateOrderDto.priority) order.priority = updateOrderDto.priority;
-
-    // ✅ Always set status to PENDING on update
-    order.status = OrderStatus.PENDING;
 
     if (updateOrderDto.order_date)
       order.order_date = new Date(updateOrderDto.order_date);
@@ -110,14 +113,21 @@ export class OrdersService {
     if (updateOrderDto.design_notes !== undefined)
       order.design_notes = updateOrderDto.design_notes;
 
-    // Optional: clinic/address updates
     if (updateOrderDto.clinic_id) order.clinic_id = updateOrderDto.clinic_id;
     if (updateOrderDto.address_id) order.address_id = updateOrderDto.address_id;
+
+    // always reset status
+    order.status = OrderStatus.PENDING;
 
     return this.orderRepository.save(order);
   }
 
-  async getOrdersByPatientId(patientId: string, page = 1, limit = 10) {
+  /* ================= ORDERS BY PATIENT ================= */
+  async getOrdersByPatientId(
+    patientId: string,
+    page = 1,
+    limit = 10,
+  ): Promise<PaginatedOrderResponse> {
     const skip = (page - 1) * limit;
 
     const [orders, total] = await this.orderRepository
@@ -125,12 +135,12 @@ export class OrdersService {
       .where('order.patient_id = :patientId', { patientId })
       .orderBy(
         `CASE 
-        WHEN order.status = 'REJECTED' THEN 0
-        ELSE 1
-      END`,
+          WHEN order.status = 'REJECTED' THEN 0
+          ELSE 1
+        END`,
         'ASC',
       )
-      .addOrderBy('order.created_at', 'DESC') // time-based ordering
+      .addOrderBy('order.created_at', 'DESC')
       .skip(skip)
       .take(limit)
       .getManyAndCount();
@@ -149,7 +159,8 @@ export class OrdersService {
     };
   }
 
-  async getOrderById(orderId: string) {
+  /* ================= ORDER BY ID ================= */
+  async getOrderById(orderId: string): Promise<OrderResponse | null> {
     const order = await this.orderRepository.findOne({
       where: { order_id: orderId },
     });
@@ -159,15 +170,18 @@ export class OrdersService {
       : null;
   }
 
-  /* ---------- NEW (SAFE ADDITIONS) ---------- */
-  async getProductList() {
+  /* ================= PRODUCT LIST ================= */
+  async getProductList(): Promise<Partial<ProductList>[]> {
     return this.productListRepository.find({
       select: ['list_id', 'list_name'],
       order: { list_name: 'ASC' },
     });
   }
 
-  async getProductTypesByListName(listName: string) {
+  /* ================= PRODUCT TYPES ================= */
+  async getProductTypesByListName(
+    listName: string,
+  ): Promise<{ product_id: string; product_name: string }[]> {
     return this.productTypeRepository
       .createQueryBuilder('pt')
       .innerJoin('product_list', 'pl', 'pl.list_id = pt.list_id')
@@ -183,7 +197,11 @@ export class OrdersService {
       );
   }
 
-  async getProductImage(listName: string, typeName: string) {
+  /* ================= PRODUCT IMAGE ================= */
+  async getProductImage(
+    listName: string,
+    typeName: string,
+  ): Promise<string | null> {
     const result = await this.productTypeRepository
       .createQueryBuilder('pt')
       .innerJoin('product_list', 'pl', 'pl.list_id = pt.list_id')
@@ -192,6 +210,8 @@ export class OrdersService {
       .select(['pt.product_image'])
       .getOne();
 
-    return result?.product_image ? result.product_image.toString('base64') : null;
+    return result?.product_image
+      ? result.product_image.toString('base64')
+      : null;
   }
 }

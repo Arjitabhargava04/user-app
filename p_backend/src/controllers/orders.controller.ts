@@ -8,8 +8,9 @@ import {
   Param,
   ParseUUIDPipe,
   NotFoundException,
-  UseInterceptors,
   Patch,
+  BadRequestException,
+  UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 
@@ -20,73 +21,39 @@ import { PatientOrdersQueryDto } from '../dtos/orders/patient-orders-query.dto';
 
 @Controller('orders')
 export class OrdersController {
-  constructor(private readonly ordersService: OrdersService) { }
+  constructor(private readonly ordersService: OrdersService) {}
 
   /* ---------- CREATE ORDER ---------- */
   @Post()
   @UseInterceptors(FileInterceptor('image'))
-  async createOrder(@Body() createOrderDto: CreateOrderDto) {
-    const order = await this.ordersService.createOrder(createOrderDto);
-
-    return {
-      success: true,
-      status: HttpStatus.CREATED,
-      message: 'Order created successfully',
-      data: order,
-    };
+  async createOrder(@Body() dto: CreateOrderDto) {
+    return this.ordersService.createOrder(dto);
   }
 
   /* ---------- UPDATE ORDER ---------- */
   @Patch(':orderId')
   @UseInterceptors(FileInterceptor('image'))
   async updateOrder(
-    @Param('orderId', new ParseUUIDPipe()) orderId: string,
-    @Body() updateOrderDto: UpdateOrderDto,
+    @Param('orderId', ParseUUIDPipe) orderId: string,
+    @Body() dto: UpdateOrderDto,
   ) {
-    const order = await this.ordersService.updateOrder(orderId, updateOrderDto);
-
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: 'Order updated successfully',
-      data: order,
-    };
+    return this.ordersService.updateOrder(orderId, dto);
   }
 
   /* ---------- PRODUCT LIST ---------- */
   @Get('product-list')
   async getProductList() {
-    const products = await this.ordersService.getProductList();
-
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: 'Product list fetched successfully',
-      data: products,
-    };
+    return this.ordersService.getProductList();
   }
 
-  /* ---------- PRODUCT TYPE (DEPENDENT) ---------- */
+  /* ---------- PRODUCT TYPE ---------- */
   @Get('product-type')
   async getProductType(@Query('listName') listName: string) {
     if (!listName) {
-      return {
-        success: false,
-        status: HttpStatus.BAD_REQUEST,
-        message: 'listName is required',
-        data: [],
-      };
+      throw new BadRequestException('listName is required');
     }
 
-    const productTypes =
-      await this.ordersService.getProductTypesByListName(listName);
-
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: 'Product types fetched successfully',
-      data: productTypes,
-    };
+    return this.ordersService.getProductTypesByListName(listName);
   }
 
   /* ---------- PRODUCT IMAGE ---------- */
@@ -96,49 +63,31 @@ export class OrdersController {
     @Query('typeName') typeName: string,
   ) {
     if (!listName || !typeName) {
-      return {
-        success: false,
-        status: HttpStatus.BAD_REQUEST,
-        message: 'listName and typeName are required',
-        data: null,
-      };
+      throw new BadRequestException(
+        'listName and typeName are required',
+      );
     }
 
-    const image = await this.ordersService.getProductImage(listName, typeName);
-
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: image ? 'Image fetched successfully' : 'Image not found',
-      data: image, // Base64 string
-    };
+    return this.ordersService.getProductImage(listName, typeName);
   }
 
   /* ---------- ORDERS BY PATIENT ---------- */
   @Get('patient/:patientId')
   async getOrdersByPatientId(
-    @Param('patientId', new ParseUUIDPipe()) patientId: string,
+    @Param('patientId', ParseUUIDPipe) patientId: string,
     @Query() query: PatientOrdersQueryDto,
   ) {
-    const result = await this.ordersService.getOrdersByPatientId(
+    return this.ordersService.getOrdersByPatientId(
       patientId,
       query.page,
       query.limit,
     );
-
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: 'Orders fetched successfully',
-      data: result.data,
-      meta: result.meta,
-    };
   }
 
   /* ---------- ORDER BY ID (KEEP LAST) ---------- */
   @Get(':orderId')
   async getOrderById(
-    @Param('orderId', new ParseUUIDPipe()) orderId: string,
+    @Param('orderId', ParseUUIDPipe) orderId: string,
   ) {
     const order = await this.ordersService.getOrderById(orderId);
 
@@ -146,11 +95,6 @@ export class OrdersController {
       throw new NotFoundException('Order not found');
     }
 
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: 'Order fetched successfully',
-      data: order,
-    };
+    return order;
   }
 }

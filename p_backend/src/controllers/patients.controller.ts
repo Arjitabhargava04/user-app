@@ -13,80 +13,49 @@ import {
 import { PatientsService } from '../services/patients.service';
 import { CreatePatientDto } from '../dtos/patients/create-patient.dto';
 import { UpdatePatientDto } from '../dtos/patients/update-patient.dto';
+import { PatientResponseDto } from '../dtos/patients/patient-response.dto';
 
 @Controller('patients')
 export class PatientsController {
-  constructor(private readonly patientsService: PatientsService) { }
+  constructor(private readonly patientsService: PatientsService) {}
 
   /* ---------- CREATE PATIENT ---------- */
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  async create(@Body() createPatientDto: CreatePatientDto) {
-    const patient = await this.patientsService.create(createPatientDto);
-
-    return {
-      success: true,
-      status: HttpStatus.CREATED,
-      message: 'Patient created successfully',
-      data: patient,
-    };
+  async create(
+    @Body() dto: CreatePatientDto,
+  ): Promise<PatientResponseDto> {
+    return this.patientsService.create(dto);
   }
 
   /* ---------- GET ALL PATIENTS ---------- */
   @Get()
-  async findAll(@Query('tenantId') tenantId?: string) {
-    const patients = await this.patientsService.findAll(tenantId);
-
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: 'Patients fetched successfully',
-      data: patients,
-    };
+  async findAll(
+    @Query('tenantId') tenantId?: string,
+  ): Promise<PatientResponseDto[]> {
+    return this.patientsService.findAll(tenantId);
   }
 
   /* ---------- GET PATIENT BY ID ---------- */
   @Get(':id')
-  async findOne(@Param('id') id: string) {
-    const patient = await this.patientsService.findOne(id);
-
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: 'Patient fetched successfully',
-      data: patient,
-    };
+  async findOne(@Param('id') id: string): Promise<PatientResponseDto> {
+    return this.patientsService.findOne(id);
   }
 
   /* ---------- UPDATE PATIENT ---------- */
   @Patch(':id')
   async update(
     @Param('id') id: string,
-    @Body() updatePatientDto: UpdatePatientDto,
-  ) {
-    const updatedPatient = await this.patientsService.update(
-      id,
-      updatePatientDto,
-    );
-
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: 'Patient updated successfully',
-      data: updatedPatient,
-    };
+    @Body() dto: UpdatePatientDto,
+  ): Promise<PatientResponseDto> {
+    return this.patientsService.update(id, dto);
   }
 
   /* ---------- DELETE PATIENT ---------- */
   @Delete(':id')
-  async remove(@Param('id') id: string) {
+  @HttpCode(HttpStatus.OK)
+  async remove(@Param('id') id: string): Promise<null> {
     await this.patientsService.remove(id);
-
-    return {
-      success: true,
-      status: HttpStatus.OK,
-      message: 'Patient deleted successfully',
-      data: null,
-    };
+    return null;
   }
 }

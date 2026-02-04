@@ -4,6 +4,8 @@ import { ArrowLeft } from "lucide-react";
 
 type Mode = "login" | "forgot" | "reset";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 const Login: React.FC = () => {
   const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
@@ -15,39 +17,50 @@ const Login: React.FC = () => {
   const [message, setMessage] = useState("");
 
   const navigate = useNavigate();
+
   const passwordsMismatch =
     mode === "reset" &&
     password.length > 0 &&
     confirmPassword.length > 0 &&
     password !== confirmPassword;
 
+  // ================= LOGIN =================
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setMessage("");
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/login`, {
+      const res = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (!res.ok) throw new Error(data.message);
-      // Allow both Practice and Team Member users to login
-      if (data.practitionerType !== "Practice" && data.practitionerType !== "Team Member") {
-        throw new Error("Access denied. Practice or Team Member users only.");
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || "Login failed");
       }
 
+      const data = result.data;
+
+      // ✅ Allow Practice & Team Member only
+      if (
+        data.practitionerType !== "Practice" &&
+        data.practitionerType !== "Team Member"
+      ) {
+        throw new Error("Access denied. Practice or Team Member only.");
+      }
+
+      // ✅ Store auth data
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("userId", data.userId);
       localStorage.setItem("practitionerType", data.practitionerType);
-      // 🔹 Store tenantId for tenant isolation in API calls
       localStorage.setItem("tenantId", data.tenantId);
-      // 🔹 Store address_id if available (for orders)
+
       if (data.addressId) {
-        localStorage.setItem("addressId", data.addressId);
+        localStorage.setItem("addressId", String(data.addressId));
       }
 
       navigate("/dashboard");
@@ -56,33 +69,43 @@ const Login: React.FC = () => {
     }
   };
 
-  // ---------------- FORGOT ----------------
+  // ================= FORGOT PASSWORD =================
   const handleForgot = async () => {
     setError("");
     setMessage("");
 
-    const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/forgot-password`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
-    });
+    try {
+      const res = await fetch(`${API_URL}/auth/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
 
-    const data = await res.json();
+      const result = await res.json();
 
-    // DEV MODE: backend logs token, or return it
-    if (data.token) {
-      setToken(data.token);
-      setMode("reset");
-    } else {
-      setMessage("If email exists, reset instructions were sent.");
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || "Request failed");
+      }
+
+      if (result.data?.token) {
+        // DEV MODE ONLY
+        setToken(result.data.token);
+        setMode("reset");
+      } else {
+        setMessage(result.message);
+      }
+    } catch (err: any) {
+      setError(err.message || "Something went wrong");
     }
   };
 
-  // ---------------- RESET ----------------
+  // ================= RESET PASSWORD =================
   const handleReset = async () => {
     if (!token) return;
 
     setError("");
+    setMessage("");
+
     if (password !== confirmPassword) {
       setError("Passwords do not match");
       return;
@@ -93,27 +116,30 @@ const Login: React.FC = () => {
       return;
     }
 
-    const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/reset-password`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        token,
-        newPassword: password,
-      }),
-    });
+    try {
+      const res = await fetch(`${API_URL}/auth/reset-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          token,
+          newPassword: password,
+        }),
+      });
 
-    const data = await res.json();
+      const result = await res.json();
 
-    if (!res.ok) {
-      setError(data.message);
-      return;
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || "Reset failed");
+      }
+
+      setMessage(result.message);
+      setMode("login");
+      setPassword("");
+      setConfirmPassword("");
+      setToken(null);
+    } catch (err: any) {
+      setError(err.message || "Reset failed");
     }
-
-    setMessage("Password reset successful. Please login.");
-    setMode("login");
-    setPassword("");
-    setConfirmPassword("");
-    setToken(null);
   };
 
   return (
@@ -123,9 +149,7 @@ const Login: React.FC = () => {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url('/src/assets/imgDental.jpg')` }}
-        >
-    
-        </div>
+        />
       </div>
 
       {/* RIGHT FORM */}
@@ -140,7 +164,6 @@ const Login: React.FC = () => {
           <p className="text-gray-600 mb-6">
             {mode === "login" && "Enter your credentials"}
             {mode === "forgot" && "Enter your email"}
-            {mode === "reset"}
           </p>
 
           {error && <p className="text-red-700 mb-3">{error}</p>}
@@ -167,7 +190,7 @@ const Login: React.FC = () => {
                 required
               />
 
-              <button className="w-full py-3 text-white rounded-lg bg-[#409bc8] hover:bg-[#3587af] transition-colors">
+              <button className="w-full py-3 text-white rounded-lg bg-[#409bc8] hover:bg-[#3587af]">
                 Login
               </button>
 
@@ -175,7 +198,7 @@ const Login: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setMode("forgot")}
-                  className="text-sm text-black-800 hover:underline"
+                  className="text-sm hover:underline"
                 >
                   Forgot Password?
                 </button>
@@ -196,22 +219,22 @@ const Login: React.FC = () => {
 
               <button
                 onClick={handleForgot}
-                className="w-full py-3 text-white rounded-lg bg-[#409bc8] hover:bg-[#3587af] transition-colors"
+                className="w-full py-3 text-white rounded-lg bg-[#409bc8]"
               >
                 Send Reset
               </button>
 
               <button
                 onClick={() => setMode("login")}
-                className="text-sm text-black-800 hover:underline"
+                className="text-sm hover:underline flex items-center gap-2"
               >
-                <div className="flex flex-1 items-center  gap-2">
-                  <ArrowLeft className="h-2 w-2" />
-                  Back to login
-                </div>
+                <ArrowLeft className="h-3 w-3" />
+                Back to login
               </button>
             </div>
           )}
+
+          {/* RESET */}
           {mode === "reset" && (
             <div className="space-y-4">
               <input
@@ -219,8 +242,7 @@ const Login: React.FC = () => {
                 placeholder="New Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className={`w-full px-4 py-3 border rounded-lg focus:outline-none
-        ${passwordsMismatch ? "border-red-600" : "border-gray-600"}`}
+                className="w-full px-4 py-3 border rounded-lg"
               />
 
               <input
@@ -228,8 +250,7 @@ const Login: React.FC = () => {
                 placeholder="Confirm New Password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className={`w-full px-4 py-3 border rounded-lg focus:outline-none
-        ${passwordsMismatch ? "border-red-600" : "border-gray-600"}`}
+                className="w-full px-4 py-3 border rounded-lg"
               />
 
               {passwordsMismatch && (
@@ -239,8 +260,7 @@ const Login: React.FC = () => {
               <button
                 onClick={handleReset}
                 disabled={passwordsMismatch}
-                className={`w-full py-3 text-white rounded-lg bg-[#409bc8] hover:bg-[#3587af] transition-colors
-                ${passwordsMismatch ? "bg-gray-400 cursor-not-allowed" : "bg-red-800"}`}
+                className="w-full py-3 text-white rounded-lg bg-[#409bc8]"
               >
                 Reset Password
               </button>

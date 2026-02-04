@@ -4,83 +4,74 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { PractitionerType } from '../entities/user.entity'
-import * as crypto from 'crypto'
+import { PractitionerType } from '../entities/user.entity';
+import * as crypto from 'crypto';
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly usersService: UsersService) { }
+  constructor(private readonly usersService: UsersService) {}
 
+  /* ================= LOGIN ================= */
   async login(email: string, password: string) {
-    // Fetch user including plain password
     const user = await this.usersService.findByEmailWithPassword(email);
 
-    // 🔍 DEBUG: Log user lookup result
-    console.log('🔍 Login attempt for email:', email);
-    console.log('🔍 User found:', !!user);
-
-    if (!user) {
-      console.log('❌ User not found');
+    if (!user || user.password !== password) {
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    // 🔍 DEBUG: Log password comparison
-    console.log('🔍 Password from request:', password);
-    console.log('🔍 Password from database:', user.password);
-    console.log('🔍 Passwords match:', user.password === password);
-    console.log('🔍 User practitionerType:', user.practitionerType);
-
-    if (user.password !== password) {
-      console.log('❌ Password mismatch');
-      throw new UnauthorizedException('Invalid credentials');
+    if (
+      user.practitionerType !== PractitionerType.PRACTICE &&
+      user.practitionerType !== PractitionerType.TEAM_MEMBER
+    ) {
+      throw new UnauthorizedException(
+        'Access denied: practice or team member only',
+      );
     }
 
-    // Allow both PRACTICE and TEAM_MEMBER to login
-    if (user.practitionerType !== PractitionerType.PRACTICE &&
-      user.practitionerType !== PractitionerType.TEAM_MEMBER) {
-      console.log('❌ Not a PRACTICE or TEAM_MEMBER user, type is:', user.practitionerType);
-      throw new UnauthorizedException('Access denied: practice or team member only');
-    }
+    // Tenant resolution
+    const tenantId =
+      user.practitionerType === PractitionerType.PRACTICE
+        ? user.id
+        : user.tenantId || user.id;
 
-    // 🔹 Determine tenantId for tenant isolation:
-    // - For PRACTICE users: tenantId = their own userId (they ARE the tenant)
-    // - For TEAM_MEMBER users: tenantId = their tenantId field (inherited from practice)
-    let tenantId: string;
-    if (user.practitionerType === PractitionerType.PRACTICE) {
-      tenantId = user.id;
-    } else {
-      tenantId = user.tenantId || user.id; // fallback to userId if no tenantId
-    }
-
-    console.log('✅ Login successful, tenantId:', tenantId);
-
-    // 🔹 Get address_id from the first address found (if any)
-    const addressId = user.addresses && user.addresses.length > 0 ? user.addresses[0].id : null;
+    const addressId =
+      user.addresses && user.addresses.length > 0
+        ? user.addresses[0].id
+        : null;
 
     return {
       accessToken: 'dummy-token',
       practitionerType: user.practitionerType,
       userId: user.id,
-      tenantId: tenantId,
-      addressId: addressId,
+      tenantId,
+      addressId,
     };
   }
 
+  /* ================= FORGOT PASSWORD ================= */
   async forgotPassword(email: string) {
     const user = await this.usersService.findByEmail(email);
 
+    // 🔐 Security best practice: do NOT reveal user existence
     if (!user) {
-      return { message: 'If user exists, reset link sent' };
+      return null;
     }
+
     const token = crypto.randomBytes(32).toString('hex');
+
     user.resetPasswordToken = token;
-    user.resetPasswordExpires = new Date(Date.now() + 10 * 60 * 1000); // 10 mins
+    user.resetPasswordExpires = new Date(Date.now() + 10 * 60 * 1000);
+
     await this.usersService.update(user.id, user);
+
+    // DEV only
     console.log('RESET TOKEN (DEV ONLY):', token);
-    return { message: 'Reset token generated', token };
+
+    return { token };
   }
 
-  async resetPassword(token: string, newPassword: string) {
+  /* ================= RESET PASSWORD ================= */
+  async resetPassword(token: string, newPassword: string): Promise<void> {
     const user = await this.usersService.findByResetToken(token);
 
     if (
@@ -96,7 +87,5 @@ export class AuthService {
     user.resetPasswordExpires = null;
 
     await this.usersService.update(user.id, user);
-
-    return { message: 'Password reset successful' };
   }
 }
