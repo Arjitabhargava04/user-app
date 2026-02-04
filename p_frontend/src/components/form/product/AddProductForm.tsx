@@ -575,7 +575,7 @@ export default function AddProductForm({
           <Button
             type="submit"
             className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
-            style={{ backgroundColor: "#ff5f30" }}
+            style={{ backgroundColor: "var(--brand-orange)" }}
           >
             {isEdit ? "Update Order" : "Create Order"}
           </Button>

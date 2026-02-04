@@ -15,6 +15,7 @@
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
     --table-header: #d6d6da;
+    --brand-orange: #ff5f30;
   }
 
   .dark {
