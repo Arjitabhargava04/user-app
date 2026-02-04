@@ -1,10 +1,17 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config"; // ✅ IMPORTANT CHANGE
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+
 export default defineConfig({
   plugins: [
     react(),
-    tailwindcss(), 
-
+    tailwindcss(),
   ],
+
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: "./src/test/setup.ts",
+    css: true,
+  },
 });
