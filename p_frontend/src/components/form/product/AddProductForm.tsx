@@ -27,11 +27,7 @@ import {
   SelectValue,
 } from "../../ui/select";
 import { Calendar } from "../../ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "../../ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover";
 
 import { createOrder, updateOrder } from "../../../api/orders.api";
 import TeethSelector from "./TeethSelector";
@@ -263,8 +259,8 @@ export default function AddProductForm({
 
   /* ---------- TEETH SELECTOR LABELS ---------- */
   const teethLabels = [
-    { text: "Upper", x: 20, y: 30, fontSize: 14, color: "#666" },
-    { text: "Lower", x: 20, y: 380, fontSize: 14, color: "#666" },
+    { text: "Upper", x: 20, y: 10, fontSize: 14, color: "#666" },
+    { text: "Lower", x: 20, y: 370, fontSize: 14, color: "#666" },
   ];
 
   /* ---------- TEETH SELECTOR COLORS ---------- */
@@ -463,8 +459,9 @@ export default function AddProductForm({
                   </p>
                   <p className="text-sm text-blue-800 font-mono">
                     {field.value
-                      .flat()
+                      ?.flat()
                       .sort((a, b) => Number(a) - Number(b))
+                      .map((n) => `#${n}`)
                       .join(", ")}
                   </p>
                 </div>
@@ -575,7 +572,7 @@ export default function AddProductForm({
           <Button
             type="submit"
             className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
-            style={{ backgroundColor: "var(--brand-orange)" }}
+            style={{ backgroundColor: "var(--brand-button)" }}
           >
             {isEdit ? "Update Order" : "Create Order"}
           </Button>

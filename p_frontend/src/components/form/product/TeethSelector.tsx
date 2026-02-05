@@ -1,7 +1,12 @@
 import { X } from "lucide-react";
-import Raphael from "raphael";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { teeth, teethFDI } from "./toothPaths";
+import Raphael, {
+  RaphaelPaper,
+  RaphaelSet,
+  RaphaelElement,
+} from "raphael";
+
 
 interface LabelProps {
   text: string;
@@ -29,14 +34,24 @@ interface ArchSelectorProps {
   onSelectionChange?: (selected: string[][]) => void;
 }
 
+// type ToothData = {
+//   toothSet: any;
+//   toothText: any;
+//   archPosition: "upper" | "lower";
+//   label: string;
+//   pathElements: any[];
+//   textCircle: any;
+// };
+
 type ToothData = {
-  toothSet: any;
-  toothText: any;
+  toothSet: RaphaelSet;
+  toothText: RaphaelElement;
   archPosition: "upper" | "lower";
   label: string;
-  pathElements: any[];
-  textCircle: any;
+  pathElements: RaphaelElement[];
+  textCircle: RaphaelElement | null;
 };
+
 
 type SvgCoords = { x: number; y: number };
 
@@ -55,7 +70,9 @@ const TeethSelector = ({
     useState<SvgCoords | null>(null);
 
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const paperRef = useRef<any>(null);
+  // const paperRef = useRef<any>(null);
+  const paperRef = useRef<RaphaelPaper | null>(null);
+
   const teethDataMapRef = useRef<Map<string, ToothData>>(new Map());
   const toothToGroupMapRef = useRef<Map<string, string[]>>(new Map());
   const flattenedSelectionRef = useRef<Set<string>>(new Set());
@@ -123,7 +140,7 @@ const TeethSelector = ({
   }
 
   useEffect(() => {
-    const container = document.getElementById("canvas_container");
+    const container = document.getElementById("canvas_container") ;
     if (!container) return;
 
     paperRef.current?.remove();
@@ -242,7 +259,9 @@ const TeethSelector = ({
       const archPosition = (textY < 190 ? "upper" : "lower") as
         | "upper"
         | "lower";
-      const pathElements: any[] = [];
+      // const pathElements: any[] = [];
+      const pathElements: RaphaelElement[] = [];
+
 
       const isInitiallySelected = flattenedSelectionRef.current.has(label);
 
@@ -266,7 +285,7 @@ const TeethSelector = ({
       });
 
       // Create circle behind text if selected
-      let textCircle: any = null;
+     let textCircle: RaphaelElement | null = null;
       if (isInitiallySelected) {
         const bbox = paper.text(textX, textY, label).getBBox();
         const padding = 4;

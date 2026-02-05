@@ -43,7 +43,7 @@ export default function Patients() {
       setLoading(true);
       const data = await getPatients();
       setPatients(
-        data.map((p: any) => ({
+        data.map((p: Patient) => ({
           ...p,
           dob: p.dob ? new Date(p.dob) : null,
           address: p.addresses?.[0],
@@ -75,7 +75,7 @@ export default function Patients() {
         <h2 className="text-2xl font-semibold">Patients</h2>
         <Button
           className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
-          style={{backgroundColor:"var(--brand-orange)"}}
+          style={{backgroundColor:"var(--brand-button)"}}
           onClick={() => setOpenAddPatient(true)}
         >
           Add Patient

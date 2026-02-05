@@ -39,11 +39,17 @@ const Login: React.FC = () => {
 
       const result = await res.json();
 
-      if (!res.ok || !result.success) {
-        throw new Error(result.message || "Login failed");
+      const data = result.data;
+      
+      if (!res.ok) throw new Error(data.message);
+      // Allow both Practice and Team Member users to login
+      if (
+        data.practitionerType !== "Practice" &&
+        data.practitionerType !== "Team Member"
+      ) {
+        throw new Error("Access denied. Practice or Team Member users only.");
       }
 
-      const data = result.data;
 
       // ✅ Allow Practice & Team Member only
       if (
@@ -64,8 +70,16 @@ const Login: React.FC = () => {
       }
 
       navigate("/dashboard");
-    } catch (err: any) {
-      setError(err.message || "Login failed");
+    } catch (err: unknown) {
+      let errorMessage = "Login failed";
+
+      if (err instanceof Error) {
+        errorMessage = err.message;
+      } else if (typeof err === "object" && err !== null && "message" in err) {
+        errorMessage = String((err as { message: unknown }).message);
+      }
+
+      setError(errorMessage);
     }
   };
 
