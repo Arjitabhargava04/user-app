@@ -3,7 +3,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-
 @layer base {
   :root {
     --sidebar: oklch(0.985 0 0);
@@ -15,7 +14,8 @@
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
     --table-header: #d6d6da;
-    --brand-orange: #ff5f30;
+    --brand-button: #ff5f30;
+    --brand-navbar: #065ca2;
   }
 
   .dark {
@@ -29,7 +29,6 @@
     --sidebar-ring: oklch(0.439 0 0);
   }
 }
-
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -148,6 +147,5 @@
   body {
     @apply bg-background text-foreground;
     font-family: theme("fontFamily.sans");
-    
   }
 }
