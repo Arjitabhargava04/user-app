@@ -10,7 +10,7 @@ import { Patient } from '../entities/patient.entity';
 import { Address } from '../entities/address.entity';
 import { CreatePatientDto } from '../dtos/patients/create-patient.dto';
 import { UpdatePatientDto } from '../dtos/patients/update-patient.dto';
-import { PatientResponseDto } from '../dtos/patients/patient-response.dto';
+import { PatientResponse } from '../types/patient-responses';
 
 @Injectable()
 export class PatientsService {
@@ -26,7 +26,7 @@ export class PatientsService {
   private mapPatientResponse(
     patient: Patient,
     addresses: Address[],
-  ): PatientResponseDto {
+  ): PatientResponse {
     return {
       id: patient.id,
       firstName: patient.firstName,
@@ -46,7 +46,7 @@ export class PatientsService {
   // ================= CREATE =================
   async create(
     createPatientDto: CreatePatientDto,
-  ): Promise<PatientResponseDto> {
+  ): Promise<PatientResponse> {
     const existingPatient = await this.patientRepository.findOne({
       where: { email: createPatientDto.email },
     });
@@ -100,7 +100,7 @@ export class PatientsService {
   }
 
   // ================= FIND ALL =================
-  async findAll(tenantId?: string): Promise<PatientResponseDto[]> {
+  async findAll(tenantId?: string): Promise<PatientResponse[]> {
     const whereClause: Partial<Patient> = {};
 
     if (tenantId) {
@@ -127,7 +127,7 @@ export class PatientsService {
   }
 
   // ================= FIND ONE =================
-  async findOne(id: string): Promise<PatientResponseDto> {
+  async findOne(id: string): Promise<PatientResponse> {
     const patient = await this.patientRepository.findOne({
       where: { id },
     });
@@ -150,7 +150,7 @@ export class PatientsService {
   async update(
     id: string,
     updatePatientDto: UpdatePatientDto,
-  ): Promise<PatientResponseDto> {
+  ): Promise<PatientResponse> {
     const patient = await this.patientRepository.findOne({
       where: { id },
     });

@@ -13,18 +13,18 @@ import {
 import { PatientsService } from '../services/patients.service';
 import { CreatePatientDto } from '../dtos/patients/create-patient.dto';
 import { UpdatePatientDto } from '../dtos/patients/update-patient.dto';
-import { PatientResponseDto } from '../dtos/patients/patient-response.dto';
+import { PatientResponse } from '../types/patient-responses';
 
 @Controller('patients')
 export class PatientsController {
-  constructor(private readonly patientsService: PatientsService) {}
+  constructor(private readonly patientsService: PatientsService) { }
 
   /* ---------- CREATE PATIENT ---------- */
   @Post()
   @HttpCode(HttpStatus.CREATED)
   async create(
     @Body() dto: CreatePatientDto,
-  ): Promise<PatientResponseDto> {
+  ): Promise<PatientResponse> {
     return this.patientsService.create(dto);
   }
 
@@ -32,13 +32,13 @@ export class PatientsController {
   @Get()
   async findAll(
     @Query('tenantId') tenantId?: string,
-  ): Promise<PatientResponseDto[]> {
+  ): Promise<PatientResponse[]> {
     return this.patientsService.findAll(tenantId);
   }
 
   /* ---------- GET PATIENT BY ID ---------- */
   @Get(':id')
-  async findOne(@Param('id') id: string): Promise<PatientResponseDto> {
+  async findOne(@Param('id') id: string): Promise<PatientResponse> {
     return this.patientsService.findOne(id);
   }
 
@@ -47,7 +47,7 @@ export class PatientsController {
   async update(
     @Param('id') id: string,
     @Body() dto: UpdatePatientDto,
-  ): Promise<PatientResponseDto> {
+  ): Promise<PatientResponse> {
     return this.patientsService.update(id, dto);
   }
 

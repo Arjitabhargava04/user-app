@@ -7,13 +7,7 @@ import { UsersService } from './users.service';
 import { PractitionerType } from '../entities/user.entity';
 import * as crypto from 'crypto';
 
-export interface LoginResponse {
-  accessToken: string;
-  practitionerType: string;
-  userId: string;
-  tenantId: string;
-  addressId: number | null;
-}
+import { LoginResponse } from '../types/auth-responses';
 
 @Injectable()
 export class AuthService {

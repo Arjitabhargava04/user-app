@@ -1,4 +1,4 @@
-import { Order } from '../../entities/order.entity';
+import { Order } from '../entities/order.entity';
 
 export interface OrderResponse extends Omit<Order, 'image'> {
     image: string | null;

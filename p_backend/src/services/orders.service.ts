@@ -15,7 +15,7 @@ import { UpdateOrderDto } from '../dtos/orders/update-order.dto';
 import {
   OrderResponse,
   PaginatedOrderResponse,
-} from '../dtos/orders/order-response.dto';
+} from '../types/order-responses';
 
 import { OrderStatus } from '../enums/order-status.enum';
 
@@ -30,7 +30,7 @@ export class OrdersService {
 
     @InjectRepository(ProductType)
     private readonly productTypeRepository: Repository<ProductType>,
-  ) {}
+  ) { }
 
   /* ================= CREATE ORDER ================= */
   async createOrder(createOrderDto: CreateOrderDto): Promise<Order> {
