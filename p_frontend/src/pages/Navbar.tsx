@@ -34,7 +34,7 @@ export default function Navbar() {
       className="h-14 w-full flex items-center justify-between border-b border-border px-10 text-white  shadow-md"
       style={{backgroundColor:"var(--brand-navbar"}}
     >
-      <h1 className="text-2xl font-semibold">AOA Doctor</h1>
+      <h1 className="text-2xl font-semibold"> AOA Doctor</h1>
 
       {/* User Icon + Dropdown */}
       <div className="relative" ref={dropdownRef}>

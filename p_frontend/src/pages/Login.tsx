@@ -26,17 +26,23 @@ const Login: React.FC = () => {
     setError("");
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+      const res = await fetch(
+        `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/login`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        },
+      );
 
       const data = await res.json();
 
       if (!res.ok) throw new Error(data.message);
       // Allow both Practice and Team Member users to login
-      if (data.practitionerType !== "Practice" && data.practitionerType !== "Team Member") {
+      if (
+        data.practitionerType !== "Practice" &&
+        data.practitionerType !== "Team Member"
+      ) {
         throw new Error("Access denied. Practice or Team Member users only.");
       }
 
@@ -51,8 +57,16 @@ const Login: React.FC = () => {
       }
 
       navigate("/dashboard");
-    } catch (err: any) {
-      setError(err.message || "Login failed");
+    } catch (err: unknown) {
+      let errorMessage = "Login failed";
+
+      if (err instanceof Error) {
+        errorMessage = err.message;
+      } else if (typeof err === "object" && err !== null && "message" in err) {
+        errorMessage = String((err as { message: unknown }).message);
+      }
+
+      setError(errorMessage);
     }
   };
 
@@ -61,11 +75,14 @@ const Login: React.FC = () => {
     setError("");
     setMessage("");
 
-    const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/forgot-password`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
-    });
+    const res = await fetch(
+      `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/forgot-password`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      },
+    );
 
     const data = await res.json();
 
@@ -93,14 +110,17 @@ const Login: React.FC = () => {
       return;
     }
 
-    const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/reset-password`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        token,
-        newPassword: password,
-      }),
-    });
+    const res = await fetch(
+      `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/reset-password`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          token,
+          newPassword: password,
+        }),
+      },
+    );
 
     const data = await res.json();
 
@@ -123,9 +143,7 @@ const Login: React.FC = () => {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url('/src/assets/imgDental.jpg')` }}
-        >
-    
-        </div>
+        ></div>
       </div>
 
       {/* RIGHT FORM */}

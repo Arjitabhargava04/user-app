@@ -8,6 +8,10 @@ export default function DefaultSkeleton() {
         <Skeleton className="h-4 w-[1200px]" />
         <Skeleton className="h-4 w-[1100px]" />
       </div>
+      <div 
+      className="animate-pulse bg-gray-200 h-16 rounded-md"
+      data-testid="default-skeleton"  
+    />
     </div>
   );
 }

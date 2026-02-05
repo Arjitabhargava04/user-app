@@ -43,7 +43,7 @@ export default function Patients() {
       setLoading(true);
       const data = await getPatients();
       setPatients(
-        data.map((p: any) => ({
+        data.map((p: Patient) => ({
           ...p,
           dob: p.dob ? new Date(p.dob) : null,
           address: p.addresses?.[0],

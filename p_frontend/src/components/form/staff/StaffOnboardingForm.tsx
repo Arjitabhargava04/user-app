@@ -26,6 +26,10 @@ import { useCountries } from "../../../hooks/useCountries";
 import { useStates } from "../../../hooks/useStates";
 import { useCities } from "../../../hooks/useCities";
 
+import axios from "axios";
+import type { ApiErrorResponse } from "../../../types/apiError";
+
+
 type Props = {
   onCreate: (staff: Staff) => void;
 };
@@ -104,16 +108,28 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
 
       onCreate(staffWithAddress);
       reset();
-    } catch (err: any) {
-      console.error("Error creating staff:", err);
-      const errorMessage =
-        err.response?.data?.message ||
-        (Array.isArray(err.response?.data?.message)
-          ? err.response.data.message.join(", ")
-          : err.message) ||
-        "Failed to create staff. Please try again.";
-      setError(errorMessage);
-    } finally {
+    } catch (err: unknown) {
+  console.error("Error creating staff:", err);
+
+  let errorMessage = "Failed to create staff. Please try again.";
+
+  if (axios.isAxiosError<ApiErrorResponse>(err)) {
+    const message = err.response?.data?.message;
+
+    if (Array.isArray(message)) {
+      errorMessage = message.join(", ");
+    } else if (typeof message === "string") {
+      errorMessage = message;
+    } else if (err.message) {
+      errorMessage = err.message;
+    }
+  } else if (err instanceof Error) {
+    errorMessage = err.message;
+  }
+
+  setError(errorMessage);
+}
+finally {
       setIsSubmitting(false);
     }
   }
