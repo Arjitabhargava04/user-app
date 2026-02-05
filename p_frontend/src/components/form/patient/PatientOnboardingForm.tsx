@@ -525,8 +525,8 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
         <div className="flex justify-end gap-3 pt-4">
           <Button
             type="submit"
-            className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
-            style={{ backgroundColor: "var(--brand-button)" }}
+            className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:bg-brand-button/80 transition-opacity duration-200 bg-brand-button"
+            // style={{ backgroundColor: "var(--brand-button)" }}
             disabled={isSubmitting}
           >
             {isSubmitting ? "Creating..." : "Add Patient"}
