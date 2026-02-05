@@ -1,4 +1,3 @@
-
 import { useState, useRef, useEffect } from "react";
 import { FiUser, FiLogOut } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
@@ -31,8 +30,8 @@ export default function Navbar() {
 
   return (
     <header
-      className="h-14 w-full flex items-center justify-between border-b border-border px-10 text-white  shadow-md"
-      style={{backgroundColor:"var(--brand-navbar"}}
+      className="h-14 w-full flex items-center justify-between border-b border-border px-10 text-white  shadow-md bg-brand"
+      // style={{ backgroundColor: "var(--brand-navbar" }}
     >
       <h1 className="text-2xl font-semibold"> AOA Doctor</h1>
 
@@ -49,14 +48,18 @@ export default function Navbar() {
           <div className="absolute left-1/2 mt-3 w-28 -translate-x-1/2 bg-white text-black rounded-lg shadow-lg z-50 overflow-hidden">
             <button
               onClick={handleLogout}
- className="
+              className="
                 flex items-center justify-center gap-2
-  px-3 py-2 w-full
-  bg-orange-600 text-white
-  hover:opacity-70
-  transition-opacity
-  font-medium
-              "            >
+                 px-3 py-2 w-full
+                  text-white
+                   hover:bg-brand-button/80
+                         transition-opacity
+                           font-medium
+                           bg-brand-button
+ 
+              "
+              // style={{backgroundColor:" var(--brand-button)"}}
+            >
               <FiLogOut size={16} />
               Logout
             </button>

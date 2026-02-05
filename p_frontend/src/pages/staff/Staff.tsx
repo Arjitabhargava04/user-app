@@ -95,8 +95,8 @@ export default function StaffPage() {
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-semibold text-black-500">Staff</h2>
         <Button
-          className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200"
-          style={{backgroundColor:"var(--brand-button)"}}
+          className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:bg-brand-button/80 transition-opacity duration-200 bg-brand-button"
+          // style={{backgroundColor:"var(--brand-button)"}}
           onClick={() => setOpen(true)}
         >
           Add Staff
@@ -133,8 +133,8 @@ export default function StaffPage() {
         "
         >
           <SheetHeader
-            className="border-b px-6 py-4"
-            style={{ backgroundColor: "#d2e9f2bd" }}
+            className="border-b px-6 py-4 bg-brand-header"
+            // style={{ backgroundColor: "#d2e9f2bd" }}
           >
             <SheetTitle className="text-black-500 font-bold">
               Staff Details
@@ -161,7 +161,8 @@ export default function StaffPage() {
            p-0
          "
         >
-          <div className="border-b px-6 py-4" style={{ backgroundColor: "#d2e9f2bd" }}>
+          <div className="border-b px-6 py-4 bg-brand-header" 
+         >
             <h2 className="text-lg font-semibold">Invite Staff</h2>
             <p className="text-sm text-muted-foreground">
               Fill the form and invite a new staff member

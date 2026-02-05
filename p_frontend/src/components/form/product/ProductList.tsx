@@ -278,8 +278,8 @@ export default function ProductListPage() {
           className="w-full sm:w-[700px] lg:w-[900px] sm:max-w-[700px] lg:max-w-[750px] h-full p-0 flex flex-col"
         >
           <SheetHeader
-            className="border-b px-6 py-4 "
-            style={{ backgroundColor: "#d2e9f2bd" }}
+            className="border-b px-6 py-4 bg-brand-header"
+            // style={{ backgroundColor: "#d2e9f2bd" }}
           >
             <SheetTitle className="text-black-500 font-bold">
               Review Rejected Product
