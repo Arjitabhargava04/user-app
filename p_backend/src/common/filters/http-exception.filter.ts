@@ -25,11 +25,11 @@ export class HttpExceptionFilter implements ExceptionFilter {
         message = exceptionResponse;
       } else if (
         typeof exceptionResponse === 'object' &&
-        (exceptionResponse as any).message
+        exceptionResponse !== null &&
+        'message' in (exceptionResponse as Record<string, unknown>)
       ) {
-        message = Array.isArray((exceptionResponse as any).message)
-          ? (exceptionResponse as any).message[0]
-          : (exceptionResponse as any).message;
+        const msg = (exceptionResponse as Record<string, unknown>).message;
+        message = Array.isArray(msg) ? msg[0] : String(msg);
       }
     }
 

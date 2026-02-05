@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 @Injectable()
-export class ResponseInterceptor implements NestInterceptor {
+export class ResponseInterceptor<T> implements NestInterceptor<T, any> {
   intercept(
     context: ExecutionContext,
     next: CallHandler,
@@ -18,15 +18,17 @@ export class ResponseInterceptor implements NestInterceptor {
     const response = ctx.getResponse();
 
     return next.handle().pipe(
-      map((data) => {
+      map((data: T) => {
         const statusCode =
           response.statusCode || HttpStatus.OK;
+
+        const result: any = data;
 
         return {
           success: true,
           status: statusCode,
-          message: data?.message ?? 'Request successful',
-          data: data?.data ?? data,
+          message: result?.message ?? 'Request successful',
+          data: result?.data ?? data,
         };
       }),
     );

@@ -7,12 +7,23 @@ import { UsersService } from './users.service';
 import { PractitionerType } from '../entities/user.entity';
 import * as crypto from 'crypto';
 
+export interface LoginResponse {
+  accessToken: string;
+  practitionerType: string;
+  userId: string;
+  tenantId: string;
+  addressId: number | null;
+}
+
 @Injectable()
 export class AuthService {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(private readonly usersService: UsersService) { }
 
   /* ================= LOGIN ================= */
-  async login(email: string, password: string) {
+  async login(
+    email: string,
+    password: string,
+  ): Promise<LoginResponse> {
     const user = await this.usersService.findByEmailWithPassword(email);
 
     if (!user || user.password !== password) {
@@ -49,7 +60,9 @@ export class AuthService {
   }
 
   /* ================= FORGOT PASSWORD ================= */
-  async forgotPassword(email: string) {
+  async forgotPassword(
+    email: string,
+  ): Promise<{ token: string } | null> {
     const user = await this.usersService.findByEmail(email);
 
     // 🔐 Security best practice: do NOT reveal user existence
