@@ -20,11 +20,14 @@ import { UpdateOrderDto } from '../dtos/orders/update-order.dto';
 import { PatientOrdersQueryDto } from '../dtos/orders/patient-orders-query.dto';
 import { Order } from '../entities/order.entity';
 import { ProductList } from '../entities/product-list.entity';
-import { OrderResponse, PaginatedOrderResponse } from '../types/order-responses';
+import {
+  OrderResponse,
+  PaginatedOrderResponse,
+} from '../types/order-responses';
 
 @Controller('orders')
 export class OrdersController {
-  constructor(private readonly ordersService: OrdersService) { }
+  constructor(private readonly ordersService: OrdersService) {}
 
   /* ---------- CREATE ORDER ---------- */
   @Post()
@@ -68,9 +71,7 @@ export class OrdersController {
     @Query('typeName') typeName: string,
   ): Promise<string | null> {
     if (!listName || !typeName) {
-      throw new BadRequestException(
-        'listName and typeName are required',
-      );
+      throw new BadRequestException('listName and typeName are required');
     }
 
     return this.ordersService.getProductImage(listName, typeName);
@@ -91,9 +92,7 @@ export class OrdersController {
 
   /* ---------- ORDER BY ID (KEEP LAST) ---------- */
   @Get(':orderId')
-  async getOrderById(
-    @Param('orderId', ParseUUIDPipe) orderId: string,
-  ): Promise<OrderResponse> {
+  async getOrderById(@Param('orderId', new ParseUUIDPipe()) orderId: string) {
     const order = await this.ordersService.getOrderById(orderId);
 
     if (!order) {

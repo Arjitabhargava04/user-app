@@ -39,7 +39,7 @@ export default function Navbar() {
       <div className="relative" ref={dropdownRef}>
         <button
           onClick={() => setOpen((prev) => !prev)}
-          className="flex items-center justify-center w-10 h-10 bg-white text-blue-600 rounded-full hover:bg-blue-100 transition-colors"
+          className="flex items-center justify-center w-10 h-10 bg-white text-brand-600 rounded-full hover:bg-blue-100 transition-colors"
         >
           <FiUser size={20} />
         </button>
