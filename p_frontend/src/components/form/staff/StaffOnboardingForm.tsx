@@ -25,6 +25,7 @@ import { Specialization , PractitionerType } from "../../../types/staffType";
 import { useCountries } from "../../../hooks/useCountries";
 import { useStates } from "../../../hooks/useStates";
 import { useCities } from "../../../hooks/useCities";
+import { useCountryCodes } from "../../../hooks/useCountryCodes";
 
 import axios from "axios";
 import type { ApiErrorResponse } from "../../../types/apiError";
@@ -51,6 +52,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
       address: {
         street: "",
         country: "",
+        countryCode: "",
         state: "",
         city: "",
         zipCode: "",
@@ -68,6 +70,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
   const countries = useCountries();
   const states = useStates(country);
   const cities = useCities(country, state);
+  const countryCodes = useCountryCodes();
 
   const inputClass =
     "h-9 text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0";
@@ -88,6 +91,7 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
           city: "",
           state: "",
           country: "",
+          countryCode: "",
           zipCode: "",
         },
       };
@@ -469,6 +473,8 @@ finally {
                 </FormItem>
               )}
             />
+            
+              
 
             <FormField
               control={control}
@@ -502,6 +508,34 @@ finally {
                 </FormItem>
               )}
             />
+             {/* COUNTRY CODE */}
+              <FormField
+                  control={control}
+                  name="address.countryCode"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Country Code</FormLabel>
+
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <FormControl>
+                          <SelectTrigger className={selectTriggerClass}>
+                            <SelectValue placeholder="Select code" />
+                          </SelectTrigger>
+                        </FormControl>
+
+                        <SelectContent className="max-h-60 overflow-y-auto">
+                          {countryCodes.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
             <FormField
               control={control}

@@ -4,6 +4,7 @@ export type Address = {
   city: string;
   state: string;
   country: string;
+  countryCode?: string;
   zipCode: string;
   address_type?: string;
 };

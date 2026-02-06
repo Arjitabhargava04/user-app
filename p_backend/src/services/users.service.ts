@@ -57,6 +57,8 @@ export class UsersService {
         street: address.street || null,
         house_no: address.house_no || null,
         address_type: address.address_type || null,
+        countryCode: address.countryCode ?? null,
+
       });
 
       await this.addressRepository.save(addressEntity);
