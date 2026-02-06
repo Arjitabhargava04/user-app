@@ -215,7 +215,33 @@ finally {
           <FormField
             control={control}
             name="phoneNumber"
-            rules={{ required: "Phone number is required" }}
+            rules={{ required: "Phone number is required", 
+                   // Allow only digits (no letters, no symbols)
+    pattern: {
+      value: /^[0-9]+$/,
+      message: "Contact number must contain digits only",
+    },
+
+    // Minimum 10 digits (common global minimum)
+    minLength: {
+      value: 10,
+      message: "Contact number must be at least 10 digits",
+    },
+
+    // Maximum 15 digits (E.164 international standard max length)
+    maxLength: {
+      value: 15,
+      message: "Contact number cannot exceed 15 digits",
+    },// Extra validation (optional but professional)
+    validate: (value) => {
+      // Reject numbers starting with 0 only repeated (e.g., 0000000000)
+      if (/^0+$/.test(value)) {
+        return "Invalid contact number";
+      }
+      return true;
+    },
+  }}
+
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black dark:text-white">
