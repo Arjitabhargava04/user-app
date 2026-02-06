@@ -102,7 +102,6 @@ export class OrdersService {
 
     // ✅ Always set status to PENDING on update
     order.status = OrderStatus.PENDING;
-
     if (updateOrderDto.order_date)
       order.order_date = new Date(updateOrderDto.order_date);
     if (updateOrderDto.expected_delivery)

@@ -39,7 +39,7 @@ export function PatientDetails({ patient }: Props) {
           <DetailCard
             icon={<Calendar className="w-4 h-4 text-blue-400" />}
             label="Date of Birth"
-            value={patient.dob ? format(patient.dob, "MMM dd yyyy") : "-"}
+            value={patient.dob ? format(patient.dob, "MM-dd-yyyy") : "-"}
           />
         </div>
       </div>

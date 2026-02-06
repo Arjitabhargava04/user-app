@@ -20,7 +20,7 @@ import { PatientOrdersQueryDto } from '../dtos/orders/patient-orders-query.dto';
 
 @Controller('orders')
 export class OrdersController {
-  constructor(private readonly ordersService: OrdersService) { }
+  constructor(private readonly ordersService: OrdersService) {}
 
   /* ---------- CREATE ORDER ---------- */
   @Post()
@@ -137,9 +137,7 @@ export class OrdersController {
 
   /* ---------- ORDER BY ID (KEEP LAST) ---------- */
   @Get(':orderId')
-  async getOrderById(
-    @Param('orderId', new ParseUUIDPipe()) orderId: string,
-  ) {
+  async getOrderById(@Param('orderId', new ParseUUIDPipe()) orderId: string) {
     const order = await this.ordersService.getOrderById(orderId);
 
     if (!order) {

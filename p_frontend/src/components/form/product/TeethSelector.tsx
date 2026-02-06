@@ -38,7 +38,7 @@ interface ArchSelectorProps {
 //   toothSet: any;
 //   toothText: any;
 //   archPosition: "upper" | "lower";
-//   label: string;
+//   label: string; 
 //   pathElements: any[];
 //   textCircle: any;
 // };
@@ -392,7 +392,7 @@ const TeethSelector = ({
           if (isDragging) return;
 
           const isSelected = flattenedSelectionRef.current.has(label);
-          if (isSelected) return; // 👈 ADD THIS
+          if (isSelected) return; 
 
           pathElements.forEach((p) =>
             p.animate({ fill: getToothFill(label) }, 200),

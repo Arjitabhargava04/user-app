@@ -1,10 +1,5 @@
 import type { Order } from "../../../api/orders.api";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "../../ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../../ui/sheet";
 import {
   FileText,
   Hash,
@@ -15,6 +10,24 @@ import {
   Calendar,
   Image as ImageIcon,
 } from "lucide-react";
+import {format} from "date-fns"
+import { restorationShade } from "../../form/product/ShadeDetails";
+
+function ShadeDisplay({ shade }: { shade: string }) {
+  const shadeMeta = restorationShade.find((s) => s.value === shade);
+
+  return (
+    <div className="flex items-center gap-2">
+      <span>{shade || "-"}</span>
+      {shadeMeta && (
+        <span
+          className="inline-block w-4 h-4 rounded-full border border-gray-300"
+          style={{ backgroundColor: shadeMeta.color }}
+        />
+      )}
+    </div>
+  );
+}
 
 /* ---------- Types ---------- */
 
@@ -67,8 +80,9 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
                 <DetailCard
                   icon={<Palette className="w-4 h-4 text-blue-400" />}
                   label="Shade"
-                  value={order.shade}
+                  value={<ShadeDisplay shade={order.shade} />}
                 />
+
                 <DetailCard
                   icon={<Layers className="w-4 h-4 text-blue-400" />}
                   label="Tooth Numbers"
@@ -91,12 +105,11 @@ export default function OrderDetailsDialog({ order, onClose }: Props) {
                 <DetailCard
                   icon={<Calendar className="w-4 h-4 text-blue-400" />}
                   label="Order Date"
-                  value={order.order_date.slice(0, 10)}
+                  value={format(new Date(order.order_date), "MM-dd-yyyy")}
                 />
               </div>
             </div>
-            {/* Image Section */}
-            {/* Image Section */}
+
             {/* {order.image && ( */}
             <div className="bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 border border-blue-100 shadow-sm">
               <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
@@ -126,7 +139,7 @@ function DetailCard({
 }: {
   icon: React.ReactNode;
   label: string;
-  value: string;
+  value: React.ReactNode;
 }) {
   return (
     <div className="bg-white rounded-lg p-4 border border-gray-100 hover:border-blue-200 hover:shadow-md transition-all duration-200">
