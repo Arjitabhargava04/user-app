@@ -15,6 +15,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../ui/dropdown-menu";
+import { maskEmail } from "../masked/Maskedemail";
+import { maskPhone } from "../masked/Maskedphone";
 
 type Props = {
   staff: Staff[];
@@ -142,11 +144,11 @@ export function StaffTable({ staff, onView }: Props) {
               </TableCell>
 
               <TableCell className="border-b border-gray-200">
-                {s.email}
+                {maskEmail(s.email)}
               </TableCell>
 
               <TableCell className="border-b border-gray-200">
-                {s.phoneNumber}
+                {maskPhone(s.phoneNumber)}
               </TableCell>
 
               <TableCell className="border-b border-gray-200">

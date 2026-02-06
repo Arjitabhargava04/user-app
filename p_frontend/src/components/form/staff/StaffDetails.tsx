@@ -1,5 +1,7 @@
 import type { Staff } from "../../../types/staffType";
 import { User, Mail, Phone, Briefcase, MapPin, Home } from "lucide-react";
+import { maskEmail } from "../masked/Maskedemail";
+import { maskPhone } from "../masked/Maskedphone";
 
 type Props = {
   staff: Staff;
@@ -25,12 +27,12 @@ export function StaffDetails({ staff }: Props) {
           <DetailCard
             icon={<Mail className="w-4 h-4 text-brand-400" />}
             label="Email"
-            value={staff.email}
+            value={maskEmail(staff.email)}
           />
           <DetailCard
             icon={<Phone className="w-4 h-4 text-brand-400" />}
             label="Phone Number"
-            value={staff.phoneNumber}
+            value={maskPhone(staff.phoneNumber)}
           />
           <DetailCard
             icon={<User className="w-4 h-4 text-brand-400" />}

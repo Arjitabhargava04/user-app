@@ -21,12 +21,10 @@ export class Order {
   patient_id: string;
 
   @Column({ type: 'int', nullable: true })
-  address_id: number | null;  //new
-
+  address_id: number | null; //new
 
   @Column({ type: 'uuid', nullable: true })
-  clinic_id: string | null;  //new
-
+  clinic_id: string | null; //new
 
   @Column({ type: 'varchar', length: 100 })
   product_list: string;
@@ -66,6 +64,23 @@ export class Order {
 
   @Column({ type: 'varchar', nullable: true })
   image_mime_type?: string;
+
+  // 3D image metadata stored in S3
+  @Column({ type: 'jsonb', nullable: true })
+  image_3d: {
+    s3_key: string;
+    s3_bucket: string;
+    file_name: string;
+    file_size: number;
+    content_type: string;
+    order_id: string;
+    patient_id: string;
+    uploaded_at: string;
+  } | null;
+
+  // Comments
+  @Column({ type: 'varchar', length: 1000, nullable: true })
+  comment: string;
 
   @CreateDateColumn({ type: 'timestamptz' })
   created_at: Date;

@@ -16,6 +16,8 @@ import {
   DropdownMenuTrigger,
 } from "../../ui/dropdown-menu";
 import { useNavigate } from "react-router-dom";
+import { maskEmail } from "../masked/Maskedemail";
+import { maskPhone } from "../masked/Maskedphone";
 
 type Props = {
   patients: Patient[];
@@ -121,10 +123,10 @@ export function PatientTable({ patients, onView, onAddProduct }: Props) {
                 {p.firstName} {p.lastName}
               </TableCell>
               <TableCell className="px-4 py-3 border-b border-gray-300">
-                {p.email}
+                {maskEmail(p.email)}
               </TableCell>
               <TableCell className="px-4 py-3 border-b border-gray-300">
-                {p.contact}
+                {maskPhone(p.contact)}
               </TableCell>
 
               <TableCell className="px-4 py-3 border-b border-gray-300">

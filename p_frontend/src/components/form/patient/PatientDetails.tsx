@@ -1,6 +1,8 @@
 import { format } from "date-fns";
 import type { Patient } from "../../../types/patientType";
 import { User, Mail, Phone, Calendar, MapPin, Home } from "lucide-react";
+import { maskEmail } from "../masked/Maskedemail";
+import { maskPhone } from "../masked/Maskedphone";
 
 type Props = {
   patient: Patient;
@@ -24,12 +26,12 @@ export function PatientDetails({ patient }: Props) {
           <DetailCard
             icon={<Mail className="w-4 h-4 text-brand-400" />}
             label="Email"
-            value={patient.email}
+            value={maskEmail(patient.email)}
           />
           <DetailCard
             icon={<Phone className="w-4 h-4 text-brand-400" />}
             label="Contact"
-            value={patient.contact}
+            value={maskPhone(patient.contact)}
           />
           <DetailCard
             icon={<User className="w-4 h-4 text-brand-400" />}
