@@ -78,6 +78,7 @@ export class PatientsService {
             city: address.city,
             state: address.state,
             country: address.country,
+            countryCode: address.countryCode ?? null,
             zipCode: address.zipCode,
             address_type: address.address_type ?? null,
             userId: savedPatient.id,
@@ -202,7 +203,10 @@ export class PatientsService {
     if (!patient) {
       throw new NotFoundException(`Patient with ID ${id} not found`);
     }
-
+    await this.addressRepository.delete({
+    userId: patient.id,
+    entityType: 'patient',
+    });
     await this.patientRepository.remove(patient);
   }
 }

@@ -8,12 +8,7 @@ import {
 } from "../../ui/table";
 import { MoreVertical } from "lucide-react";
 import { Button } from "../../ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "../../ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../../ui/sheet";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,6 +25,7 @@ import { getOrdersByPatientId, getOrderById } from "../../../api/orders.api";
 import DefaultSkeleton from "../../../pages/DefaultSkeleton";
 import axios from "axios";
 import type { ApiErrorResponse } from "../../../types/apiError";
+import {format} from "date-fns";
 
 /* ---------- Badge Helpers (same pattern as Patient) ---------- */
 const getPriorityBadge = (priority: string) => {
@@ -225,12 +221,14 @@ export default function ProductListPage() {
             ) : (
               orders.map((o, index) => (
                 <TableRow key={o.order_id}>
-                  <TableCell className="font-medium">{index + 1001}.</TableCell>
+                  <TableCell className="font-medium">{index + 1001}</TableCell>
                   <TableCell>{o.product_list}</TableCell>
                   <TableCell>{o.product_type}</TableCell>
                   <TableCell>{getPriorityBadge(o.priority)}</TableCell>
                   <TableCell>{getStatusBadge(o.status)}</TableCell>
-                  <TableCell>{o.order_date.slice(0, 10)}</TableCell>
+                  <TableCell>
+                    {format(new Date(o.order_date), "MM-dd-yyyy")}
+                  </TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -251,7 +249,7 @@ export default function ProductListPage() {
                               setReviewOrder(o);
                               setIsReviewOpen(true);
                             }}
-                            className="text-blue-600 cursor-pointer font-medium"
+                            className="text-brand-600 cursor-pointer font-medium"
                           >
                             Review Form
                           </DropdownMenuItem>
@@ -301,6 +299,6 @@ export default function ProductListPage() {
           </div>
         </SheetContent>
       </Sheet>
-    </div >
+    </div>
   );
 }

@@ -30,7 +30,7 @@ export class OrdersService {
 
     @InjectRepository(ProductType)
     private readonly productTypeRepository: Repository<ProductType>,
-  ) { }
+  ) {}
 
   /* ================= CREATE ORDER ================= */
   async createOrder(createOrderDto: CreateOrderDto): Promise<Order> {
@@ -106,6 +106,8 @@ export class OrdersService {
       order.tooth_numbers = updateOrderDto.tooth_numbers;
     if (updateOrderDto.priority) order.priority = updateOrderDto.priority;
 
+    // ✅ Always set status to PENDING on update
+    order.status = OrderStatus.PENDING;
     if (updateOrderDto.order_date)
       order.order_date = new Date(updateOrderDto.order_date);
     if (updateOrderDto.expected_delivery)

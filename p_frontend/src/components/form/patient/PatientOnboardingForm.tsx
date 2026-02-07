@@ -36,6 +36,7 @@ import { useState } from "react";
 import { useCountries } from "../../../hooks/useCountries";
 import { useStates } from "../../../hooks/useStates";
 import { useCities } from "../../../hooks/useCities";
+import { useCountryCodes } from "../../../hooks/useCountryCodes";
 
 import axios from "axios";
 import type { ApiErrorResponse } from "../../../types/apiError";
@@ -60,6 +61,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
       address: {
         street: "",
         country: "",
+        countryCode: "",
         state: "",
         city: "",
         zipCode: "",
@@ -77,6 +79,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
   const countries = useCountries();
   const states = useStates(country);
   const cities = useCities(country, state);
+  const countryCodes = useCountryCodes();
 
   const inputClass =
     "h-9 text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0";
@@ -100,6 +103,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
           city: "",
           state: "",
           country: "",
+          countryCode: "",
           zipCode: "",
         },
       };
@@ -371,6 +375,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
         <div className="space-y-4">
           <h3 className="text-sm font-bold">Addresses</h3>
 
+
           {/* STREET + COUNTRY */}
           <div className="grid grid-cols-4 gap-4">
             {/* STREET */}
@@ -391,6 +396,35 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                 </FormItem>
               )}
             />
+            {/* COUNTRY CODE */}
+              <FormField
+                  control={control}
+                  name="address.countryCode"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Country Code</FormLabel>
+
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <FormControl>
+                          <SelectTrigger className={selectTriggerClass}>
+                            <SelectValue placeholder="Select code" />
+                          </SelectTrigger>
+                        </FormControl>
+
+                        <SelectContent className="max-h-60 overflow-y-auto">
+                          {countryCodes.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
 
             {/* COUNTRY */}
             <FormField

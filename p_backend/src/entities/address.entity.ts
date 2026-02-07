@@ -30,6 +30,9 @@ export class Address {
   @Column({ type: 'varchar', length: 255, nullable: false })
   country: string;
 
+  @Column({ type: 'varchar', length: 10, nullable: true })
+  countryCode: string | null;
+
   @Column({ type: 'varchar', length: 20, nullable: true })
   zipCode: string;
 

@@ -22,6 +22,10 @@ export class CreateAddressDto {
 
     @IsString()
     @IsOptional()
+    countryCode?: string;
+
+    @IsString()
+    @IsOptional()
     zipCode?: string;
 
     @IsString()

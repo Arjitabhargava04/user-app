@@ -32,7 +32,7 @@ export class Order {
   @Column({ type: 'varchar', length: 255 })
   product_type: string;
 
-  @Column({ type: 'varchar', length: 10, nullable: true })
+  @Column({ type: 'varchar', length: 255, nullable: true })
   shade: string;
 
   @Column({ type: 'int', array: true })
@@ -89,4 +89,21 @@ export class Order {
 
   @UpdateDateColumn({ type: 'timestamptz' })
   updated_at: Date;
+
+  @Column({ type: 'jsonb', nullable: true })
+  image_3d:
+    | {
+        s3_key: string;
+        s3_bucket: string;
+        file_name: string;
+        file_size: number;
+        content_type: string;
+        order_id: string;
+        patient_id: string;
+        uploaded_at: string;
+      }[]
+    | null;
+
+  @Column({ type: 'varchar', length: 1000, nullable: true })
+  comment: string;
 }
