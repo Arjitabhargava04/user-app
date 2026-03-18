@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { useLanguage } from "../language/LanguageContext";
 
 type Mode = "login" | "forgot" | "reset";
 
@@ -17,6 +18,7 @@ const Login: React.FC = () => {
   const [message, setMessage] = useState("");
 
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const passwordsMismatch =
     mode === "reset" &&
@@ -40,7 +42,7 @@ const Login: React.FC = () => {
       const result = await res.json();
 
       const data = result.data;
-      
+
       if (!res.ok) throw new Error(data.message);
       // Allow both Practice and Team Member users to login
       if (
@@ -121,12 +123,12 @@ const Login: React.FC = () => {
     setMessage("");
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
+      setError(t("auth.passwordsDoNotMatch"));
       return;
     }
 
     if (password.length < 6) {
-      setError("Password must be at least 6 characters");
+      setError(t("auth.passwordMinLength"));
       return;
     }
 
@@ -170,14 +172,14 @@ const Login: React.FC = () => {
       <div className="w-[30%] flex items-center justify-center px-8">
         <div className="w-full max-w-md">
           <h2 className="text-3xl font-bold mb-2">
-            {mode === "login" && "Practice Login"}
-            {mode === "forgot" && "Forgot Password"}
-            {mode === "reset" && "Reset Password"}
+            {mode === "login" && t("auth.loginTitle")}
+            {mode === "forgot" && t("auth.forgotPasswordTitle")}
+            {mode === "reset" && t("auth.resetPasswordTitle")}
           </h2>
 
           <p className="text-gray-600 mb-6">
-            {mode === "login" && "Enter your credentials"}
-            {mode === "forgot" && "Enter your email"}
+            {mode === "login" && t("auth.enterCredentials")}
+            {mode === "forgot" && t("auth.enterEmail")}
           </p>
 
           {error && <p className="text-red-700 mb-3">{error}</p>}
@@ -188,7 +190,7 @@ const Login: React.FC = () => {
             <form onSubmit={handleLogin} className="space-y-4">
               <input
                 type="email"
-                placeholder="Email"
+                placeholder={t("auth.emailLabel")}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-3 border rounded-lg"
@@ -197,7 +199,7 @@ const Login: React.FC = () => {
 
               <input
                 type="password"
-                placeholder="Password"
+                placeholder={t("auth.passwordLabel")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full px-4 py-3 border rounded-lg"
@@ -205,7 +207,7 @@ const Login: React.FC = () => {
               />
 
               <button className="w-full py-3 text-white rounded-lg bg-[#409bc8] hover:bg-[#3587af]">
-                Login
+                {t("auth.loginButton")}
               </button>
 
               <div className="text-right">
@@ -214,7 +216,7 @@ const Login: React.FC = () => {
                   onClick={() => setMode("forgot")}
                   className="text-sm hover:underline"
                 >
-                  Forgot Password?
+                  {t("auth.forgotPasswordLink")}
                 </button>
               </div>
             </form>
@@ -225,7 +227,7 @@ const Login: React.FC = () => {
             <div className="space-y-4">
               <input
                 type="email"
-                placeholder="Email"
+                placeholder={t("auth.emailLabel")}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-3 border rounded-lg"
@@ -235,7 +237,7 @@ const Login: React.FC = () => {
                 onClick={handleForgot}
                 className="w-full py-3 text-white rounded-lg bg-[#409bc8]"
               >
-                Send Reset
+                {t("auth.sendResetButton")}
               </button>
 
               <button
@@ -243,7 +245,7 @@ const Login: React.FC = () => {
                 className="text-sm hover:underline flex items-center gap-2"
               >
                 <ArrowLeft className="h-3 w-3" />
-                Back to login
+                {t("auth.backToLogin")}
               </button>
             </div>
           )}
@@ -253,7 +255,7 @@ const Login: React.FC = () => {
             <div className="space-y-4">
               <input
                 type="password"
-                placeholder="New Password"
+                placeholder={t("auth.passwordLabel")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full px-4 py-3 border rounded-lg"
@@ -261,14 +263,14 @@ const Login: React.FC = () => {
 
               <input
                 type="password"
-                placeholder="Confirm New Password"
+                placeholder={t("auth.confirmPasswordLabel")}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 className="w-full px-4 py-3 border rounded-lg"
               />
 
               {passwordsMismatch && (
-                <p className="text-sm text-red-600">Passwords do not match</p>
+                <p className="text-sm text-red-600">{t("auth.passwordsDoNotMatch")}</p>
               )}
 
               <button
@@ -276,7 +278,7 @@ const Login: React.FC = () => {
                 disabled={passwordsMismatch}
                 className="w-full py-3 text-white rounded-lg bg-[#409bc8]"
               >
-                Reset Password
+                {t("auth.resetPasswordButton")}
               </button>
             </div>
           )}

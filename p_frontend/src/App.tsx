@@ -7,6 +7,7 @@ import PatientList from "./pages/Patients";
 import StaffPage from "./pages/staff/Staff";
 import ProductListPage from "./components/form/product/ProductList";
 import Login from "./pages/Login";
+import { LanguageProvider } from "./language/LanguageContext";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const token = localStorage.getItem("accessToken");
@@ -25,59 +26,61 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<Login />} />
+    <LanguageProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
 
-        <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
 
-        <Route
-          path="/*"
-          element={
-            <ProtectedRoute>
-              <SidebarProvider defaultOpen={false}>
-                <div className="h-screen w-screen flex flex-col overflow-hidden bg-background text-foreground">
-                  <Navbar />
+          <Route
+            path="/*"
+            element={
+              <ProtectedRoute>
+                <SidebarProvider defaultOpen={false}>
+                  <div className="h-screen w-screen flex flex-col overflow-hidden bg-background text-foreground">
+                    <Navbar />
 
-                  <div className="flex flex-1 min-h-0 w-full overflow-hidden">
-                    <AppSidebar />
+                    <div className="flex flex-1 min-h-0 w-full overflow-hidden">
+                      <AppSidebar />
 
-                    <SidebarInset className="w-full overflow-hidden">
-                      <main className="h-full w-full p-6 bg-muted/40 overflow-y-auto">
-                        <Routes>
-                          <Route path="dashboard" element={<Dashboard />} />
+                      <SidebarInset className="w-full overflow-hidden">
+                        <main className="h-full w-full p-6 bg-muted/40 overflow-y-auto">
+                          <Routes>
+                            <Route path="dashboard" element={<Dashboard />} />
 
-                          <Route path="patients" element={<PatientList />} />
+                            <Route path="patients" element={<PatientList />} />
 
-                          {/* Product List */}
-                          <Route
-                            path="patients/:patientId/products"
-                            element={<ProductListPage />}
-                          />
+                            {/* Product List */}
+                            <Route
+                              path="patients/:patientId/products"
+                              element={<ProductListPage />}
+                            />
 
-                          {/* Product Details */}
-                          <Route
-                            path="patients/:patientId/products/:orderId"
-                            element={<ProductListPage />}
-                          />
+                            {/* Product Details */}
+                            <Route
+                              path="patients/:patientId/products/:orderId"
+                              element={<ProductListPage />}
+                            />
 
-                          <Route path="staff" element={<StaffPage />} />
+                            <Route path="staff" element={<StaffPage />} />
 
-                          {/* ⚠️ ALWAYS KEEP THIS LAST */}
-                          <Route
-                            path="*"
-                            element={<Navigate to="/login" replace />}
-                          />
-                        </Routes>
-                      </main>
-                    </SidebarInset>
+                            {/* ⚠️ ALWAYS KEEP THIS LAST */}
+                            <Route
+                              path="*"
+                              element={<Navigate to="/login" replace />}
+                            />
+                          </Routes>
+                        </main>
+                      </SidebarInset>
+                    </div>
                   </div>
-                </div>
-              </SidebarProvider>
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
-    </BrowserRouter>
+                </SidebarProvider>
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </LanguageProvider>
   );
 }

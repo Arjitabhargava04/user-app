@@ -18,6 +18,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { maskEmail } from "../masked/Maskedemail";
 import { maskPhone } from "../masked/Maskedphone";
+import { useLanguage } from "../../../language/LanguageContext";
 
 type Props = {
   patients: Patient[];
@@ -27,6 +28,7 @@ type Props = {
 
 export function PatientTable({ patients, onView, onAddProduct }: Props) {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <div
@@ -64,7 +66,7 @@ export function PatientTable({ patients, onView, onAddProduct }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Name
+              {t("patients.table.name")}
             </TableHead>
             <TableHead
               style={{
@@ -76,7 +78,7 @@ export function PatientTable({ patients, onView, onAddProduct }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Email
+              {t("patients.table.email")}
             </TableHead>
             <TableHead
               style={{
@@ -88,7 +90,7 @@ export function PatientTable({ patients, onView, onAddProduct }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Contact
+              {t("patients.table.contact")}
             </TableHead>
             <TableHead
               style={{
@@ -100,7 +102,7 @@ export function PatientTable({ patients, onView, onAddProduct }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Actions
+              {t("patients.table.actions")}
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -112,7 +114,7 @@ export function PatientTable({ patients, onView, onAddProduct }: Props) {
                 colSpan={4}
                 className="text-center text-muted-foreground"
               >
-                No patients added yet
+                {t("patients.table.empty")}
               </TableCell>
             </TableRow>
           )}
@@ -143,7 +145,7 @@ export function PatientTable({ patients, onView, onAddProduct }: Props) {
                       onClick={() => onView(p)}
                       className="cursor-pointer"
                     >
-                      View Patient Details
+                      {t("patients.table.viewDetails")}
                     </DropdownMenuItem>
 
                     {/* Create Order */}
@@ -151,7 +153,7 @@ export function PatientTable({ patients, onView, onAddProduct }: Props) {
                       onClick={() => onAddProduct(p)}
                       className="cursor-pointer"
                     >
-                      Create Order
+                      {t("patients.table.createOrder")}
                     </DropdownMenuItem>
 
                     {/* VIEW PRODUCT DETAILS */}
@@ -159,7 +161,7 @@ export function PatientTable({ patients, onView, onAddProduct }: Props) {
                       onClick={() => navigate(`/patients/${p.id}/products`)}
                       className="cursor-pointer"
                     >
-                      View Products List
+                      {t("patients.table.viewProducts")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

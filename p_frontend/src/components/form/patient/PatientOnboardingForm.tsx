@@ -40,6 +40,7 @@ import { useCountryCodes } from "../../../hooks/useCountryCodes";
 
 import axios from "axios";
 import type { ApiErrorResponse } from "../../../types/apiError";
+import { useLanguage } from "../../../language/LanguageContext";
 
 type Props = {
   onCreate: (patient: Patient) => void;
@@ -48,6 +49,7 @@ type Props = {
 export default function PatientOnboardingForm({ onCreate }: Props) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const form = useForm<Patient>({
     defaultValues: {
@@ -154,7 +156,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
     <Form {...form}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {/* ---------- NAME ---------- */}
-        <h3 className="text-sm font-bold">Personal Information</h3>
+        <h3 className="text-sm font-bold">{t("patients.details.personalInfo")}</h3>
 
         <div className="grid grid-cols-3 gap-4">
           <FormField
@@ -164,11 +166,11 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black dark:text-white">
-                  First Name <span className="text-red-500">*</span>
+                  {t("patients.form.firstName")} <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="Enter"
+                    placeholder={t("patients.form.firstName")}
                     {...field}
                     className={inputClass}
                   />
@@ -183,10 +185,10 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             name="middleName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Middle Name</FormLabel>
+                <FormLabel>{t("patients.form.middleName")}</FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="Enter"
+                    placeholder={t("patients.form.middleName")}
                     {...field}
                     className={inputClass}
                   />
@@ -202,11 +204,11 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black dark:text-white">
-                  Last Name <span className="text-red-500">*</span>
+                  {t("patients.form.lastName")} <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="Enter"
+                    placeholder={t("patients.form.lastName")}
                     {...field}
                     className={inputClass}
                   />
@@ -233,11 +235,11 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black dark:text-white">
-                  Email
+                  {t("patients.form.email")}
                 </FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="Enter email "
+                    placeholder={t("patients.form.email")}
                     {...field}
                     className={inputClass}
                   />
@@ -249,41 +251,42 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
           <FormField
             control={control}
             name="contact"
-            rules={{ required: "Contact is required" ,
-            // Allow only digits (no letters, no symbols)
-    pattern: {
-      value: /^[0-9]+$/,
-      message: "Contact number must contain digits only",
-    },
+            rules={{
+              required: "Contact is required",
+              // Allow only digits (no letters, no symbols)
+              pattern: {
+                value: /^[0-9]+$/,
+                message: "Contact number must contain digits only",
+              },
 
-    // Minimum 10 digits (common global minimum)
-    minLength: {
-      value: 10,
-      message: "Contact number must be at least 10 digits",
-    },
+              // Minimum 10 digits (common global minimum)
+              minLength: {
+                value: 10,
+                message: "Contact number must be at least 10 digits",
+              },
 
-    // Maximum 15 digits (E.164 international standard max length)
-    maxLength: {
-      value: 15,
-      message: "Contact number cannot exceed 15 digits",
-    },// Extra validation (optional but professional)
-    validate: (value) => {
-      // Reject numbers starting with 0 only repeated (e.g., 0000000000)
-      if (/^0+$/.test(value)) {
-        return "Invalid contact number";
-      }
-      return true;
-    },
-  }}
+              // Maximum 15 digits (E.164 international standard max length)
+              maxLength: {
+                value: 15,
+                message: "Contact number cannot exceed 15 digits",
+              },// Extra validation (optional but professional)
+              validate: (value) => {
+                // Reject numbers starting with 0 only repeated (e.g., 0000000000)
+                if (/^0+$/.test(value)) {
+                  return "Invalid contact number";
+                }
+                return true;
+              },
+            }}
 
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black dark:text-white">
-                  Contact Number <span className="text-red-500">*</span>
+                  {t("patients.form.contactNumber")} <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="Enter Contact Number"
+                    placeholder={t("patients.form.contactNumber")}
                     {...field}
                     className={inputClass}
                   />
@@ -300,7 +303,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               render={({ field }) => (
                 <FormItem className="flex flex-col">
                   <FormLabel className="text-black dark:text-white">
-                    Date of Birth <span className="text-red-500">*</span>
+                    {t("patients.form.dob")} <span className="text-red-500">*</span>
                   </FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
@@ -315,7 +318,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                           <CalendarIcon className="mr-2 h-4 w-4" />
                           {field.value
                             ? format(field.value, "PPP")
-                            : "Pick a date"}
+                            : t("patients.form.pickDate")}
                         </Button>
                       </FormControl>
                     </PopoverTrigger>
@@ -347,12 +350,12 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black dark:text-white">
-                  Gender
+                  {t("patients.form.gender")}
                 </FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className={selectTriggerClass}>
-                      <SelectValue placeholder="Select gender" />
+                      <SelectValue placeholder={t("patients.form.genderPlaceholder")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent
@@ -373,7 +376,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
         {/* ---------- ADDRESS ---------- */}
 
         <div className="space-y-4">
-          <h3 className="text-sm font-bold">Addresses</h3>
+          <h3 className="text-sm font-bold">{t("patients.form.addressStr")}</h3>
 
 
           {/* STREET + COUNTRY */}
@@ -384,10 +387,10 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               name="address.street"
               render={({ field }) => (
                 <FormItem className="col-span-2">
-                  <FormLabel>Street</FormLabel>
+                  <FormLabel>{t("patients.form.street")}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="Enter"
+                      placeholder={t("patients.form.street")}
                       {...field}
                       className={inputClass}
                     />
@@ -397,33 +400,33 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               )}
             />
             {/* COUNTRY CODE */}
-              <FormField
-                  control={control}
-                  name="address.countryCode"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Country Code</FormLabel>
+            <FormField
+              control={control}
+              name="address.countryCode"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t("patients.form.countryCode")}</FormLabel>
 
-                      <Select value={field.value} onValueChange={field.onChange}>
-                        <FormControl>
-                          <SelectTrigger className={selectTriggerClass}>
-                            <SelectValue placeholder="Select code" />
-                          </SelectTrigger>
-                        </FormControl>
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <FormControl>
+                      <SelectTrigger className={selectTriggerClass}>
+                        <SelectValue placeholder="Select code" />
+                      </SelectTrigger>
+                    </FormControl>
 
-                        <SelectContent className="max-h-60 overflow-y-auto">
-                          {countryCodes.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                              {option.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                    <SelectContent className="max-h-60 overflow-y-auto">
+                      {countryCodes.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
 
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
 
             {/* COUNTRY */}
@@ -434,7 +437,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               render={({ field }) => (
                 <FormItem className="col-span-2">
                   <FormLabel className="text-black dark:text-white">
-                    Country
+                    {t("patients.form.country")}
                   </FormLabel>
 
                   <Select
@@ -447,7 +450,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                   >
                     <FormControl>
                       <SelectTrigger className={selectTriggerClass}>
-                        <SelectValue placeholder="Select country" />
+                        <SelectValue placeholder={t("patients.form.countryPlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
 
@@ -481,7 +484,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-black dark:text-white">
-                    State
+                    {t("patients.form.state")}
                   </FormLabel>
                   <Select
                     value={field.value}
@@ -493,7 +496,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                   >
                     <FormControl>
                       <SelectTrigger className={selectTriggerClass}>
-                        <SelectValue placeholder="Select state" />
+                        <SelectValue placeholder={t("patients.form.statePlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
 
@@ -521,7 +524,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-black dark:text-white">
-                    City
+                    {t("patients.form.city")}
                   </FormLabel>
                   <Select
                     value={field.value}
@@ -530,7 +533,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
                   >
                     <FormControl>
                       <SelectTrigger className={selectTriggerClass}>
-                        <SelectValue placeholder="Select city" />
+                        <SelectValue placeholder={t("patients.form.cityPlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
 
@@ -558,11 +561,11 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-black dark:text-white">
-                    Zip Code
+                    {t("patients.form.zipCode")}
                   </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="Enter"
+                      placeholder={t("patients.form.zipCode")}
                       {...field}
                       className={inputClass}
                     />
@@ -589,7 +592,7 @@ export default function PatientOnboardingForm({ onCreate }: Props) {
             // style={{ backgroundColor: "var(--brand-button)" }}
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Creating..." : "Add Patient"}
+            {isSubmitting ? t("patients.form.submitting") : t("patients.form.submitButton")}
           </Button>
         </div>
       </form>

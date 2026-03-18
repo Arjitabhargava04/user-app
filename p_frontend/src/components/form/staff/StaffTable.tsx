@@ -17,6 +17,7 @@ import {
 } from "../../ui/dropdown-menu";
 import { maskEmail } from "../masked/Maskedemail";
 import { maskPhone } from "../masked/Maskedphone";
+import { useLanguage } from "../../../language/LanguageContext";
 
 type Props = {
   staff: Staff[];
@@ -24,6 +25,8 @@ type Props = {
 };
 
 export function StaffTable({ staff, onView }: Props) {
+  const { t } = useLanguage();
+
   return (
     <div
       style={{
@@ -31,7 +34,7 @@ export function StaffTable({ staff, onView }: Props) {
         borderRadius: "12px",
         overflow: "hidden",
         border: "1px solid #b4b4b4",
-         minHeight: "800px",
+        minHeight: "800px",
       }}
     >
       <Table
@@ -60,7 +63,7 @@ export function StaffTable({ staff, onView }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Name
+              {t("staff.table.name")}
             </TableHead>
             <TableHead
               style={{
@@ -72,7 +75,7 @@ export function StaffTable({ staff, onView }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Email
+              {t("staff.table.email")}
             </TableHead>
             <TableHead
               style={{
@@ -84,7 +87,7 @@ export function StaffTable({ staff, onView }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Contact
+              {t("staff.table.contact")}
             </TableHead>
             <TableHead
               style={{
@@ -96,7 +99,7 @@ export function StaffTable({ staff, onView }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Location
+              {t("staff.table.location")}
             </TableHead>
             <TableHead
               style={{
@@ -108,7 +111,7 @@ export function StaffTable({ staff, onView }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Role
+              {t("staff.table.role")}
             </TableHead>
             <TableHead
               style={{
@@ -120,7 +123,7 @@ export function StaffTable({ staff, onView }: Props) {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              Actions
+              {t("staff.table.actions")}
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -132,7 +135,7 @@ export function StaffTable({ staff, onView }: Props) {
                 colSpan={6}
                 className="text-center text-muted-foreground"
               >
-                No staff added yet
+                {t("staff.table.empty")}
               </TableCell>
             </TableRow>
           )}
@@ -159,7 +162,7 @@ export function StaffTable({ staff, onView }: Props) {
 
               <TableCell className="border-b border-gray-200 capitalize">
                 {s.practitionerType === "Admin" ||
-                s.practitionerType === "Practice"
+                  s.practitionerType === "Practice"
                   ? "Admin"
                   : "Staff Member"}
               </TableCell>
@@ -177,7 +180,7 @@ export function StaffTable({ staff, onView }: Props) {
                       onClick={() => onView(s)}
                       className="cursor-pointer"
                     >
-                      View Details
+                      {t("staff.table.viewDetails")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

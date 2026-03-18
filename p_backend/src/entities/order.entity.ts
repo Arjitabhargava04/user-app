@@ -89,21 +89,4 @@ export class Order {
 
   @UpdateDateColumn({ type: 'timestamptz' })
   updated_at: Date;
-
-  @Column({ type: 'jsonb', nullable: true })
-  image_3d:
-    | {
-        s3_key: string;
-        s3_bucket: string;
-        file_name: string;
-        file_size: number;
-        content_type: string;
-        order_id: string;
-        patient_id: string;
-        uploaded_at: string;
-      }[]
-    | null;
-
-  @Column({ type: 'varchar', length: 1000, nullable: true })
-  comment: string;
 }

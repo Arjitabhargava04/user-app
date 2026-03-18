@@ -9,6 +9,7 @@ import PatientOnboardingForm from "../components/form/patient/PatientOnboardingF
 import AddProductForm from "../components/form/product/AddProductForm";
 import { getPatients } from "../api/patients.api";
 import DefaultSkeleton from "./DefaultSkeleton";
+import { useLanguage } from "../language/LanguageContext";
 
 /* ✅ SAME WIDTH AS ORIGINAL PATIENT ONBOARDING */
 const RIGHT_SHEET_CLASS = `
@@ -33,6 +34,7 @@ export default function Patients() {
   const [productPatient, setProductPatient] = useState<Patient | null>(null);
 
   const [loading, setLoading] = useState(true);
+  const { t } = useLanguage();
 
   useEffect(() => {
     fetchPatients();
@@ -72,13 +74,13 @@ export default function Patients() {
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-semibold">Patients</h2>
+        <h2 className="text-2xl font-semibold">{t("patients.title")}</h2>
         <Button
           className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:bg-brand-button/80 transition-opacity duration-200 bg-brand-button"
           // style={{backgroundColor:"var(--brand-button)"}}
           onClick={() => setOpenAddPatient(true)}
         >
-          Add Patient
+          {t("patients.addPatient")}
         </Button>
       </div>
 
@@ -100,10 +102,10 @@ export default function Patients() {
       <Sheet open={openDetails} onOpenChange={setOpenDetails}>
         <SheetContent side="right" className={RIGHT_SHEET_CLASS}>
           <div
-         className="border-b px-6 py-4 bg-brand-header" 
-        //  style={{backgroundColor:"#d2e9f2bd"}}
+            className="border-b px-6 py-4 bg-brand-header"
+          //  style={{backgroundColor:"#d2e9f2bd"}}
           >
-            <h2 className="font-semibold">Patient Details</h2>
+            <h2 className="font-semibold">{t("patients.details.title")}</h2>
           </div>
           <div className="p-6 overflow-y-auto h-[calc(100vh-80px)]">
             {selectedPatient && <PatientDetails patient={selectedPatient} />}
@@ -118,9 +120,9 @@ export default function Patients() {
             className="border-b px-6 py-4 bg-brand-header"
           // style={{ backgroundColor: "#d2e9f2bd" }}
           >
-            <h2 className="font-semibold">Add Patient</h2>
+            <h2 className="font-semibold">{t("patients.form.addTitle")}</h2>
             <p className="text-sm text-muted-foreground">
-              Fill the form and add new patient
+              {t("patients.form.addSubtitle")}
             </p>
           </div>
           <div className="p-6 overflow-y-auto h-[calc(100vh-80px)]">
@@ -136,9 +138,9 @@ export default function Patients() {
             className="border-b px-6 py-4 bg-brand-header"
           // style={{ backgroundColor: "#d2e9f2bd" }}
           >
-            <h2 className="font-semibold">Create Order</h2>
+            <h2 className="font-semibold">{t("product.createTitle")}</h2>
             <p className="text-sm text-muted-foreground">
-              Fill the form and create new order
+              {t("product.createSubtitle")}
             </p>
           </div>
           <div className="p-6 overflow-y-auto h-[calc(100vh-80px)]">

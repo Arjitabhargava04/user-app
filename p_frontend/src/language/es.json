@@ -1,0 +1,154 @@
+{
+    "app": {
+        "title": "Clínica"
+    },
+    "auth": {
+        "loginTitle": "Inicio de Sesión",
+        "forgotPasswordTitle": "¿Olvidó su contraseña?",
+        "resetPasswordTitle": "Restablecer Contraseña",
+        "emailLabel": "Correo Electrónico",
+        "passwordLabel": "Contraseña",
+        "confirmPasswordLabel": "Confirmar Nueva Contraseña",
+        "loginButton": "Iniciar Sesión",
+        "forgotPasswordLink": "¿Olvidó su contraseña?",
+        "sendResetButton": "Enviar Enlace",
+        "resetPasswordButton": "Restablecer Contraseña",
+        "backToLogin": "Volver al inicio de sesión",
+        "enterCredentials": "Ingrese sus credenciales",
+        "enterEmail": "Ingrese su correo electrónico",
+        "passwordsDoNotMatch": "Las contraseñas no coinciden",
+        "passwordMinLength": "La contraseña debe tener al menos 6 caracteres"
+    },
+    "navbar": {
+        "logout": "Cerrar Sesión"
+    },
+    "sidebar": {
+        "dashboard": "Tablero",
+        "patients": "Pacientes",
+        "staff": "Personal"
+    },
+    "dashboard": {
+        "title": "Tablero",
+        "totalPatients": "Total de Pacientes",
+        "patientGrowthTrend": "Tendencia de crecimiento de pacientes",
+        "showingTotalPatients": "Mostrando pacientes totales de los últimos 6 meses",
+        "orderStatus": "Estado del Pedido",
+        "trendingUp": "Tendencia al alza del 5.2%",
+        "showingTotalOrders": "Mostrando pedidos totales del último mes"
+    },
+    "patients": {
+        "title": "Pacientes",
+        "addPatient": "Agregar Paciente",
+        "table": {
+            "name": "Nombre",
+            "email": "Correo",
+            "contact": "Contacto",
+            "actions": "Acciones",
+            "empty": "No hay pacientes agregados todavía",
+            "viewDetails": "Ver Detalles del Paciente",
+            "createOrder": "Crear Pedido",
+            "viewProducts": "Ver Lista de Productos"
+        },
+        "details": {
+            "title": "Detalles del Paciente",
+            "personalInfo": "Información Personal",
+            "addressDetails": "Detalles de la Dirección",
+            "fullName": "Nombre Completo",
+            "gender": "Género",
+            "dob": "Fecha de Nacimiento",
+            "street": "Calle",
+            "city": "Ciudad",
+            "state": "Estado",
+            "country": "País",
+            "zipCode": "Código Postal"
+        },
+        "form": {
+            "addTitle": "Agregar Paciente",
+            "addSubtitle": "Complete el formulario y agregue un nuevo paciente",
+            "firstName": "Nombre",
+            "middleName": "Segundo Nombre",
+            "lastName": "Apellido",
+            "email": "Correo Electrónico",
+            "contactNumber": "Número de Contacto",
+            "dob": "Fecha de Nacimiento",
+            "gender": "Género",
+            "genderPlaceholder": "Seleccione género",
+            "addressStr": "Direcciones",
+            "street": "Calle",
+            "countryCode": "Código de País",
+            "country": "País",
+            "countryPlaceholder": "Seleccione país",
+            "state": "Estado",
+            "statePlaceholder": "Seleccione estado",
+            "city": "Ciudad",
+            "cityPlaceholder": "Seleccione ciudad",
+            "zipCode": "Código Postal",
+            "submitButton": "Agregar Paciente",
+            "submitting": "Creando...",
+            "pickDate": "Seleccionar fecha"
+        }
+    },
+    "staff": {
+        "title": "Personal",
+        "addStaff": "Agregar Personal",
+        "invite": {
+            "title": "Invitar Personal",
+            "subtitle": "Complete el formulario e invite a un nuevo miembro del personal"
+        },
+        "details": {
+            "title": "Detalles del Personal",
+            "personalInfo": "Información Personal",
+            "addressDetails": "Detalles de la Dirección",
+            "fullName": "Nombre Completo",
+            "gender": "Género",
+            "specialization": "Especialización",
+            "street": "Calle",
+            "city": "Ciudad",
+            "state": "Estado/Provincia",
+            "country": "País",
+            "zipCode": "Código Postal"
+        },
+        "table": {
+            "name": "Nombre",
+            "email": "Correo Electrónico",
+            "contact": "Contacto",
+            "location": "Ubicación",
+            "role": "Rol",
+            "actions": "Acciones",
+            "empty": "Aún no hay personal agregado",
+            "viewDetails": "Ver Detalles"
+        },
+        "form": {
+            "addTitle": "Agregar Personal",
+            "personalInfo": "Información Personal",
+            "firstName": "Nombre",
+            "middleName": "Segundo Nombre",
+            "lastName": "Apellido",
+            "email": "Correo Electrónico",
+            "contactNumber": "Número de Teléfono",
+            "gender": "Género",
+            "genderPlaceholder": "Seleccionar género",
+            "professionalInfo": "Información Profesional",
+            "specialization": "Especialización",
+            "specializationPlaceholder": "Seleccionar especialización",
+            "role": "Rol",
+            "rolePlaceholder": "Seleccionar rol",
+            "addressStr": "Direcciones",
+            "street": "Calle",
+            "country": "País",
+            "countryPlaceholder": "Seleccionar país",
+            "state": "Estado",
+            "statePlaceholder": "Seleccionar estado",
+            "city": "Ciudad",
+            "cityPlaceholder": "Seleccionar ciudad",
+            "zipCode": "Código Postal",
+            "countryCode": "Código de País",
+            "submitting": "Creando...",
+            "submitButton": "Agregar Personal"
+        }
+    },
+    "product": {
+        "createTitle": "Crear Pedido",
+        "createSubtitle": "Complete el formulario y cree un nuevo pedido"
+    }
+}

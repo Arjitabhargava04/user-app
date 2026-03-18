@@ -3,44 +3,47 @@ import type { Patient } from "../../../types/patientType";
 import { User, Mail, Phone, Calendar, MapPin, Home } from "lucide-react";
 import { maskEmail } from "../masked/Maskedemail";
 import { maskPhone } from "../masked/Maskedphone";
+import { useLanguage } from "../../../language/LanguageContext";
 
 type Props = {
   patient: Patient;
 };
 
 export function PatientDetails({ patient }: Props) {
+  const { t } = useLanguage();
+
   return (
     <div className="space-y-6">
       {/* Personal Information Section */}
       <div className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
         <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
           <User className="w-5 h-5 text-brand-500" />
-          Personal Information
+          {t("patients.details.personalInfo")}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <DetailCard
             icon={<User className="w-4 h-4 text-brand-400" />}
-            label="Full Name"
+            label={t("patients.details.fullName")}
             value={`${patient.firstName} ${patient.lastName}`}
           />
           <DetailCard
             icon={<Mail className="w-4 h-4 text-brand-400" />}
-            label="Email"
+            label={t("patients.table.email")}
             value={maskEmail(patient.email)}
           />
           <DetailCard
             icon={<Phone className="w-4 h-4 text-brand-400" />}
-            label="Contact"
+            label={t("patients.table.contact")}
             value={maskPhone(patient.contact)}
           />
           <DetailCard
             icon={<User className="w-4 h-4 text-brand-400" />}
-            label="Gender"
+            label={t("patients.details.gender")}
             value={patient.gender}
           />
           <DetailCard
             icon={<Calendar className="w-4 h-4 text-brand-400" />}
-            label="Date of Birth"
+            label={t("patients.details.dob")}
             value={patient.dob ? format(patient.dob, "MM-dd-yyyy") : "-"}
           />
         </div>
@@ -51,7 +54,7 @@ export function PatientDetails({ patient }: Props) {
         <div className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
           <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
             <MapPin className="w-5 h-5 text-brand-500" />
-            Address Details
+            {t("patients.details.addressDetails")}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {(() => {
@@ -62,28 +65,28 @@ export function PatientDetails({ patient }: Props) {
                   {address.street && (
                     <DetailCard
                       icon={<Home className="w-4 h-4 text-brand-400" />}
-                      label="Street"
+                      label={t("patients.details.street")}
                       value={address.street}
                     />
                   )}
                   <DetailCard
                     icon={<MapPin className="w-4 h-4 text-brand-400" />}
-                    label="City"
+                    label={t("patients.details.city")}
                     value={address.city}
                   />
                   <DetailCard
                     icon={<MapPin className="w-4 h-4 text-brand-400" />}
-                    label="State"
+                    label={t("patients.details.state")}
                     value={address.state}
                   />
                   <DetailCard
                     icon={<MapPin className="w-4 h-4 text-brand-400" />}
-                    label="Country"
+                    label={t("patients.details.country")}
                     value={address.country}
                   />
                   <DetailCard
-                    icon={<MapPin className="w-4 h-4 text-brand-400"/>}
-                    label="Zip Code"
+                    icon={<MapPin className="w-4 h-4 text-brand-400" />}
+                    label={t("patients.details.zipCode")}
                     value={address.zipCode}
                   />
                 </>

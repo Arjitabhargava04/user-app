@@ -17,15 +17,16 @@ import {
   SelectValue,
 } from "../../ui/select";
 import type { Staff } from "../../../types/staffType";
-import { createStaff , type CreateStaffPayload } from "../../../api/staff.api";
+import { createStaff, type CreateStaffPayload } from "../../../api/staff.api";
 import { useState } from "react";
-import { Specialization , PractitionerType } from "../../../types/staffType";
+import { Specialization, PractitionerType } from "../../../types/staffType";
 
 /* ---------- HOOKS ---------- */
 import { useCountries } from "../../../hooks/useCountries";
 import { useStates } from "../../../hooks/useStates";
 import { useCities } from "../../../hooks/useCities";
 import { useCountryCodes } from "../../../hooks/useCountryCodes";
+import { useLanguage } from "../../../language/LanguageContext";
 
 import axios from "axios";
 import type { ApiErrorResponse } from "../../../types/apiError";
@@ -113,36 +114,38 @@ export default function StaffOnboardingForm({ onCreate }: Props) {
       onCreate(staffWithAddress);
       reset();
     } catch (err: unknown) {
-  console.error("Error creating staff:", err);
+      console.error("Error creating staff:", err);
 
-  let errorMessage = "Failed to create staff. Please try again.";
+      let errorMessage = "Failed to create staff. Please try again.";
 
-  if (axios.isAxiosError<ApiErrorResponse>(err)) {
-    const message = err.response?.data?.message;
+      if (axios.isAxiosError<ApiErrorResponse>(err)) {
+        const message = err.response?.data?.message;
 
-    if (Array.isArray(message)) {
-      errorMessage = message.join(", ");
-    } else if (typeof message === "string") {
-      errorMessage = message;
-    } else if (err.message) {
-      errorMessage = err.message;
+        if (Array.isArray(message)) {
+          errorMessage = message.join(", ");
+        } else if (typeof message === "string") {
+          errorMessage = message;
+        } else if (err.message) {
+          errorMessage = err.message;
+        }
+      } else if (err instanceof Error) {
+        errorMessage = err.message;
+      }
+
+      setError(errorMessage);
     }
-  } else if (err instanceof Error) {
-    errorMessage = err.message;
-  }
-
-  setError(errorMessage);
-}
-finally {
+    finally {
       setIsSubmitting(false);
     }
   }
+
+  const { t } = useLanguage();
 
   return (
     <Form {...form}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {/* ---------- NAME ---------- */}
-        <h3 className="text-sm font-bold">Personal Information</h3>
+        <h3 className="text-sm font-bold">{t("staff.form.personalInfo")}</h3>
 
         <div className="grid grid-cols-3 gap-4">
           <FormField
@@ -152,10 +155,10 @@ finally {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black dark:text-white">
-                  First Name <span className="text-red-500">*</span>
+                  {t("staff.form.firstName")} <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter" {...field} className={inputClass} />
+                  <Input placeholder={t("staff.form.firstName")} {...field} className={inputClass} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -167,9 +170,9 @@ finally {
             name="middleName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Middle Name</FormLabel>
+                <FormLabel>{t("staff.form.middleName")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter" {...field} className={inputClass} />
+                  <Input placeholder={t("staff.form.middleName")} {...field} className={inputClass} />
                 </FormControl>
               </FormItem>
             )}
@@ -182,10 +185,10 @@ finally {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black dark:text-white">
-                  Last Name <span className="text-red-500">*</span>
+                  {t("staff.form.lastName")} <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter" {...field} className={inputClass}/>
+                  <Input placeholder={t("staff.form.lastName")} {...field} className={inputClass} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -208,9 +211,9 @@ finally {
             }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-black dark:text-white">Email</FormLabel>
+                <FormLabel className="text-black dark:text-white">{t("staff.form.email")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter email" {...field} className={inputClass}/>
+                  <Input placeholder={t("staff.form.email")} {...field} className={inputClass} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -219,40 +222,41 @@ finally {
           <FormField
             control={control}
             name="phoneNumber"
-            rules={{ required: "Phone number is required", 
-                   // Allow only digits (no letters, no symbols)
-    pattern: {
-      value: /^[0-9]+$/,
-      message: "Contact number must contain digits only",
-    },
+            rules={{
+              required: "Phone number is required",
+              // Allow only digits (no letters, no symbols)
+              pattern: {
+                value: /^[0-9]+$/,
+                message: "Contact number must contain digits only",
+              },
 
-    // Minimum 10 digits (common global minimum)
-    minLength: {
-      value: 10,
-      message: "Contact number must be at least 10 digits",
-    },
+              // Minimum 10 digits (common global minimum)
+              minLength: {
+                value: 10,
+                message: "Contact number must be at least 10 digits",
+              },
 
-    // Maximum 15 digits (E.164 international standard max length)
-    maxLength: {
-      value: 15,
-      message: "Contact number cannot exceed 15 digits",
-    },// Extra validation (optional but professional)
-    validate: (value) => {
-      // Reject numbers starting with 0 only repeated (e.g., 0000000000)
-      if (/^0+$/.test(value)) {
-        return "Invalid contact number";
-      }
-      return true;
-    },
-  }}
+              // Maximum 15 digits (E.164 international standard max length)
+              maxLength: {
+                value: 15,
+                message: "Contact number cannot exceed 15 digits",
+              },// Extra validation (optional but professional)
+              validate: (value) => {
+                // Reject numbers starting with 0 only repeated (e.g., 0000000000)
+                if (/^0+$/.test(value)) {
+                  return "Invalid contact number";
+                }
+                return true;
+              },
+            }}
 
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black dark:text-white">
-                  Phone Number <span className="text-red-500">*</span>
+                  {t("staff.form.contactNumber")} <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter phone number" {...field} className={inputClass}/>
+                  <Input placeholder={t("staff.form.contactNumber")} {...field} className={inputClass} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -265,11 +269,11 @@ finally {
             rules={{ required: "Gender is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-black dark:text-white">Gender</FormLabel>
+                <FormLabel className="text-black dark:text-white">{t("staff.form.gender")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className={selectTriggerClass}>
-                      <SelectValue placeholder="Select gender" />
+                      <SelectValue placeholder={t("staff.form.genderPlaceholder")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent
@@ -288,7 +292,7 @@ finally {
         </div>
 
         {/* ---------- GENDER + SPECIALIZATION + PRACTITIONER TYPE ---------- */}
-        <h3 className="text-sm font-bold">Professional Information</h3>
+        <h3 className="text-sm font-bold">{t("staff.form.professionalInfo")}</h3>
 
         <div className="grid grid-cols-2 gap-4">
           <FormField
@@ -296,11 +300,11 @@ finally {
             name="specialization"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Specialization</FormLabel>
+                <FormLabel>{t("staff.form.specialization")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className={selectTriggerClass}>
-                      <SelectValue placeholder="Select specialization" />
+                      <SelectValue placeholder={t("staff.form.specializationPlaceholder")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent
@@ -352,11 +356,11 @@ finally {
             rules={{ required: "Practitioner type is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-black dark:text-white">Role</FormLabel>
+                <FormLabel className="text-black dark:text-white">{t("staff.form.role")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className={selectTriggerClass}>
-                      <SelectValue placeholder="Select role" />
+                      <SelectValue placeholder={t("staff.form.rolePlaceholder")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent
@@ -378,7 +382,7 @@ finally {
         </div>
 
         {/* ---------- ADDRESS ---------- */}
-        <h3 className="text-sm font-bold">Addresses</h3>
+        <h3 className="text-sm font-bold">{t("staff.form.addressStr")}</h3>
 
         <div className="space-y-4">
           {/* STREET + COUNTRY */}
@@ -388,9 +392,9 @@ finally {
               name="address.street"
               render={({ field }) => (
                 <FormItem className="col-span-2">
-                  <FormLabel>Street</FormLabel>
+                  <FormLabel>{t("staff.form.street")}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter" {...field} className={inputClass} />
+                    <Input placeholder={t("staff.form.street")} {...field} className={inputClass} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -403,7 +407,7 @@ finally {
               rules={{ required: "Country is required" }}
               render={({ field }) => (
                 <FormItem className="col-span-2">
-                  <FormLabel className="text-black dark:text-white">Country</FormLabel>
+                  <FormLabel className="text-black dark:text-white">{t("staff.form.country")}</FormLabel>
                   <Select
                     value={field.value}
                     onValueChange={(value) => {
@@ -414,7 +418,7 @@ finally {
                   >
                     <FormControl>
                       <SelectTrigger className={selectTriggerClass}>
-                        <SelectValue placeholder="Select country" />
+                        <SelectValue placeholder={t("staff.form.countryPlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent
@@ -444,7 +448,7 @@ finally {
               rules={{ required: "State is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-black dark:text-white">State</FormLabel>
+                  <FormLabel className="text-black dark:text-white">{t("staff.form.state")}</FormLabel>
                   <Select
                     value={field.value}
                     onValueChange={(value) => {
@@ -455,7 +459,7 @@ finally {
                   >
                     <FormControl>
                       <SelectTrigger className={selectTriggerClass}>
-                        <SelectValue placeholder="Select state" />
+                        <SelectValue placeholder={t("staff.form.statePlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent
@@ -473,8 +477,8 @@ finally {
                 </FormItem>
               )}
             />
-            
-              
+
+
 
             <FormField
               control={control}
@@ -482,7 +486,7 @@ finally {
               rules={{ required: "City is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-black dark:text-white">City</FormLabel>
+                  <FormLabel className="text-black dark:text-white">{t("staff.form.city")}</FormLabel>
                   <Select
                     value={field.value}
                     onValueChange={field.onChange}
@@ -490,7 +494,7 @@ finally {
                   >
                     <FormControl>
                       <SelectTrigger className={selectTriggerClass}>
-                        <SelectValue placeholder="Select city" />
+                        <SelectValue placeholder={t("staff.form.cityPlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent
@@ -508,34 +512,34 @@ finally {
                 </FormItem>
               )}
             />
-             {/* COUNTRY CODE */}
-              <FormField
-                  control={control}
-                  name="address.countryCode"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Country Code</FormLabel>
+            {/* COUNTRY CODE */}
+            <FormField
+              control={control}
+              name="address.countryCode"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t("staff.form.countryCode")}</FormLabel>
 
-                      <Select value={field.value} onValueChange={field.onChange}>
-                        <FormControl>
-                          <SelectTrigger className={selectTriggerClass}>
-                            <SelectValue placeholder="Select code" />
-                          </SelectTrigger>
-                        </FormControl>
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <FormControl>
+                      <SelectTrigger className={selectTriggerClass}>
+                        <SelectValue placeholder="Select code" />
+                      </SelectTrigger>
+                    </FormControl>
 
-                        <SelectContent className="max-h-60 overflow-y-auto">
-                          {countryCodes.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                              {option.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                    <SelectContent className="max-h-60 overflow-y-auto">
+                      {countryCodes.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
 
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
             <FormField
               control={control}
@@ -543,9 +547,9 @@ finally {
               rules={{ required: "Zip code is required" }}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-black dark:text-white">Zip Code</FormLabel>
+                  <FormLabel className="text-black dark:text-white">{t("staff.form.zipCode")}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter" {...field} className={inputClass}/>
+                    <Input placeholder={t("staff.form.zipCode")} {...field} className={inputClass} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -569,7 +573,7 @@ finally {
             // style={{ backgroundColor: "var(--brand-button)" }}
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Creating..." : "Add Staff"}
+            {isSubmitting ? t("staff.form.submitting") : t("staff.form.submitButton")}
           </Button>
         </div>
       </form>

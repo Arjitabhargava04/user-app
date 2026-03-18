@@ -18,6 +18,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "../components/ui/chart";
+import { useLanguage } from "../language/LanguageContext";
 
 export const description = "Total patients line chart";
 
@@ -38,10 +39,11 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function TotalPatientsLineChart() {
+  const { t } = useLanguage();
   return (
     <Card className="h-full min-h-[300px] overflow-hidden">
       <CardHeader className="pb-2">
-        <CardTitle>Total Patients</CardTitle>
+        <CardTitle>{t("dashboard.totalPatients")}</CardTitle>
         <CardDescription>August 2025 – January 2026</CardDescription>
       </CardHeader>
 
@@ -78,10 +80,10 @@ export function TotalPatientsLineChart() {
 
       <CardFooter className="flex-col items-start gap-1 text-sm pt-2">
         <div className="flex gap-2 font-medium">
-          Patient growth trend <TrendingUp className="h-4 w-4" />
+          {t("dashboard.patientGrowthTrend")} <TrendingUp className="h-4 w-4" />
         </div>
         <div className="text-muted-foreground">
-          Showing total patients for last 6 months
+          {t("dashboard.showingTotalPatients")}
         </div>
       </CardFooter>
     </Card>

@@ -46,11 +46,17 @@ export class Address {
   @Column({ name: 'user_id', type: 'uuid' })
   userId: string;
 
-  @ManyToOne(() => User, (user) => user.addresses, { nullable: true, createForeignKeyConstraints: false })
+  @ManyToOne(() => User, (user) => user.addresses, {
+    nullable: true,
+    createForeignKeyConstraints: false,
+  })
   @JoinColumn({ name: 'user_id' })
   user: User;
 
-  @ManyToOne(() => Patient, (patient) => patient.addresses, { nullable: true, createForeignKeyConstraints: false })
+  @ManyToOne(() => Patient, (patient) => patient.addresses, {
+    nullable: true,
+    createForeignKeyConstraints: false,
+  })
   @JoinColumn({ name: 'user_id' })
   patient: Patient;
 

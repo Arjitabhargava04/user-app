@@ -11,10 +11,11 @@ import {
 import { LayoutDashboardIcon, Users2Icon, Stethoscope } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { cn } from "../lib/utils";
+import { useLanguage } from "../language/LanguageContext";
 
 function HamburgerTrigger() {
   const { toggleSidebar } = useSidebar();
- 
+
   return (
     <button
       onClick={toggleSidebar}
@@ -27,10 +28,12 @@ function HamburgerTrigger() {
     </button>
   );
 }
- 
+
 
 
 export default function AppSidebar() {
+  const { t } = useLanguage();
+
   return (
     <Sidebar
       collapsible="icon"
@@ -47,7 +50,7 @@ export default function AppSidebar() {
             <NavLink to="/dashboard" end>
               {({ isActive }) => (
                 <SidebarMenuButton
-                  tooltip="Dashboard"
+                  tooltip={t("sidebar.dashboard")}
                   className={cn(
                     "transition-colors",
                     isActive
@@ -61,7 +64,7 @@ export default function AppSidebar() {
                       isActive ? "text-white" : "text-gray-700",
                     )}
                   />
-                  <span>Dashboard</span>
+                  <span>{t("sidebar.dashboard")}</span>
                 </SidebarMenuButton>
               )}
             </NavLink>
@@ -71,7 +74,7 @@ export default function AppSidebar() {
             <NavLink to="/patients" end>
               {({ isActive }) => (
                 <SidebarMenuButton
-                  tooltip="Patients"
+                  tooltip={t("sidebar.patients")}
                   className={cn(
                     "transition-colors",
                     isActive
@@ -85,7 +88,7 @@ export default function AppSidebar() {
                       isActive ? "text-white" : "text-gray-700",
                     )}
                   />
-                  <span>Patients</span>
+                  <span>{t("sidebar.patients")}</span>
                 </SidebarMenuButton>
               )}
             </NavLink>
@@ -95,7 +98,7 @@ export default function AppSidebar() {
             <NavLink to="/staff" end>
               {({ isActive }) => (
                 <SidebarMenuButton
-                  tooltip="Staff"
+                  tooltip={t("sidebar.staff")}
                   className={cn(
                     "transition-colors",
                     isActive
@@ -109,7 +112,7 @@ export default function AppSidebar() {
                       isActive ? "text-white" : "text-gray-700",
                     )}
                   />
-                  <span>Staff</span>
+                  <span>{t("sidebar.staff")}</span>
                 </SidebarMenuButton>
               )}
             </NavLink>

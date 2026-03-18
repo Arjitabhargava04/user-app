@@ -1,0 +1,154 @@
+{
+    "app": {
+        "title": "クリニック"
+    },
+    "auth": {
+        "loginTitle": "ログイン",
+        "forgotPasswordTitle": "パスワードをお忘れですか",
+        "resetPasswordTitle": "パスワードのリセット",
+        "emailLabel": "メールアドレス",
+        "passwordLabel": "パスワード",
+        "confirmPasswordLabel": "新しいパスワード（確認）",
+        "loginButton": "ログイン",
+        "forgotPasswordLink": "パスワードをお忘れですか？",
+        "sendResetButton": "リセットメールを送信",
+        "resetPasswordButton": "パスワードをリセット",
+        "backToLogin": "ログインに戻る",
+        "enterCredentials": "認証情報を入力してください",
+        "enterEmail": "メールアドレスを入力してください",
+        "passwordsDoNotMatch": "パスワードが一致しません",
+        "passwordMinLength": "パスワードは6文字以上である必要があります"
+    },
+    "navbar": {
+        "logout": "ログアウト"
+    },
+    "sidebar": {
+        "dashboard": "ダッシュボード",
+        "patients": "患者",
+        "staff": "スタッフ"
+    },
+    "dashboard": {
+        "title": "ダッシュボード",
+        "totalPatients": "総患者数",
+        "patientGrowthTrend": "患者増加傾向",
+        "showingTotalPatients": "過去6か月の総患者数",
+        "orderStatus": "注文状況",
+        "trendingUp": "5.2% 上昇傾向",
+        "showingTotalOrders": "過去1か月の総注文数"
+    },
+    "patients": {
+        "title": "患者",
+        "addPatient": "患者を追加",
+        "table": {
+            "name": "氏名",
+            "email": "メールアドレス",
+            "contact": "連絡先",
+            "actions": "アクション",
+            "empty": "患者がまだ登録されていません",
+            "viewDetails": "患者の詳細を表示",
+            "createOrder": "注文を作成",
+            "viewProducts": "製品リストを表示"
+        },
+        "details": {
+            "title": "患者の詳細",
+            "personalInfo": "個人情報",
+            "addressDetails": "住所の詳細",
+            "fullName": "氏名",
+            "gender": "性別",
+            "dob": "生年月日",
+            "street": "通り",
+            "city": "市区町村",
+            "state": "都道府県/州",
+            "country": "国",
+            "zipCode": "郵便番号"
+        },
+        "form": {
+            "addTitle": "患者を追加",
+            "addSubtitle": "フォームに入力して新しい患者を追加してください",
+            "firstName": "名",
+            "middleName": "ミドルネーム",
+            "lastName": "姓",
+            "email": "メールアドレス",
+            "contactNumber": "連絡先番号",
+            "dob": "生年月日",
+            "gender": "性別",
+            "genderPlaceholder": "性別を選択",
+            "addressStr": "住所",
+            "street": "通り",
+            "countryCode": "国コード",
+            "country": "国",
+            "countryPlaceholder": "国を選択",
+            "state": "都道府県/州",
+            "statePlaceholder": "都道府県/州を選択",
+            "city": "市区町村",
+            "cityPlaceholder": "市区町村を選択",
+            "zipCode": "郵便番号",
+            "submitButton": "患者を追加",
+            "submitting": "作成中...",
+            "pickDate": "日付を選択"
+        }
+    },
+    "staff": {
+        "title": "スタッフ",
+        "addStaff": "スタッフを追加",
+        "invite": {
+            "title": "スタッフを招待",
+            "subtitle": "フォームに入力して新しいスタッフを招待してください"
+        },
+        "details": {
+            "title": "スタッフ詳細",
+            "personalInfo": "個人情報",
+            "addressDetails": "住所詳細",
+            "fullName": "氏名",
+            "gender": "性別",
+            "specialization": "専門分野",
+            "street": "住所",
+            "city": "市区町村",
+            "state": "都道府県",
+            "country": "国",
+            "zipCode": "郵便番号"
+        },
+        "table": {
+            "name": "名前",
+            "email": "メールアドレス",
+            "contact": "連絡先",
+            "location": "場所",
+            "role": "役割",
+            "actions": "アクション",
+            "empty": "スタッフはまだ追加されていません",
+            "viewDetails": "詳細を見る"
+        },
+        "form": {
+            "addTitle": "スタッフを追加",
+            "personalInfo": "個人情報",
+            "firstName": "名",
+            "middleName": "ミドルネーム",
+            "lastName": "姓",
+            "email": "メールアドレス",
+            "contactNumber": "電話番号",
+            "gender": "性別",
+            "genderPlaceholder": "性別を選択",
+            "professionalInfo": "専門情報",
+            "specialization": "専門分野",
+            "specializationPlaceholder": "専門分野を選択",
+            "role": "役割",
+            "rolePlaceholder": "役割を選択",
+            "addressStr": "住所",
+            "street": "住所",
+            "country": "国",
+            "countryPlaceholder": "国を選択",
+            "state": "都道府県",
+            "statePlaceholder": "都道府県を選択",
+            "city": "市区町村",
+            "cityPlaceholder": "市区町村を選択",
+            "zipCode": "郵便番号",
+            "countryCode": "国コード",
+            "submitting": "作成中...",
+            "submitButton": "スタッフを追加"
+        }
+    },
+    "product": {
+        "createTitle": "注文を作成",
+        "createSubtitle": "フォームに入力して新しい注文を作成してください"
+    }
+}

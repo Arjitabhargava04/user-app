@@ -16,6 +16,7 @@ import { getStaff } from "../../api/staff.api";
 import DefaultSkeleton from "../DefaultSkeleton";
 import axios from "axios";
 import type { ApiErrorResponse } from "../../types/apiError";
+import { useLanguage } from "../../language/LanguageContext";
 
 
 // Helper to extract error messages
@@ -33,6 +34,7 @@ const extractErrorMessage = (err: unknown, fallback: string) => {
 export default function StaffPage() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const [open, setOpen] = useState(Boolean(location.state?.openOnboarding));
   const [staff, setStaff] = useState<Staff[]>([]);
@@ -93,13 +95,13 @@ export default function StaffPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-semibold text-black-500">Staff</h2>
+        <h2 className="text-2xl font-semibold text-black-500">{t("staff.title")}</h2>
         <Button
           className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:bg-brand-button/80 transition-opacity duration-200 bg-brand-button"
           // style={{backgroundColor:"var(--brand-button)"}}
           onClick={() => setOpen(true)}
         >
-          Add Staff
+          {t("staff.addStaff")}
         </Button>
       </div>
 
@@ -134,10 +136,10 @@ export default function StaffPage() {
         >
           <SheetHeader
             className="border-b px-6 py-4 bg-brand-header"
-            // style={{ backgroundColor: "#d2e9f2bd" }}
+          // style={{ backgroundColor: "#d2e9f2bd" }}
           >
             <SheetTitle className="text-black-500 font-bold">
-              Staff Details
+              {t("staff.details.title")}
             </SheetTitle>
           </SheetHeader>
 
@@ -161,11 +163,11 @@ export default function StaffPage() {
            p-0
          "
         >
-          <div className="border-b px-6 py-4 bg-brand-header" 
-         >
-            <h2 className="text-lg font-semibold">Invite Staff</h2>
+          <div className="border-b px-6 py-4 bg-brand-header"
+          >
+            <h2 className="text-lg font-semibold">{t("staff.invite.title")}</h2>
             <p className="text-sm text-muted-foreground">
-              Fill the form and invite a new staff member
+              {t("staff.invite.subtitle")}
             </p>
           </div>
 

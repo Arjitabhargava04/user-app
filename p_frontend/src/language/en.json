@@ -1,0 +1,154 @@
+{
+  "app": {
+    "title": "Clinic"
+  },
+  "auth": {
+    "loginTitle": "Practice Login",
+    "forgotPasswordTitle": "Forgot Password",
+    "resetPasswordTitle": "Reset Password",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "confirmPasswordLabel": "Confirm New Password",
+    "loginButton": "Login",
+    "forgotPasswordLink": "Forgot Password?",
+    "sendResetButton": "Send Reset",
+    "resetPasswordButton": "Reset Password",
+    "backToLogin": "Back to login",
+    "enterCredentials": "Enter your credentials",
+    "enterEmail": "Enter your email",
+    "passwordsDoNotMatch": "Passwords do not match",
+    "passwordMinLength": "Password must be at least 6 characters"
+  },
+  "navbar": {
+    "logout": "Logout"
+  },
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "patients": "Patients",
+    "staff": "Staff"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalPatients": "Total Patients",
+    "patientGrowthTrend": "Patient growth trend",
+    "showingTotalPatients": "Showing total patients for last 6 months",
+    "orderStatus": "Order Status",
+    "trendingUp": "Trending up by 5.2%",
+    "showingTotalOrders": "Showing total orders for last 1 month"
+  },
+  "patients": {
+    "title": "Patients",
+    "addPatient": "Add Patient",
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "contact": "Contact",
+      "actions": "Actions",
+      "empty": "No patients added yet",
+      "viewDetails": "View Patient Details",
+      "createOrder": "Create Order",
+      "viewProducts": "View Products List"
+    },
+    "details": {
+      "title": "Patient Details",
+      "personalInfo": "Personal Information",
+      "addressDetails": "Address Details",
+      "fullName": "Full Name",
+      "gender": "Gender",
+      "dob": "Date of Birth",
+      "street": "Street",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "zipCode": "Zip Code"
+    },
+    "form": {
+      "addTitle": "Add Patient",
+      "addSubtitle": "Fill the form and add new patient",
+      "firstName": "First Name",
+      "middleName": "Middle Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "contactNumber": "Contact Number",
+      "dob": "Date of Birth",
+      "gender": "Gender",
+      "genderPlaceholder": "Select gender",
+      "addressStr": "Addresses",
+      "street": "Street",
+      "countryCode": "Country Code",
+      "country": "Country",
+      "countryPlaceholder": "Select country",
+      "state": "State",
+      "statePlaceholder": "Select state",
+      "city": "City",
+      "cityPlaceholder": "Select city",
+      "zipCode": "Zip Code",
+      "submitButton": "Add Patient",
+      "submitting": "Creating...",
+      "pickDate": "Pick a date"
+    }
+  },
+  "staff": {
+    "title": "Staff",
+    "addStaff": "Add Staff",
+    "invite": {
+      "title": "Invite Staff",
+      "subtitle": "Fill the form and invite a new staff member"
+    },
+    "details": {
+      "title": "Staff Details",
+      "personalInfo": "Personal Information",
+      "addressDetails": "Address Details",
+      "fullName": "Full Name",
+      "gender": "Gender",
+      "specialization": "Specialization",
+      "street": "Street",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "zipCode": "Zip Code"
+    },
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "contact": "Contact",
+      "location": "Location",
+      "role": "Role",
+      "actions": "Actions",
+      "empty": "No staff added yet",
+      "viewDetails": "View Details"
+    },
+    "form": {
+      "addTitle": "Add Staff",
+      "personalInfo": "Personal Information",
+      "firstName": "First Name",
+      "middleName": "Middle Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "contactNumber": "Phone Number",
+      "gender": "Gender",
+      "genderPlaceholder": "Select gender",
+      "professionalInfo": "Professional Information",
+      "specialization": "Specialization",
+      "specializationPlaceholder": "Select specialization",
+      "role": "Role",
+      "rolePlaceholder": "Select role",
+      "addressStr": "Addresses",
+      "street": "Street",
+      "country": "Country",
+      "countryPlaceholder": "Select country",
+      "state": "State",
+      "statePlaceholder": "Select state",
+      "city": "City",
+      "cityPlaceholder": "Select city",
+      "zipCode": "Zip Code",
+      "countryCode": "Country Code",
+      "submitting": "Creating...",
+      "submitButton": "Add Staff"
+    }
+  },
+  "product": {
+    "createTitle": "Create Order",
+    "createSubtitle": "Fill the form and create new order"
+  }
+}

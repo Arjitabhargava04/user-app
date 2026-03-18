@@ -18,6 +18,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "../components/ui/chart";
+import { useLanguage } from "../language/LanguageContext";
 
 export const Dashboard = "A pie chart with a label";
 
@@ -46,10 +47,11 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function ChartPieLabel() {
+  const { t } = useLanguage();
   return (
     <Card className="h-full min-h-[300px] overflow-hidden">
       <CardHeader className="pb-1">
-        <CardTitle>Order Status</CardTitle>
+        <CardTitle>{t("dashboard.orderStatus")}</CardTitle>
         <CardDescription>January 2026</CardDescription>
       </CardHeader>
 
@@ -67,10 +69,10 @@ export function ChartPieLabel() {
 
       <CardFooter className="flex-col items-start gap-1 text-sm pt-2">
         <div className="flex gap-2 font-medium">
-          Trending up by 5.2% <TrendingUp className="h-4 w-4" />
+          {t("dashboard.trendingUp")} <TrendingUp className="h-4 w-4" />
         </div>
         <div className="text-muted-foreground">
-          Showing total orders for last 1 month
+          {t("dashboard.showingTotalOrders")}
         </div>
       </CardFooter>
     </Card>

@@ -2,6 +2,7 @@ import type { Staff } from "../../../types/staffType";
 import { User, Mail, Phone, Briefcase, MapPin, Home } from "lucide-react";
 import { maskEmail } from "../masked/Maskedemail";
 import { maskPhone } from "../masked/Maskedphone";
+import { useLanguage } from "../../../language/LanguageContext";
 
 type Props = {
   staff: Staff;
@@ -9,6 +10,7 @@ type Props = {
 
 export function StaffDetails({ staff }: Props) {
   const address = staff.address || (staff.addresses && staff.addresses[0]);
+  const { t } = useLanguage();
 
   return (
     <div className="space-y-6">
@@ -16,40 +18,40 @@ export function StaffDetails({ staff }: Props) {
       <div className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
         <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
           <User className="w-5 h-5 text-brand-500" />
-          Personal Information
+          {t("staff.details.personalInfo")}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <DetailCard
             icon={<User className="w-4 h-4 text-brand-400" />}
-            label="Full Name"
+            label={t("staff.details.fullName")}
             value={`${staff.firstName} ${staff.middleName ? staff.middleName + " " : ""}${staff.lastName}`}
           />
           <DetailCard
             icon={<Mail className="w-4 h-4 text-brand-400" />}
-            label="Email"
+            label={t("staff.table.email")}
             value={maskEmail(staff.email)}
           />
           <DetailCard
             icon={<Phone className="w-4 h-4 text-brand-400" />}
-            label="Phone Number"
+            label={t("staff.table.contact")}
             value={maskPhone(staff.phoneNumber)}
           />
           <DetailCard
             icon={<User className="w-4 h-4 text-brand-400" />}
-            label="Gender"
+            label={t("staff.details.gender")}
             value={staff.gender}
           />
           <DetailCard
             icon={<Briefcase className="w-4 h-4 text-brand-400" />}
-            label="Specialization"
+            label={t("staff.details.specialization")}
             value={staff.specialization || "-"}
           />
           <DetailCard
             icon={<Briefcase className="w-4 h-4 text-brand-400" />}
-            label="Role"
+            label={t("staff.table.role")}
             value={
               staff.practitionerType === "Admin" ||
-              staff.practitionerType === "Practice"
+                staff.practitionerType === "Practice"
                 ? "Admin"
                 : "Staff Member"
             }
@@ -62,34 +64,34 @@ export function StaffDetails({ staff }: Props) {
         <div className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
           <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
             <MapPin className="w-5 h-5 text-brand-500" />
-            Address Details
+            {t("staff.details.addressDetails")}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {address.street && (
               <DetailCard
                 icon={<Home className="w-4 h-4 text-brand-400" />}
-                label="Street"
+                label={t("staff.details.street")}
                 value={address.street}
               />
             )}
             <DetailCard
               icon={<MapPin className="w-4 h-4 text-brand-400" />}
-              label="City"
+              label={t("staff.details.city")}
               value={address.city}
             />
             <DetailCard
               icon={<MapPin className="w-4 h-4 text-brand-400" />}
-              label="State"
+              label={t("staff.details.state")}
               value={address.state}
             />
             <DetailCard
               icon={<MapPin className="w-4 h-4 text-brand-400" />}
-              label="Country"
+              label={t("staff.details.country")}
               value={address.country}
             />
             <DetailCard
               icon={<MapPin className="w-4 h-4 text-brand-400" />}
-              label="Zip Code"
+              label={t("staff.details.zipCode")}
               value={address.zipCode}
             />
           </div>
